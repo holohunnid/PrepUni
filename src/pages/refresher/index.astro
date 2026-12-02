@@ -1,57 +1,69 @@
 ---
 import Base from '../../layouts/Base.astro';
-import linalg from '../../courses/refresher-linear-algebra/meta.json';
-import prob from '../../courses/refresher-probability/meta.json';
+import Topbar from '../../components/Topbar.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { getCourse } from '../../lib/courses.js';
+
+const linalg = getCourse('refresher-linear-algebra');
+const prob = getCourse('refresher-probability');
 ---
 <Base title="Refresher Course · Mathematics and Probability · USI">
+  <Topbar crumbs={[{ label: 'Refresher Course' }]} />
 
-<div class="topbar">
-  <span class="brand">REFRESHER · COURSE</span>
-  <span class="tag">Mathematics &amp; Probability · USI</span>
-  <div class="right">
-    <a href="/" title="all courses">⌂ courses</a>
-    <button id="themebtn">◐ theme: dark</button>
-  </div>
-</div>
-
-<main class="home">
-  <div class="hero">
-    <div class="bar"><span class="pill g">COURSE</span><span>Refresher Course in Mathematics and Probability ⟶ three parts</span><span class="ctl" style="margin-left:auto;color:var(--dim)">⊡ ✕</span></div>
-    <div class="body" style="grid-template-columns:1fr">
-      <div>
-        <h1>Refresher Course</h1>
-        <p>The USI refresher course, rebuilt lecture by lecture. Each part follows its slide deck in order, explains what the slides leave to the lecturer, and solves <b>every exercise</b> — including the ones whose answer slide was left blank.</p>
-        <p class="muted" style="margin-top:8px">Three parts: <b>Fundamentals</b>, <b>Linear Algebra</b>, <b>Probability</b>. Work through them in that order if you are starting from scratch; each part stands alone if you are only refreshing one topic.</p>
+  <main class="hub-page">
+    <section class="hub-hero">
+      <div class="hub-eyebrow">USI · Mathematics &amp; Probability</div>
+      <h1>Refresher Course</h1>
+      <p class="hub-hero-lead">
+        Rebuilt lecture by lecture following Claudia Ravanelli's slide decks in order. Each part explains what the slides leave to the lecturer and solves <b>every exercise</b> — including the ones whose answer slide was left blank.
+      </p>
+      <div class="hub-actions">
+        <a class="btn-primary" href="/refresher/linear-algebra/">Start Part 2: Linear Algebra →</a>
+        <a class="btn-secondary" href="/refresher/probability/">Open Part 3: Probability</a>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="panel">
-    <div class="bar"><span class="pill r">SOON</span> Part 1 · Fundamentals<span class="ctl">— ⊡ ✕</span></div>
-    <div class="body">
-      <p class="muted">Not built yet — waiting on the lecture PDFs. This part will cover the algebra, functions and notation the other two parts assume.</p>
-    </div>
-  </div>
-
-  <a class="course-card" href="/refresher/linear-algebra">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Part 2 · Linear Algebra<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{linalg.stats}</p>
-        <p class="muted">Matrix terminology → matrix algebra → the matrix product → dot product and orthogonality → vector spaces → span and subspaces → linear dependence → bases and dimension → rank → determinant → inverse → systems of linear equations → square systems. Built from the five lectures on matrices, vector spaces and systems of linear equations, plus the exercise sheet.</p>
+    <section class="hub-section">
+      <div class="hub-section-head">
+        <h2>Three Parts</h2>
+        <p>Work in order from scratch, or jump straight into any part</p>
       </div>
-    </div>
-  </a>
-
-  <a class="course-card" href="/refresher/probability">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Part 3 · Probability<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{prob.stats}</p>
-        <p class="muted">Sets and events → partitions and De Morgan → Kolmogorov's axioms → the probability rules → conditional probability → independence → discrete random variables → Bernoulli and binomial → Poisson → expected value → variance → continuous random variables → uniform, exponential, normal → joint distributions → covariance and correlation → conditioning → Value at Risk and expected shortfall. Built from the six lectures on probability, including the exercises whose solution slide was left blank.</p>
+      <div class="card-grid cols-3">
+        <CourseCard
+          title="Part 1 · Fundamentals"
+          badge="COMING SOON"
+          accent="red"
+          meta="Waiting on lecture PDFs"
+          description="Will cover the foundational algebra, functions, and mathematical notation assumed by Parts 2 and 3."
+          disabled={true}
+        />
+        <CourseCard
+          href="/refresher/linear-algebra/"
+          title="Part 2 · Linear Algebra"
+          badge="LIVE · 5 LECTURES"
+          accent="blue"
+          meta={linalg.stats}
+          description="Matrix terminology, matrix algebra, matrix product, dot product & orthogonality, vector spaces, span & subspaces, linear dependence, bases & dimension, rank, determinant, inverse, and linear systems — plus all exercises solved."
+          tags={['Matrices', 'Vector Spaces', 'Determinant & Rank', '30 Exercises']}
+          courseId={linalg.id}
+          totalModules={linalg.modules.length}
+        />
+        <CourseCard
+          href="/refresher/probability/"
+          title="Part 3 · Probability"
+          badge="LIVE · 6 LECTURES"
+          accent="blue"
+          meta={prob.stats}
+          description="Sets & events, De Morgan, Kolmogorov's axioms, probability rules, conditioning, independence, discrete & continuous random variables, named distributions, joint distributions, covariance, conditioning, VaR, and expected shortfall."
+          tags={['Axioms', 'Discrete & Continuous', 'Joint Behaviour', 'VaR & ES']}
+          courseId={prob.id}
+          totalModules={prob.modules.length}
+        />
       </div>
-    </div>
-  </a>
-</main>
+    </section>
+  </main>
 
+  <script>
+    import '../../scripts/hub.js';
+  </script>
 </Base>

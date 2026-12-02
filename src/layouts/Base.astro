@@ -1,38 +1,55 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import font400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import SearchModal from '../components/SearchModal.astro';
 
-interface Props { title: string; description?: string }
-const { title, description = 'PrepUSI — study notes, worked examples and interactive figures for the MSc Finance at USI.' } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  currentCourseId?: string;
+  currentCourseName?: string;
+}
+
+const {
+  title,
+  description = 'PrepUSI — study notes, worked examples and interactive figures for the MSc Finance at USI.',
+  currentCourseId = '',
+  currentCourseName = '',
+} = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{title}</title>
-<meta name="description" content={description} />
-<meta name="color-scheme" content="dark light" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-<script is:inline>
-/* apply saved theme before first paint to avoid a flash of dark mode */
-(function () {
-  try {
-    var t = localStorage.getItem('prepusi-theme');
-    if (t === 'light' || t === 'solar') document.body.classList.add(t);
-  } catch (e) {}
-})();
-</script>
-<slot />
-<script>
-  import '../scripts/theme.js';
-</script>
+  <script is:inline>
+    /* Apply saved theme before first paint (light paper is default) */
+    (function () {
+      try {
+        var t = localStorage.getItem('prepusi-theme');
+        if (t === 'dark' || t === 'solar') document.body.classList.add(t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <slot />
+
+  <SearchModal currentCourseId={currentCourseId} currentCourseName={currentCourseName} />
+
+  <script>
+    import '../scripts/theme.js';
+    import '../scripts/search.js';
+  </script>
 </body>
 </html>

@@ -1,113 +1,204 @@
 ---
 import Base from '../layouts/Base.astro';
-import linalg from '../courses/linear-algebra/meta.json';
-import prob from '../courses/probability/meta.json';
-import calc from '../courses/calculus/meta.json';
-import opt from '../courses/optimization/meta.json';
-import exam from '../courses/exam-review/meta.json';
-import stats from '../courses/stats-msc/meta.json';
-import econ from '../courses/fin-econometrics/meta.json';
+import Topbar from '../components/Topbar.astro';
+import CourseCard from '../components/CourseCard.astro';
+import { getCourses, getCourse } from '../lib/courses.js';
+
+const allCourses = getCourses();
+const totalModules = allCourses.reduce((sum, c) => sum + c.modules.length, 0);
+const totalTopics = allCourses.reduce((sum, c) => sum + c.topics.length, 0);
+
+const econ = getCourse('fin-econometrics');
+const statsMsc = getCourse('stats-msc');
+const refLinalg = getCourse('refresher-linear-algebra');
+const refProb = getCourse('refresher-probability');
+const exam = getCourse('exam-review');
+const linalg = getCourse('linear-algebra');
+const prob = getCourse('probability');
+const calc = getCourse('calculus');
+const opt = getCourse('optimization');
 ---
-<Base title="PrepUSI · Study Hub">
+<Base title="PrepUSI · MSc Finance Study Hub">
+  <Topbar />
 
-<div class="topbar">
-  <span class="brand">PREPUSI · STUDY HUB</span>
-  <span class="tag">MSc Finance · Assessment</span>
-  <div class="right">
-    <button id="themebtn">◐ theme: dark</button>
-  </div>
-</div>
+  <main class="hub-page">
+    <section class="hub-hero">
+      <div class="hub-eyebrow">USI · MSc Finance · Study Library</div>
+      <h1>Clear, interactive study guides built for exams.</h1>
+      <p class="hub-hero-lead">
+        Lecture-by-lecture notes, step-by-step derivations, interactive simulations, and exam traps — organized by course so you can jump straight to any theorem, formula, or worked problem.
+      </p>
 
-<main class="home">
-  <div class="hero">
-    <div class="bar"><span class="pill g">v1.0</span><span>Course library ⟶ pick a course</span><span class="ctl" style="margin-left:auto;color:var(--dim)">⊡ ✕</span></div>
-    <div class="body" style="grid-template-columns:1fr">
+      <div class="hub-actions">
+        <a class="btn-primary" href="/financial-econometrics/">Open Financial Econometrics →</a>
+        <a class="btn-secondary" href="/statistics/msc/">MSc Statistics (L1–L9)</a>
+        <button type="button" class="btn-secondary" data-open-search>
+          Search all {totalModules} modules…
+        </button>
+      </div>
+
+      <div class="hub-stats-row">
+        <div class="hub-stat"><strong>{allCourses.length}</strong> live courses</div>
+        <div class="hub-stat"><strong>{totalTopics}</strong> structured topics</div>
+        <div class="hub-stat"><strong>{totalModules}</strong> study modules</div>
+      </div>
+    </section>
+
+    <div class="resume-banner" id="resume-banner" hidden>
       <div>
-        <h1>Study Hub</h1>
-        <p>Cheat sheets for the MSc Finance assessment. Each course: definitions, key theorems, worked examples at exam level, and the traps examiners like. The exam review works back through the actual self-assessment paper.</p>
+        <div class="resume-kicker">Continue studying</div>
+        <div class="resume-title" id="resume-title"></div>
+        <div class="resume-sub" id="resume-sub"></div>
       </div>
+      <a class="btn-primary" id="resume-link" href="/">Resume →</a>
     </div>
-  </div>
 
-  <a class="course-card" href="/exam-review">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill a">EXAM</span> Prep Exam Review<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{exam.stats}</p>
-        <p class="muted">The summer self-assessment, question by question. Part 1: moments and co-movement — pmf → expected value → variance → linear transformations → covariance → sums and differences → independence → products, then the six questions solved in full.</p>
+    <section class="hub-section">
+      <div class="hub-section-head">
+        <h2>Current Semester</h2>
+        <p><a href="/statistics">Open Statistics hub →</a></p>
       </div>
-    </div>
-  </a>
-
-  <a class="course-card" href="/financial-econometrics">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">NEW</span> Financial Econometrics — L. Mancini<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{econ.stats}</p>
-        <p class="muted">Linear model → OLS → projection and R² → Gauss–Markov and s² → hypothesis testing (z, t, χ², F) → mutual funds, skill or luck → AR(1) and forecasting → stylized facts, GARCH, VaR and expected shortfall. Every sheet solved, every slide question answered.</p>
+      <div class="card-grid">
+        <CourseCard
+          href="/financial-econometrics/"
+          title="Financial Econometrics — L. Mancini"
+          badge="NEW · 40 MODULES"
+          accent="green"
+          meta={econ.stats}
+          description="Linear model, OLS, projection & R², Gauss–Markov & s², hypothesis testing (z, t, χ², F), mutual funds (skill vs luck), AR(1) forecasting, stylized facts, GARCH, VaR and expected shortfall. Every sheet solved, every slide question answered."
+          tags={['OLS & Projection', 'Gauss–Markov', 't & F Tests', 'AR(1)', 'GARCH & VaR']}
+          courseId={econ.id}
+          totalModules={econ.modules.length}
+        />
+        <CourseCard
+          href="/statistics/msc/"
+          title="MSc Statistics — S. Peluso"
+          badge="LIVE · L1–L9"
+          accent="green"
+          meta={statsMsc.stats}
+          description="Lectures 1–9 from handwritten lecture notes and PDF decks: probability axioms, Bayes, discrete & continuous distributions, sampling distributions, method of moments, MLE, MSE/bias/consistency, confidence intervals, plus R exam practice."
+          tags={['Probability', 'Sampling', 'MoM & MLE', 'Confidence Intervals', 'R Practice']}
+          courseId={statsMsc.id}
+          totalModules={statsMsc.modules.length}
+        />
+        <CourseCard
+          title="BSc Statistical Inference"
+          badge="COMING SOON"
+          accent="red"
+          meta="Separate track · kept apart from MSc Statistics"
+          description="Will follow its own lectures, notation, and exam assumptions once lecture materials are added — kept separate from MSc Statistics on purpose."
+          tags={['Estimation', 'Hypothesis Tests', 'Inference']}
+          disabled={true}
+        />
       </div>
-    </div>
-  </a>
+    </section>
 
-  <a class="course-card" href="/statistics">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Statistics<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>2 courses · MSc Statistics (live) · BSc Statistical Inference (soon) · kept separate</p>
-        <p class="muted">This semester's statistics courses, each following its own lectures. MSc Statistics (S. Peluso) is live with its probability block — {stats.stats} — built from the handwritten lecture notes, with interactive figures for Bayes, Monty Hall, CDFs and the named distributions.</p>
+    <section class="hub-section">
+      <div class="hub-section-head">
+        <h2>USI Refresher Course</h2>
+        <p><a href="/refresher">All 3 refresher parts →</a></p>
       </div>
-    </div>
-  </a>
-
-  <a class="course-card" href="/refresher">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Refresher Course<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>3 parts · fundamentals, linear algebra, probability · built lecture by lecture</p>
-        <p class="muted">The USI Refresher Course in Mathematics and Probability, following the slide decks in order and solving every exercise in them. Parts 2 (Linear Algebra, 14 modules) and 3 (Probability, 18 modules) are live — matrices, vector spaces and linear systems; then sets, axioms, random variables, distributions, joint behaviour and tail risk.</p>
+      <div class="card-grid cols-3">
+        <CourseCard
+          title="Part 1 · Fundamentals"
+          badge="COMING SOON"
+          accent="red"
+          meta="Algebra, functions & notation"
+          description="Foundational algebra, functions, and mathematical notation that Parts 2 and 3 build upon. Waiting on the lecture PDFs."
+          disabled={true}
+        />
+        <CourseCard
+          href="/refresher/linear-algebra/"
+          title="Part 2 · Linear Algebra"
+          badge="LIVE · 5 LECTURES"
+          accent="blue"
+          meta={refLinalg.stats}
+          description="Follows Claudia Ravanelli's slides in order: matrices, dot products, vector spaces, bases, rank, determinants, inverses, and linear systems."
+          tags={['Matrices', 'Vector Spaces', 'Rank & Det', '30 Exercises']}
+          courseId={refLinalg.id}
+          totalModules={refLinalg.modules.length}
+        />
+        <CourseCard
+          href="/refresher/probability/"
+          title="Part 3 · Probability"
+          badge="LIVE · 6 LECTURES"
+          accent="blue"
+          meta={refProb.stats}
+          description="Sets, Kolmogorov axioms, conditioning, discrete & continuous distributions, joint behaviour, VaR, and expected shortfall — every blank slide solved."
+          tags={['Axioms', 'Discrete & Cont.', 'Joint RVs', 'VaR & ES']}
+          courseId={refProb.id}
+          totalModules={refProb.modules.length}
+        />
       </div>
-    </div>
-  </a>
+    </section>
 
-  <a class="course-card" href="/linear-algebra">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Linear Algebra<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{linalg.stats}</p>
-        <p class="muted">Vectors → matrices → linear systems → determinants → eigenvalues → quadratic forms → orthogonality → finance applications.</p>
+    <section class="hub-section">
+      <div class="hub-section-head">
+        <h2>MSc Finance Assessment Prep</h2>
+        <p>Complete cheat sheets, worked exam problems, and common traps</p>
       </div>
-    </div>
-  </a>
-
-  <a class="course-card" href="/probability">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Probability<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{prob.stats}</p>
-        <p class="muted">Counting → conditional probability → random variables → expectation → distributions → joint behaviour → limit theorems → finance applications.</p>
+      <div class="card-grid">
+        <CourseCard
+          href="/exam-review/"
+          title="Prep Exam Review · Summer Self-Assessment"
+          badge="EXAM WALKTHROUGH"
+          accent="amber"
+          meta={exam.stats}
+          description="Works back through the actual self-assessment paper question by question. Part 1 covers pmf, expected value, variance, linear transformations, covariance, sums & differences, independence, and products — with Q1–Q6 solved in full."
+          tags={['Moments', 'Covariance', 'Independence', 'Q1–Q6 Solved', 'Exam Traps']}
+          courseId={exam.id}
+          totalModules={exam.modules.length}
+          featured={true}
+        />
+        <CourseCard
+          href="/linear-algebra/"
+          title="Linear Algebra"
+          badge="CORE GUIDE"
+          accent="green"
+          meta={linalg.stats}
+          description="Vectors, matrices, linear systems, determinants, eigenvalues, quadratic forms, orthogonality, OLS projection, and finance applications."
+          tags={['Vectors', 'Eigenvalues', 'Quadratic Forms', 'Finance']}
+          courseId={linalg.id}
+          totalModules={linalg.modules.length}
+        />
+        <CourseCard
+          href="/probability/"
+          title="Probability"
+          badge="CORE GUIDE"
+          accent="green"
+          meta={prob.stats}
+          description="Counting, conditional probability, random variables, expectation, the full distribution zoo, joint behaviour, limit theorems, and finance."
+          tags={['Conditioning', 'Distributions', 'Limit Theorems', 'Finance']}
+          courseId={prob.id}
+          totalModules={prob.modules.length}
+        />
+        <CourseCard
+          href="/calculus/"
+          title="Calculus"
+          badge="CORE GUIDE"
+          accent="green"
+          meta={calc.stats}
+          description="Functions, limits, continuity, differentiation, curve sketching, integrals, partial derivatives, multiple integrals, and finance applications."
+          tags={['Limits', 'Derivatives', 'Integrals', 'Multivariable']}
+          courseId={calc.id}
+          totalModules={calc.modules.length}
+        />
+        <CourseCard
+          href="/optimization/"
+          title="Optimization"
+          badge="CORE GUIDE"
+          accent="green"
+          meta={opt.stats}
+          description="Convexity, first- and second-order optimality conditions, global optima, Lagrange multipliers, shadow prices, Kuhn–Tucker, and portfolio theory."
+          tags={['Convexity', 'Lagrange', 'Kuhn–Tucker', 'Portfolio Theory']}
+          courseId={opt.id}
+          totalModules={opt.modules.length}
+        />
       </div>
-    </div>
-  </a>
+    </section>
+  </main>
 
-  <a class="course-card" href="/calculus">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Calculus<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{calc.stats}</p>
-        <p class="muted">Functions → limits → continuity → derivatives → curve study → integrals → techniques → partial derivatives → multiple integrals → finance applications.</p>
-      </div>
-    </div>
-  </a>
-
-  <a class="course-card" href="/optimization">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> Optimization<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{opt.stats}</p>
-        <p class="muted">The problem → one variable → convexity → first- and second-order conditions → global optima → the Lagrange method → shadow prices → inequality constraints → portfolio theory.</p>
-      </div>
-    </div>
-  </a>
-</main>
-
+  <script>
+    import '../scripts/hub.js';
+  </script>
 </Base>

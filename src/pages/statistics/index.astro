@@ -1,46 +1,58 @@
 ---
 import Base from '../../layouts/Base.astro';
-import msc from '../../courses/stats-msc/meta.json';
+import Topbar from '../../components/Topbar.astro';
+import CourseCard from '../../components/CourseCard.astro';
+import { getCourse } from '../../lib/courses.js';
+
+const msc = getCourse('stats-msc');
 ---
-<Base title="Statistics · USI">
+<Base title="Statistics · USI · PrepUSI">
+  <Topbar crumbs={[{ label: 'Statistics' }]} />
 
-<div class="topbar">
-  <span class="brand">STATISTICS · HUB</span>
-  <span class="tag">Semester courses · USI</span>
-  <div class="right">
-    <a href="/" title="all courses">⌂ courses</a>
-    <button id="themebtn">◐ theme: dark</button>
-  </div>
-</div>
-
-<main class="home">
-  <div class="hero">
-    <div class="bar"><span class="pill g">HUB</span><span>Statistics ⟶ two separate courses</span><span class="ctl" style="margin-left:auto;color:var(--dim)">⊡ ✕</span></div>
-    <div class="body" style="grid-template-columns:1fr">
-      <div>
-        <h1>Statistics</h1>
-        <p>This semester's two statistics courses, kept <b>apart on purpose</b>. They overlap in places — both start from probability and both end up estimating things from data — but they have different lecturers, different notation, different exams, and a formula that looks the same in both can be introduced with different assumptions. Each course follows its own lectures.</p>
-        <p class="muted" style="margin-top:8px">Both courses grow lecture by lecture: new modules are added as the lectures happen.</p>
+  <main class="hub-page">
+    <section class="hub-hero">
+      <div class="hub-eyebrow">Semester Courses · USI</div>
+      <h1>Statistics</h1>
+      <p class="hub-hero-lead">
+        This semester's two statistics courses, kept <b>apart on purpose</b>. They overlap in topics, but they have different lecturers, notation, assumptions, and exams — so each course follows its own lectures and grows module by module.
+      </p>
+      <div class="hub-actions">
+        <a class="btn-primary" href="/statistics/msc/">Open MSc Statistics →</a>
+        <a class="btn-secondary" href="/">← Back to Study Hub</a>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <a class="course-card" href="/statistics/msc">
-    <div class="panel" style="margin-bottom:0">
-      <div class="bar"><span class="pill g">LIVE</span> MSc · Statistics — S. Peluso<span class="ctl">— ⊡ ✕</span></div>
-      <div class="body">
-        <p>{msc.stats}</p>
-        <p class="muted">Lectures 1–9 so far, built from the handwritten lecture notes first and the PDF notes second. Probability: sample spaces and events → Kolmogorov's axioms → conditional probability, independence, Bayes → random variables, CDF and pmf → the named discrete and continuous distributions → χ², Student-t, quantiles. Estimation: samples and sampling distributions → method of moments → maximum likelihood → MSE, bias, consistency → confidence intervals. Time series will be added as it is lectured.</p>
+    <section class="hub-section">
+      <div class="hub-section-head">
+        <h2>Courses in this Hub</h2>
+        <p>Updated lecture by lecture throughout the semester</p>
       </div>
-    </div>
-  </a>
+      <div class="card-grid">
+        <CourseCard
+          href="/statistics/msc/"
+          title="MSc · Statistics — S. Peluso"
+          badge="LIVE · L1–L9"
+          accent="green"
+          meta={msc.stats}
+          description="Lectures 1–9 so far, built from the handwritten lecture notes first and the PDF decks second. Probability: sample spaces, axioms, conditioning, Bayes, discrete & continuous distributions, χ² and Student-t. Estimation: samples, sampling distributions, method of moments, maximum likelihood, MSE/bias/consistency, and confidence intervals. Time series will be added as lectured."
+          tags={['Lectures 1–9', '30 Interactive Figures', 'Estimation & CIs', 'R Exam Practice']}
+          courseId={msc.id}
+          totalModules={msc.modules.length}
+        />
+        <CourseCard
+          title="BSc · Statistical Inference"
+          badge="COMING SOON"
+          accent="red"
+          meta="Waiting on lecture materials"
+          description="A separate course with its own modules and notation; it will not share pages with the MSc course even where the mathematical topics meet."
+          tags={['Separate Track']}
+          disabled={true}
+        />
+      </div>
+    </section>
+  </main>
 
-  <div class="panel">
-    <div class="bar"><span class="pill r">SOON</span> BSc · Statistical Inference<span class="ctl">— ⊡ ✕</span></div>
-    <div class="body">
-      <p class="muted">Not built yet — waiting on the lecture material. A separate course with its own modules; it will not share pages with the MSc course even where the topics meet.</p>
-    </div>
-  </div>
-</main>
-
+  <script>
+    import '../../scripts/hub.js';
+  </script>
 </Base>

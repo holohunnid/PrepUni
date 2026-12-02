@@ -1,0 +1,59 @@
+---
+interface Props {
+  href?: string;
+  title: string;
+  badge: string;
+  accent?: 'green' | 'blue' | 'amber' | 'red';
+  meta?: string;
+  description: string;
+  tags?: string[];
+  courseId?: string;
+  totalModules?: number;
+  disabled?: boolean;
+  featured?: boolean;
+}
+
+const {
+  href,
+  title,
+  badge,
+  accent = 'green',
+  meta,
+  description,
+  tags = [],
+  courseId,
+  totalModules,
+  disabled = false,
+  featured = false,
+} = Astro.props;
+
+const Tag = href && !disabled ? 'a' : 'div';
+---
+<Tag
+  href={href && !disabled ? href : undefined}
+  class:list={['study-card', `accent-${accent}`, { disabled, featured }]}
+  data-card-course={courseId}
+  data-card-total={totalModules}
+>
+  <div class="study-card-top">
+    <span class:list={['card-badge', accent]}>{badge}</span>
+    {!disabled && <span class="card-arrow" aria-hidden="true">→</span>}
+  </div>
+
+  <h3 class="study-card-title">{title}</h3>
+  {meta && <p class="study-card-meta">{meta}</p>}
+  <p class="study-card-desc">{description}</p>
+
+  {tags.length > 0 && (
+    <div class="study-card-tags">
+      {tags.map((t) => <span class="topic-tag">{t}</span>)}
+    </div>
+  )}
+
+  {courseId && totalModules && !disabled && (
+    <div class="card-progress" hidden>
+      <div class="card-progress-bar"><span></span></div>
+      <span class="card-progress-text"></span>
+    </div>
+  )}
+</Tag>

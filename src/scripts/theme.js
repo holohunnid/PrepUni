@@ -1,27 +1,59 @@
-// Theme cycling, shared by every page. The saved theme is already applied
-// before first paint by the inline snippet in Base.astro; this only wires the
-// button and tells interactive figures to repaint.
-const THEMES = ['dark', 'light', 'solar'];
-const NAMES = { dark: 'dark', light: 'light', solar: 'solarized' };
+// Theme switching (light paper default, warm sepia "solar", dark slate) +
+// topbar dropdown polish. Dispatches 'themechange' so interactive SVG figures
+// repaint immediately with the active CSS variables.
+const VALID = new Set(['light', 'solar', 'dark']);
 
-function saved() {
-  try { return localStorage.getItem('prepusi-theme'); } catch { return null; }
+function getSavedTheme() {
+  try {
+    const t = localStorage.getItem('prepusi-theme');
+    return VALID.has(t) ? t : 'light';
+  } catch {
+    return 'light';
+  }
 }
-let ti = Math.max(0, THEMES.indexOf(saved() || 'dark'));
-const btn = document.getElementById('themebtn');
 
-function apply() {
-  const t = THEMES[ti];
-  document.body.classList.remove('light', 'solar');
-  if (t !== 'dark') document.body.classList.add(t);
-  if (btn) btn.textContent = '◐ theme: ' + NAMES[t];
-  // interactive figures listen for this and redraw with the new palette
+function applyTheme(theme, persist = false) {
+  const next = VALID.has(theme) ? theme : 'light';
+  document.body.classList.remove('dark', 'solar', 'light');
+  if (next === 'dark' || next === 'solar') {
+    document.body.classList.add(next);
+  }
+  if (persist) {
+    try { localStorage.setItem('prepusi-theme', next); } catch {}
+  }
+  document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-theme-set') === next;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
   window.dispatchEvent(new Event('themechange'));
 }
-apply();
 
-btn?.addEventListener('click', () => {
-  ti = (ti + 1) % THEMES.length;
-  try { localStorage.setItem('prepusi-theme', THEMES[ti]); } catch {}
-  apply();
+applyTheme(getSavedTheme(), false);
+
+document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyTheme(btn.getAttribute('data-theme-set'), true);
+  });
 });
+
+// Close the course switcher dropdown when clicking outside or pressing Escape
+const switcher = document.getElementById('course-switcher');
+if (switcher) {
+  document.addEventListener('click', (e) => {
+    if (switcher.hasAttribute('open') && !switcher.contains(e.target)) {
+      switcher.removeAttribute('open');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && switcher.hasAttribute('open')) {
+      switcher.removeAttribute('open');
+    }
+  });
+}
+
+// Show ⌘K on macOS, Ctrl K elsewhere
+const kbd = document.getElementById('search-kbd');
+if (kbd && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)) {
+  kbd.textContent = '⌘K';
+}

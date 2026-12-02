@@ -12,15 +12,96 @@
 import { renderMath } from './math.js';
 
 export const COURSES = [
-  { id: 'exam-review', base: '/exam-review' },
-  { id: 'stats-msc', base: '/statistics/msc' },
-  { id: 'fin-econometrics', base: '/financial-econometrics' },
-  { id: 'refresher-linear-algebra', base: '/refresher/linear-algebra' },
-  { id: 'refresher-probability', base: '/refresher/probability' },
-  { id: 'linear-algebra', base: '/linear-algebra' },
-  { id: 'probability', base: '/probability' },
-  { id: 'calculus', base: '/calculus' },
-  { id: 'optimization', base: '/optimization' },
+  {
+    id: 'fin-econometrics',
+    base: '/financial-econometrics',
+    shortTitle: 'Financial Econometrics',
+    group: 'semester',
+    groupLabel: 'Semester Courses',
+    accent: 'green',
+    badge: 'L1–L8 · GARCH',
+    summary: 'Linear model, OLS, projection & R², Gauss–Markov, hypothesis testing (z, t, χ², F), mutual funds, AR(1) forecasting, GARCH, VaR & expected shortfall.',
+  },
+  {
+    id: 'stats-msc',
+    base: '/statistics/msc',
+    shortTitle: 'MSc Statistics',
+    group: 'semester',
+    groupLabel: 'Semester Courses',
+    accent: 'green',
+    badge: 'LIVE · L1–L9',
+    summary: 'Built from handwritten lecture notes (S. Peluso) and PDF decks — probability axioms, distributions, sampling, method of moments, MLE, confidence intervals & R exam practice.',
+  },
+  {
+    id: 'refresher-linear-algebra',
+    base: '/refresher/linear-algebra',
+    shortTitle: 'Refresher: Linear Algebra',
+    group: 'refresher',
+    groupLabel: 'Refresher Course',
+    accent: 'blue',
+    badge: 'PART 2',
+    summary: 'Matrix terminology, algebra, vector spaces, bases, rank, determinants, inverses and linear systems with all 30 slide exercises solved.',
+  },
+  {
+    id: 'refresher-probability',
+    base: '/refresher/probability',
+    shortTitle: 'Refresher: Probability',
+    group: 'refresher',
+    groupLabel: 'Refresher Course',
+    accent: 'blue',
+    badge: 'PART 3',
+    summary: 'Sets, axioms, conditioning, discrete and continuous random variables, joint distributions, VaR and expected shortfall.',
+  },
+  {
+    id: 'exam-review',
+    base: '/exam-review',
+    shortTitle: 'Prep Exam Review',
+    group: 'assessment',
+    groupLabel: 'Assessment Prep',
+    accent: 'amber',
+    badge: 'EXAM',
+    summary: 'Summer self-assessment question by question. Part 1 covers moments, linear transformations, covariance, independence and Q1–Q6 solved in full.',
+  },
+  {
+    id: 'linear-algebra',
+    base: '/linear-algebra',
+    shortTitle: 'Linear Algebra',
+    group: 'assessment',
+    groupLabel: 'Assessment Prep',
+    accent: 'green',
+    badge: 'CORE',
+    summary: 'Vectors, matrices, linear systems, determinants, eigenvalues, quadratic forms, orthogonality and finance applications.',
+  },
+  {
+    id: 'probability',
+    base: '/probability',
+    shortTitle: 'Probability',
+    group: 'assessment',
+    groupLabel: 'Assessment Prep',
+    accent: 'green',
+    badge: 'CORE',
+    summary: 'Counting, conditional probability, random variables, expectation, distribution zoo, joint behaviour, limit theorems and finance.',
+  },
+  {
+    id: 'calculus',
+    base: '/calculus',
+    shortTitle: 'Calculus',
+    group: 'assessment',
+    groupLabel: 'Assessment Prep',
+    accent: 'green',
+    badge: 'CORE',
+    summary: 'Functions, limits, continuity, derivatives, curve study, integrals, techniques, partial derivatives, multiple integrals and finance.',
+  },
+  {
+    id: 'optimization',
+    base: '/optimization',
+    shortTitle: 'Optimization',
+    group: 'assessment',
+    groupLabel: 'Assessment Prep',
+    accent: 'green',
+    badge: 'CORE',
+    summary: 'Convexity, first- and second-order conditions, global optima, Lagrange multipliers, shadow prices, Kuhn–Tucker and portfolio theory.',
+  },
 ];
 
 const metas = import.meta.glob('../courses/*/meta.json', { import: 'default', eager: true });
@@ -30,11 +111,60 @@ const fragments = import.meta.glob('../courses/*/modules/*.html', { query: '?raw
 const courseOf = (path) => path.split('/')[2];
 const slugify = (s) => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Remove decorative terminal window buttons ("— ⊡ ✕", "⊡ ✕") while preserving real buttons inside .ctl. */
+function cleanChrome(html) {
+  return html.replace(/<span class="ctl"[^>]*>[\s—\-⊡✕×]+<\/span>/g, '');
+}
+
+/** Extract compact plain text from raw module HTML before KaTeX expansion for search indexing. */
+function extractSearchMeta(raw) {
+  const sub = /<span class="sub">([\s\S]*?)<\/span>/i.exec(raw)?.[1]
+    ?.replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim() ?? '';
+
+  const headings = [];
+  for (const m of raw.matchAll(/<div class="bar">([\s\S]*?)<\/div>/gi)) {
+    const cleaned = m[1]
+      .replace(/<span class="ctl"[\s\S]*$/i, '')
+      .replace(/<span class="pill[^"]*">[\s\S]*?<\/span>/gi, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (cleaned) headings.push(cleaned);
+  }
+  for (const m of raw.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/gi)) {
+    const cleaned = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (cleaned) headings.push(cleaned);
+  }
+
+  const plain = raw
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\\[a-zA-Z]+/g, ' ')
+    .replace(/[{}$^_]/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return {
+    sub,
+    headings: [...new Set(headings)].slice(0, 12),
+    excerpt: plain.slice(0, 420),
+  };
+}
+
 let built;
 /** All courses with their math already rendered. Computed once per build. */
 export function getCourses() {
   if (built) return built;
-  built = COURSES.map(({ id, base }) => {
+  built = COURSES.map((cfg) => {
+    const { id, base } = cfg;
     const meta = metas[`../courses/${id}/meta.json`];
     if (!meta) throw new Error(`course "${id}" has no meta.json`);
 
@@ -44,7 +174,14 @@ export function getCourses() {
       const anchor = /<section id="([^"]+)"/.exec(raw)?.[1];
       const entry = meta.modules.find((m) => m.anchor === anchor);
       if (!entry) throw new Error(`${path}: section id "${anchor}" is not listed in ${id}/meta.json`);
-      return { ...entry, html: renderMath(raw, path) };
+      const searchMeta = extractSearchMeta(raw);
+      return {
+        ...entry,
+        sub: searchMeta.sub,
+        headings: searchMeta.headings,
+        excerpt: searchMeta.excerpt,
+        html: renderMath(cleanChrome(raw), path),
+      };
     });
 
     // group modules into topics, one page each
@@ -66,10 +203,9 @@ export function getCourses() {
     const hero = heroes[`../courses/${id}/hero.html`] ?? '';
     return {
       ...meta,
-      id,
-      base,
+      ...cfg,
       allHref: `${base}/all/`,
-      heroHtml: renderMath(hero, `${id}/hero.html`),
+      heroHtml: renderMath(cleanChrome(hero), `${id}/hero.html`),
       modules,
       topics,
     };
@@ -81,4 +217,49 @@ export function getCourse(id) {
   const c = getCourses().find((x) => x.id === id);
   if (!c) throw new Error(`unknown course "${id}"`);
   return c;
+}
+
+/** Compact JSON payload used by the client-side Command Palette search. */
+export function getSearchIndex() {
+  const courses = getCourses();
+  const items = [];
+  for (const c of courses) {
+    items.push({
+      kind: 'course',
+      courseId: c.id,
+      course: c.shortTitle,
+      group: c.groupLabel,
+      title: c.shortTitle,
+      sub: c.stats,
+      href: `${c.base}/`,
+      text: `${c.title} ${c.summary} ${c.stats}`,
+    });
+    for (const t of c.topics) {
+      items.push({
+        kind: 'topic',
+        courseId: c.id,
+        course: c.shortTitle,
+        group: c.groupLabel,
+        title: t.name,
+        sub: `${t.modules.length} modules`,
+        href: t.href,
+        text: t.modules.map((m) => m.title).join(' · '),
+      });
+      for (const m of t.modules) {
+        items.push({
+          kind: 'module',
+          courseId: c.id,
+          course: c.shortTitle,
+          group: c.groupLabel,
+          topic: t.name,
+          num: m.num,
+          title: m.title,
+          sub: m.sub || t.name,
+          href: m.href,
+          text: `${m.headings.join(' · ')} ${m.excerpt}`,
+        });
+      }
+    }
+  }
+  return items;
 }

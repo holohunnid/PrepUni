@@ -1,0 +1,78 @@
+---
+const { course, view, topic } = Astro.props;
+const isAll = view === 'all';
+const here = (m) => isAll || m.topic === topic;
+const linkFor = (m) => (here(m) ? '#' + m.anchor : m.href);
+const topicLink = (t) => (isAll ? '#' + t.modules[0].anchor : t.href);
+---
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<aside class="side" id="course-sidebar" aria-label="Course modules">
+  <div class="side-header">
+    <div class="side-course-eyebrow">{course.tag}</div>
+    <a class="side-course-title" href={course.base + '/'}>{course.shortTitle}</a>
+    <div class="side-progress" id="side-progress" data-total={course.modules.length}>
+      <div class="side-progress-row">
+        <span class="side-progress-label">Study progress</span>
+        <span class="side-progress-count" id="side-progress-count">0 / {course.modules.length}</span>
+      </div>
+      <div class="side-progress-track"><span id="side-progress-fill" style="width:0%"></span></div>
+    </div>
+  </div>
+
+  <div class="side-nav">
+    <a href={isAll ? '#top' : course.base + '/'} class:list={['side-link', 'ov', { active: view === 'overview' }]}>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>Course overview</span>
+    </a>
+
+    <div class="side-groups">
+      {course.topics.map((t, idx) => {
+        const isCurrentTopic = t === topic || view === 'overview' || isAll;
+        const openByDefault = view === 'topic' ? t === topic : idx < 3 || isAll;
+        return (
+          <details class:list={['side-group', { current: t === topic }]} open={openByDefault}>
+            <summary class="side-group-head">
+              <svg class="group-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              <a
+                href={topicLink(t)}
+                class:list={['lbl', 'part', { current: t === topic }]}
+                onclick="event.stopPropagation()"
+              >
+                {t.name}
+              </a>
+              <span class="group-count">{t.modules.length}</span>
+            </summary>
+            <div class="side-group-list">
+              {t.modules.map((m) => (
+                <a
+                  href={linkFor(m)}
+                  class="side-mod"
+                  data-mod-anchor={m.anchor}
+                >
+                  <span class="n">{m.num}</span>
+                  <span class="mod-t">{m.title}</span>
+                  <span class="mod-done" aria-hidden="true">✓</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="side-footer">
+    <div class="side-legend-title">Card Guide</div>
+    <div class="legend">
+      <div class="legend-item"><span class="pill g">DEF</span><span>Definition / Theory</span></div>
+      <div class="legend-item"><span class="pill b">EX</span><span>Worked Example</span></div>
+      <div class="legend-item"><span class="pill a">TIP</span><span>Read First / Shortcut</span></div>
+      <div class="legend-item"><span class="pill r">TRAP</span><span>Exam Pitfall</span></div>
+    </div>
+  </div>
+</aside>
