@@ -1,0 +1,163 @@
+<!-- ============ 31 EFFECTIVE INTEREST & RETIREMENT ============ -->
+<section id="s31">
+<div class="sec-head"><span class="num">31</span><h2>Effective interest &amp; retirement</h2><span class="sub">ch 9 · amortization schedules · zero-coupon · early extinguishment · cash flow classification</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> The effective interest method<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="eqn"><span>Interest expense = opening carrying amount × market rate</span><span class="op">;</span><span>Amortization = interest expense − cash coupon</span></div>
+  <p>The coupon is fixed; the expense reflects the true cost of borrowing. The difference amortizes the discount (carrying amount <b>rises</b> to face) or the premium (carrying amount <b>falls</b> to face). Required under IFRS 9; U.S. GAAP too, except straight-line amortization is allowed if the difference is immaterial.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>Discount schedule (issued 9,653,489; 6% per half-year)</div>
+<div class="prob"><p>Build the schedule and record June 30, 2025.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table>
+  <tr><th>Date</th><th class="num">Cash coupon</th><th class="num">Interest exp. (6%)</th><th class="num">Discount amortized</th><th class="num">Unamortized discount</th><th class="num">Net liability</th></tr>
+  <tr><td>Dec 31, 2024</td><td></td><td></td><td></td><td class="num">346,511</td><td class="num">9,653,489</td></tr>
+  <tr><td>Jun 30, 2025</td><td class="num">500,000</td><td class="num">579,209</td><td class="num">79,209</td><td class="num">267,302</td><td class="num">9,732,698</td></tr>
+  <tr><td>Dec 31, 2025</td><td class="num">500,000</td><td class="num">583,962</td><td class="num">83,962</td><td class="num">183,340</td><td class="num">9,816,660</td></tr>
+  <tr><td>Jun 30, 2026</td><td class="num">500,000</td><td class="num">589,000</td><td class="num">89,000</td><td class="num">94,340</td><td class="num">9,905,660</td></tr>
+  <tr><td>Dec 31, 2026</td><td class="num">500,000</td><td class="num">594,340</td><td class="num">94,340</td><td class="num">0</td><td class="num">10,000,000</td></tr>
+</table>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Jun 30, 2025</td><td class="acct">Interest expense (+E)</td><td class="num">579,209</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">500,000</td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Discount on bonds payable (−XL, +L)</td><td class="num"></td><td class="num">79,209</td></tr>
+</table>
+<p>579,209 = 9,653,489 × 6%. Expense rises each period because the carrying amount rises. Total = 2,000,000 + 346,511 = <b>2,346,511</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>Premium schedule (issued 10,362,990; 4% per half-year)</div>
+<div class="prob"><p>Build the schedule and record June 30, 2025.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table>
+  <tr><th>Date</th><th class="num">Cash coupon</th><th class="num">Interest exp. (4%)</th><th class="num">Premium amortized</th><th class="num">Net liability</th></tr>
+  <tr><td>Dec 31, 2024</td><td></td><td></td><td></td><td class="num">10,362,990</td></tr>
+  <tr><td>Jun 30, 2025</td><td class="num">500,000</td><td class="num">414,520</td><td class="num">85,480</td><td class="num">10,277,510</td></tr>
+  <tr><td>Dec 31, 2025</td><td class="num">500,000</td><td class="num">411,100</td><td class="num">88,900</td><td class="num">10,188,610</td></tr>
+  <tr><td>Jun 30, 2026</td><td class="num">500,000</td><td class="num">407,544</td><td class="num">92,456</td><td class="num">10,096,154</td></tr>
+  <tr><td>Dec 31, 2026</td><td class="num">500,000</td><td class="num">403,846</td><td class="num">96,154</td><td class="num">10,000,000</td></tr>
+</table>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Jun 30, 2025</td><td class="acct">Interest expense (+E)</td><td class="num">414,520</td><td class="num"></td></tr>
+<tr><td class="date"></td><td class="acct">Premium on bonds payable (−L)</td><td class="num">85,480</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">500,000</td></tr>
+</table>
+<p>Expense <b>falls</b> as the carrying amount falls to face. Total = <b>1,637,010</b>.</p>
+</div></details>
+</div>
+
+<div class="panel" data-calc="bond">
+  <div class="bar"><span class="pill b">CALCULATOR</span> Bond price and effective-interest schedule<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Face <input id="bd-face" type="number" value="10000000" style="width:120px"> Coupon % (annual) <input id="bd-cpn" type="number" value="10" step="0.25" style="width:70px"> Market % (annual) <input id="bd-mkt" type="number" value="12" step="0.25" style="width:70px"> Years <input id="bd-yrs" type="number" value="2" min="1" max="30" style="width:60px"> Payments per year <select id="bd-freq"><option value="2" selected>2</option><option value="1">1</option></select></p>
+  <div id="bd-out"></div>
+  </div>
+</div>
+
+<div class="grid2" style="align-items:start">
+<div class="panel">
+  <div class="bar"><span class="pill g">ZERO-COUPON</span> Interest without cash<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>No coupons, one payment at maturity. Issue price = PV of face. The discount is amortized as interest expense: interest is <b>imputed</b> though no cash is paid.</p>
+  <p>Face 1,000,000, 5 years, market 6%:</p>
+  <table class="fs">
+<tr><td>Issue price: 1,000,000 ÷ 1.06⁵</td><td class="num">747,258</td></tr>
+<tr><td class="in">Year 1 interest expense (6%)</td><td class="num">44,835</td></tr>
+<tr class="tt"><td>Carrying amount after year 1</td><td class="num">792,093</td></tr>
+</table>
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Interest expense (+E)</td><td class="num">44,835</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Discount on bonds payable (−XL, +L)</td><td class="num"></td><td class="num">44,835</td></tr>
+</table>
+  </div>
+</div>
+<div class="panel">
+  <div class="bar"><span class="pill g">EARLY EXTINGUISHMENT</span> Redeem before maturity<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Gain or loss = <b>net liability − cash paid</b>, in the income statement. The discount bond, redeemed on Dec 31, 2025 at 96% of face:</p>
+  <table class="fs">
+<tr><td>Face value</td><td class="num">10,000,000</td></tr>
+<tr><td class="in">Less: unamortized discount</td><td class="num">(183,340)</td></tr>
+<tr class="t"><td>Net liability</td><td class="num">9,816,660</td></tr>
+<tr><td class="in">Cash paid (96%)</td><td class="num">(9,600,000)</td></tr>
+<tr class="tt"><td>Gain on extinguishment</td><td class="num">216,660</td></tr>
+</table>
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Bonds payable (−L)</td><td class="num">10,000,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Discount on bonds payable (−XL)</td><td class="num"></td><td class="num">183,340</td></tr>
+<tr class="cr"><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">9,600,000</td></tr>
+<tr class="cr"><td class="acct">Gain on extinguishment of debt (+Gain)</td><td class="num"></td><td class="num">216,660</td></tr>
+</table>
+  <p class="muted">A gain arises when market rates have risen since issue (bond prices fell).</p>
+  </div>
+</div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">STANDARDS</span> Bonds in the cash flow statement<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th>Item</th><th>U.S. GAAP</th><th>IFRS today (IAS 7)</th><th>IFRS 18 (from Jan 1, 2027)</th></tr>
+    <tr><td>Proceeds from issuing bonds</td><td>Financing</td><td>Financing</td><td>Financing</td></tr>
+    <tr><td>Repayment of principal</td><td>Financing</td><td>Financing</td><td>Financing</td></tr>
+    <tr><td>Interest paid</td><td>Operating</td><td>Operating or financing (policy choice)</td><td>Financing (most companies)</td></tr>
+    <tr><td>Interest received</td><td>Operating</td><td>Operating or investing (choice)</td><td>Investing (most companies)</td></tr>
+    <tr><td>Zero-coupon repayment</td><td>Imputed interest part operating; rest financing (ASU 2016-15)</td><td>Interest part follows the interest policy</td><td>Interest part financing</td></tr>
+  </table>
+  <p>Interest <b>expense</b> (income statement, accrual) ≠ interest <b>paid</b> (cash flow statement): discount amortization is the noncash part, added back in the indirect method. Under IFRS today, a company that puts interest paid in financing shows higher operating cash flow than one that does not; IFRS 18 removes the choice (financial institutions follow different rules).</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill r">●●●</span><span class="tag">practice</span>Retire the premium bond</div>
+<div class="prob"><p>The premium bond (above) is redeemed on Dec 31, 2025, right after the coupon, at 101% of face. Gain or loss and entry?</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>Net liability at Dec 31, 2025 = 10,188,610 (unamortized premium 188,610). Cash 10,100,000. Gain = 10,188,610 − 10,100,000 = <b>88,610</b>.</p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Bonds payable (−L)</td><td class="num">10,000,000</td><td class="num"></td></tr>
+<tr><td class="acct">Premium on bonds payable (−L)</td><td class="num">188,610</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">10,100,000</td></tr>
+<tr class="cr"><td class="acct">Gain on extinguishment (+Gain)</td><td class="num"></td><td class="num">88,610</td></tr>
+</table>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s31">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Effective interest<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>For a bond issued at a discount, interest expense over time</div>
+    <div class="opts"><button>is constant</button><button>falls</button><button>rises</button><button>equals the coupon</button></div>
+    <div class="why">The carrying amount grows toward face.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>Carrying amount 9,500; market rate 4% per period; coupon 350. Discount amortized this period:</div>
+    <div class="opts"><button>30</button><button>350</button><button>380</button><button>0</button></div>
+    <div class="why">9,500 × 4% = 380 − 350.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">3</span>Bonds with net liability 4,900 redeemed for 5,050 cash give</div>
+    <div class="opts"><button>a gain of 150</button><button>no gain or loss</button><button>a gain of 50</button><button>a loss of 150</button></div>
+    <div class="why">Paid more than the carrying amount.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">4</span>Under IFRS 18, interest paid will be classified (for most companies) as</div>
+    <div class="opts"><button>operating</button><button>financing</button><button>investing</button><button>a free choice</button></div>
+    <div class="why">From Jan 1, 2027.</div>
+  </div>
+  </div>
+</div>
+
+</section>

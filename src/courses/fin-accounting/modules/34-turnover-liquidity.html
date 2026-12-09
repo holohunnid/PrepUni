@@ -1,0 +1,112 @@
+<!-- ============ 34 TURNOVER, LIQUIDITY, SOLVENCY ============ -->
+<section id="s34">
+<div class="sec-head"><span class="num">34</span><h2>Turnover, liquidity, solvency</h2><span class="sub">FSA · working capital cycle · leverage · interest coverage · current &amp; quick ratios</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Peeling the onion<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Asset turnover can be split by asset type. <b>Long-term asset turnover</b> tells you how well managers invest (data centers, plants); the <b>working-capital</b> ratios tell you how well they run day-to-day operations. A company needs less working capital if it collects faster, holds less inventory for given sales, and gets more credit from suppliers.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">FORMULAS</span> Efficiency ratios (NVIDIA FY2026)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table class="formula-table">
+    <tr><th>Ratio</th><th>Formula</th><th>NVIDIA</th></tr>
+    <tr><td>Long-term asset turnover</td><td>sales ÷ avg long-term assets</td><td>215,938 ÷ 56,337 = <b>3.8</b></td></tr>
+    <tr><td>Inventory turnover</td><td>COGS ÷ avg inventory</td><td>62,475 ÷ 15,742 = <b>4.0</b></td></tr>
+    <tr><td>Days inventory held (DIH)</td><td>365 ÷ inventory turnover</td><td>365 ÷ 3.97 = <b>92 days</b></td></tr>
+    <tr><td>A/R turnover</td><td>sales ÷ avg A/R</td><td>215,938 ÷ 30,766 = <b>7.0</b></td></tr>
+    <tr><td>Days sales outstanding (DSO)</td><td>365 ÷ A/R turnover</td><td>365 ÷ 7.02 = <b>52 days</b></td></tr>
+    <tr><td>Purchases</td><td>COGS + ending inv. − beginning inv.</td><td>62,475 + 21,403 − 10,080 = 73,798</td></tr>
+    <tr><td>A/P turnover</td><td>purchases ÷ avg A/P</td><td>73,798 ÷ 8,061 = <b>9.2</b></td></tr>
+    <tr><td>Days payables outstanding (DPO)</td><td>365 ÷ A/P turnover</td><td>365 ÷ 9.15 = <b>40 days</b></td></tr>
+    <tr><td>Cash conversion cycle</td><td>DIH + DSO − DPO</td><td>92 + 52 − 40 = <b>104 days</b></td></tr>
+    <tr><td>Working capital turnover</td><td>sales ÷ avg working capital</td><td><b>2.8</b></td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">COMPARE</span> NVIDIA vs the hyperscalers<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th class="num">NVIDIA</th><th class="num">Microsoft</th><th class="num">Alphabet</th><th class="num">Amazon</th><th class="num">Meta</th></tr>
+    <tr><td>LT asset turnover</td><td class="num">3.8</td><td class="num">0.7</td><td class="num">1.2</td><td class="num">1.4</td><td class="num">0.9</td></tr>
+    <tr><td>Inventory turnover</td><td class="num">4.0</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">9.8</td><td class="num">n/a</td></tr>
+    <tr><td>A/R turnover</td><td class="num">7.0</td><td class="num">4.4</td><td class="num">7.0</td><td class="num">11.6</td><td class="num">10.9</td></tr>
+    <tr><td>DSO (days)</td><td class="num">52</td><td class="num">83</td><td class="num">52</td><td class="num">31</td><td class="num">33</td></tr>
+    <tr><td>A/P turnover</td><td class="num">9.2</td><td class="num">3.0</td><td class="num">16.1</td><td class="num">3.3</td><td class="num">4.4</td></tr>
+    <tr><td>DPO (days)</td><td class="num">40</td><td class="num">120</td><td class="num">23</td><td class="num">109</td><td class="num">83</td></tr>
+    <tr><td>Cash conversion cycle</td><td class="num">104</td><td class="num">(33)</td><td class="num">30</td><td class="num">(41)</td><td class="num">(50)</td></tr>
+  </table>
+  <ul>
+    <li><b>Inventory</b>: NVIDIA turns stock 4 times a year (92 days) as chips are built ahead of delivery; Amazon 9.8 (37 days). Alphabet and Meta hold none.</li>
+    <li><b>Receivables</b>: NVIDIA collects in ~52 days; A/R grew 67% vs sales 65%, so collection did not deteriorate. Microsoft's 83 days reflects enterprise and government customers; Amazon and Meta collect fast (consumers, advertisers).</li>
+    <li><b>Payables</b>: Microsoft (120 days) and Amazon (109) use their size to get long supplier credit, a cheap form of short-term financing. A rising DPO can also signal liquidity trouble. (Alphabet and Meta purchases are proxied by cost of revenue.)</li>
+    <li><b>Cash conversion cycle</b>: NVIDIA must finance ~104 days of sales. Microsoft, Amazon and Meta are <b>negative</b>: they collect from customers before paying suppliers.</li>
+  </ul>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">LEVERAGE</span> Solvency: can it carry its debt?<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Leverage helps shareholders when the return on borrowed funds exceeds their after-tax cost (interest is tax-deductible): a 100 equity base plus 100 of debt buys twice the revenue-generating assets. The flip side: interest is compulsory (dividends are not), and losses are amplified. Banks protect themselves with <b>covenants</b> written on these ratios.</p>
+  <table class="formula-table">
+    <tr><th>Ratio</th><th>Formula</th><th>NVIDIA</th><th>MSFT</th><th>GOOGL</th><th>AMZN</th><th>META</th></tr>
+    <tr><td>Leverage (debt-to-equity)</td><td>avg total liabilities ÷ avg equity</td><td>40,892 ÷ 118,310 = <b>0.35</b></td><td>0.75</td><td>0.41</td><td>1.07</td><td>0.61</td></tr>
+    <tr><td>Long-term leverage</td><td>avg LT liabilities ÷ avg equity</td><td>15,787 ÷ 118,310 = <b>0.13</b></td><td>0.36</td><td>0.15</td><td>0.50</td><td>0.42</td></tr>
+    <tr><td>Interest coverage</td><td>EBIT ÷ interest expense</td><td>130,387 ÷ 259 = <b>503</b></td><td>51</td><td>175</td><td>35</td><td>71</td></tr>
+  </table>
+  <p>Liabilities include operating items (payables, unearned revenue, leases), not only debt. Meta's long-term debt doubled in 2025 ($28.8bn → $58.7bn). Distress risk from interest is negligible for all five.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">LIQUIDITY</span> Can it pay what is due soon?<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table class="formula-table">
+    <tr><th>Ratio</th><th>Formula</th><th>NVIDIA</th><th>MSFT</th><th>GOOGL</th><th>AMZN</th><th>META</th></tr>
+    <tr><td>Current ratio</td><td>current assets ÷ current liabilities</td><td>125,605 ÷ 32,163 = <b>3.9</b></td><td>1.2</td><td>2.0</td><td>1.1</td><td>2.6</td></tr>
+    <tr><td>Quick ratio (acid test)</td><td>(cash + securities + A/R) ÷ current liabilities</td><td>(62,556 + 38,466) ÷ 32,163 = <b>3.1</b></td><td>0.9</td><td>1.8</td><td>0.9</td><td>2.4</td></tr>
+  </table>
+  <p>Higher means more room to meet upcoming payments, but a ratio that is too high can mean idle working capital. Microsoft and Amazon run near 1 (quick ratios below 1), which is fine with their operating cash flows and negative cash cycles.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">practice</span>A retailer's cycle</div>
+<div class="prob"><p>Sales 800; COGS 600; average inventory 75; average A/R 40; purchases 610; average A/P 100. Compute DIH, DSO, DPO and the cash conversion cycle. Interpret.</p></div>
+<details><summary>Solution</summary><div class="sol"><p>Inventory turnover 8 → DIH 45.6; A/R turnover 20 → DSO 18.3; A/P turnover 6.1 → DPO 59.8. Cycle ≈ 45.6 + 18.3 − 59.8 = <b>4 days</b>: suppliers finance almost the entire operating cycle.</p></div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s34">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Efficiency and risk ratios<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>A negative cash conversion cycle means the company</div>
+    <div class="opts"><button>is losing money</button><button>collects from customers before paying suppliers</button><button>holds too much inventory</button><button>cannot pay its bills</button></div>
+    <div class="why">Microsoft, Amazon, Meta.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>The quick ratio excludes</div>
+    <div class="opts"><button>cash</button><button>receivables</button><button>inventory</button><button>marketable securities</button></div>
+    <div class="why">Inventory may not be sold immediately.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>A/P turnover uses which numerator?</div>
+    <div class="opts"><button>Purchases = COGS + ending inventory − beginning inventory</button><button>Sales</button><button>COGS only</button><button>Total expenses</button></div>
+    <div class="why">Payables arise from purchases.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">4</span>Interest coverage is</div>
+    <div class="opts"><button>net income ÷ interest</button><button>interest ÷ EBIT</button><button>debt ÷ equity</button><button>EBIT ÷ interest expense</button></div>
+    <div class="why">Earnings before interest and taxes per dollar of interest.</div>
+  </div>
+  </div>
+</div>
+
+</section>

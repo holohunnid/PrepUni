@@ -9,6 +9,7 @@ const totalModules = allCourses.reduce((sum, c) => sum + c.modules.length, 0);
 const totalTopics = allCourses.reduce((sum, c) => sum + c.topics.length, 0);
 
 const econ = getCourse('fin-econometrics');
+const acct = getCourse('fin-accounting');
 const statsMsc = getCourse('stats-msc');
 const refLinalg = getCourse('refresher-linear-algebra');
 const refProb = getCourse('refresher-probability');
@@ -59,6 +60,17 @@ const opt = getCourse('optimization');
         <p><a href="/statistics">Open Statistics hub →</a></p>
       </div>
       <div class="card-grid">
+        <CourseCard
+          href="/financial-accounting/"
+          title="Financial Accounting — B. Seistrajkova"
+          badge="NEW · 40 MODULES"
+          accent="green"
+          meta={acct.stats}
+          description="Chapters 1–13 rebuilt to study from: debits and credits, accruals and adjusting entries, receivables and bad debts, FIFO/LIFO, depreciation, revaluation, impairment and goodwill, cash flow statements, bonds and leases, DuPont analysis and consolidation. IFRS vs U.S. GAAP in every chapter; every exercise session and the practice set solved with workings."
+          tags={['Journal Entries', 'Adjustments', 'Inventory & PP&E', 'Cash Flows', 'Bonds & Leases', 'DuPont']}
+          courseId={acct.id}
+          totalModules={acct.modules.length}
+        />
         <CourseCard
           href="/financial-econometrics/"
           title="Financial Econometrics — L. Mancini"

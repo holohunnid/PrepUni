@@ -1,0 +1,142 @@
+<!-- ============ 21 DEPRECIATION & DISPOSALS ============ -->
+<section id="s21">
+<div class="sec-head"><span class="num">21</span><h2>Depreciation &amp; disposals</h2><span class="sub">ch 8 · straight-line · units of production · double-declining · gain or loss on sale</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Allocation, not valuation<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Depreciation <b>allocates the cost</b> of an asset over its productive life with a systematic and rational method. It does <b>not</b> track market value. Each period the "used" part of the cost moves from the balance sheet to the income statement; <b>accumulated depreciation</b> (a contra-asset) holds the total to date, and <b>net book value</b> = cost − accumulated depreciation.</p>
+  <p>Three inputs: <b>acquisition cost</b>, <b>useful life</b>, <b>residual (salvage) value</b>. The last two are management estimates, like the bad-debt allowance. Both GAAP and IFRS let management pick the method that best portrays the asset's use.</p>
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Depreciation expense (+E, −SE)</td><td class="num">20,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Accumulated depreciation (+XA, −A)</td><td class="num"></td><td class="num">20,000</td></tr>
+</table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">FORMULAS</span> Three methods (cost 105,000, residual 5,000, life 5 years / 100,000 units)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table class="formula-table">
+    <tr><th>Method</th><th>Formula</th><th>Example</th></tr>
+    <tr><td>Straight-line</td><td>\(\dfrac{\text{cost} - \text{residual}}{\text{useful life}}\)</td><td>\(\frac{105{,}000 - 5{,}000}{5} = 20{,}000\) per year; NBV after 2 years = 65,000</td></tr>
+    <tr><td>Units of production</td><td>\(\dfrac{\text{cost} - \text{residual}}{\text{life in units}} \times \text{units this period}\)</td><td>rate \(= 100{,}000 / 100{,}000 = 1\) per unit; year 1 with 25,000 units = 25,000</td></tr>
+    <tr><td>Double-declining balance</td><td>\(\text{NBV}_{\text{beginning}} \times \dfrac{2}{\text{life}}\), never below residual</td><td>year 1: \(105{,}000 \times 2/5 = 42{,}000\)</td></tr>
+  </table>
+  <p>Note that DDB applies the rate to the <b>net book value</b> and ignores residual value in the formula; residual value only acts as a floor.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>Double-declining balance, full schedule</div>
+<div class="prob"><p>Equipment 105,000, residual 5,000, 5-year life. Build the DDB schedule.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table>
+  <tr><th>Year</th><th>Calculation</th><th class="num">Depreciation</th><th class="num">Accum. depr.</th><th class="num">End NBV</th></tr>
+  <tr><td>1</td><td>105,000 × 2/5</td><td class="num">42,000</td><td class="num">42,000</td><td class="num">63,000</td></tr>
+  <tr><td>2</td><td>63,000 × 2/5</td><td class="num">25,200</td><td class="num">67,200</td><td class="num">37,800</td></tr>
+  <tr><td>3</td><td>37,800 × 2/5</td><td class="num">15,120</td><td class="num">82,320</td><td class="num">22,680</td></tr>
+  <tr><td>4</td><td>22,680 × 2/5</td><td class="num">9,072</td><td class="num">91,392</td><td class="num">13,608</td></tr>
+  <tr><td>5</td><td>plug to residual: 13,608 − 5,000</td><td class="num">8,608</td><td class="num">100,000</td><td class="num">5,000</td></tr>
+</table>
+<p>Year 5 would be 13,608 × 0.4 = 5,443, but the cap takes the asset exactly to its 5,000 residual. Total depreciation = 100,000, the same as straight-line: <b>only the timing differs</b>.</p>
+</div></details>
+</div>
+
+<div class="panel" data-calc="dep">
+  <div class="bar"><span class="pill b">CALCULATOR</span> Compare the methods<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Cost <input id="dep-cost" type="number" value="105000" style="width:110px"> Residual <input id="dep-res" type="number" value="5000" style="width:90px"> Life (years) <input id="dep-life" type="number" value="5" min="1" max="40" style="width:60px"></p>
+  <div id="dep-out"></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">KEY</span> Earnings and tax effects<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2">
+  <div><p><b>Shorter life / accelerated</b>: more expense now, lower reported income now, lower taxable income and cash taxes now.</p></div>
+  <div><p><b>Longer life / straight-line</b>: less expense now, higher reported income now, higher taxes now.</p></div>
+  </div>
+  <p>Total depreciation never changes, so a longer useful life moves expense from today into the future. A change in useful life is a <b>change in estimate</b>: applied <b>prospectively</b> (remaining NBV − residual, spread over the remaining life), with no restatement.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RULE</span> Disposals<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Voluntary (sale, trade-in, retirement) or involuntary (fire, accident). Two steps:</p>
+  <ol class="steps">
+    <li><b>Update depreciation</b> to the date of disposal.</li>
+    <li><b>Remove the asset</b>: debit accumulated depreciation, credit the asset at cost, record the cash, and plug the <b>gain</b> (credit) or <b>loss</b> (debit).</li>
+  </ol>
+  <div class="eqn"><span>Gain (loss) = cash received − net book value</span></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill g">●</span><span class="tag">slides</span>Sold after two years: gain vs loss</div>
+<div class="prob"><p>Equipment 105,000, straight-line 20,000 per year, sold after 2 years (NBV 65,000). Record the sale for 80,000 and, alternatively, for 40,000.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<div class="grid2" style="align-items:start">
+<div><p><b>For 80,000 → gain 15,000</b></p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Cash (+A)</td><td class="num">80,000</td><td class="num"></td></tr>
+<tr><td class="acct">Accumulated depreciation (−XA)</td><td class="num">40,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Equipment (−A)</td><td class="num"></td><td class="num">105,000</td></tr>
+<tr class="cr"><td class="acct">Gain on sale (+Gain, +SE)</td><td class="num"></td><td class="num">15,000</td></tr>
+</table></div>
+<div><p><b>For 40,000 → loss 25,000</b></p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Cash (+A)</td><td class="num">40,000</td><td class="num"></td></tr>
+<tr><td class="acct">Accumulated depreciation (−XA)</td><td class="num">40,000</td><td class="num"></td></tr>
+<tr><td class="acct">Loss on sale (+Loss, −SE)</td><td class="num">25,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Equipment (−A)</td><td class="num"></td><td class="num">105,000</td></tr>
+</table></div>
+</div>
+<p>In the cash flow statement (indirect method) the gain is <b>subtracted</b> from net income and the loss <b>added back</b>; the full proceeds appear under investing activities.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">practice</span>Mid-year sale and change in estimate</div>
+<div class="prob"><p>(a) A machine bought Jan 1, 2023 for 60,000 (residual 6,000, 6 years, straight-line) is sold on June 30, 2026 for 25,000. Record 2026 depreciation and the sale. (b) Instead, on Jan 1, 2026 management extends the total life to 8 years (residual unchanged). Depreciation for 2026?</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) Annual depreciation 9,000. 2026 half-year: Dr Depreciation expense 4,500 / Cr Accumulated depreciation 4,500. Accumulated depreciation = 3 × 9,000 + 4,500 = 31,500; NBV = 28,500; loss = 25,000 − 28,500 = <b>3,500</b>.</p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Cash (+A)</td><td class="num">25,000</td><td class="num"></td></tr>
+<tr><td class="acct">Accumulated depreciation (−XA)</td><td class="num">31,500</td><td class="num"></td></tr>
+<tr><td class="acct">Loss on sale (+Loss)</td><td class="num">3,500</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Machine (−A)</td><td class="num"></td><td class="num">60,000</td></tr>
+</table>
+<p>(b) NBV Jan 1, 2026 = 60,000 − 27,000 = 33,000; remaining life 8 − 3 = 5 years; depreciation = (33,000 − 6,000) / 5 = <b>5,400</b> per year, prospectively.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s21">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Depreciation<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>Cost 50,000, residual 10,000, 4 years. DDB depreciation in year 1:</div>
+    <div class="opts"><button>10,000</button><button>25,000</button><button>20,000</button><button>12,500</button></div>
+    <div class="why">50,000 × 2/4; residual is ignored except as a floor.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>Selling equipment for more than its net book value produces</div>
+    <div class="opts"><button>a loss</button><button>a revaluation surplus</button><button>an increase in accumulated depreciation</button><button>a gain on sale</button></div>
+    <div class="why">Proceeds − NBV &gt; 0.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>Extending an asset's useful life</div>
+    <div class="opts"><button>lowers depreciation expense now and raises reported income</button><button>requires restating prior years</button><button>raises total depreciation over the life</button><button>has no income effect</button></div>
+    <div class="why">A change in estimate applied prospectively; the NVIDIA and hyperscaler lever.</div>
+  </div>
+  </div>
+</div>
+
+</section>

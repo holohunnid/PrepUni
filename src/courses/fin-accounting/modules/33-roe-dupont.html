@@ -1,0 +1,117 @@
+<!-- ============ 33 ROE & DUPONT ============ -->
+<section id="s33">
+<div class="sec-head"><span class="num">33</span><h2>ROE and the DuPont identity</h2><span class="sub">financial statement analysis · profitability · NVIDIA vs the hyperscalers</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Why ratios, and why DuPont<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Managers use financial analysis for strategy (e.g. acquisitions), investors to judge performance, banks and suppliers to judge creditworthiness. Ratios make comparisons possible <b>across companies</b> (cross-sectional) and <b>over time</b> (time-series).</p>
+  <p>The key question: how well has the company performed against its competitors, and does that come from <b>operating capability</b> or from its <b>financing mix</b>? The <b>DuPont framework</b> (DuPont Corporation, 1920s) answers it by splitting ROE into three drivers, then drilling down into each.</p>
+  <p>\[\text{ROE} = \underbrace{\frac{\text{net income}}{\text{sales}}}_{\text{net profit margin}} \times \underbrace{\frac{\text{sales}}{\text{avg total assets}}}_{\text{asset turnover}} \times \underbrace{\frac{\text{avg total assets}}{\text{avg equity}}}_{\text{equity multiplier}} = \frac{\text{net income}}{\text{avg equity}}\]</p>
+  <p>Profitability × operating efficiency × financial leverage. The first two multiply to <b>ROA</b> = net income ÷ average total assets.</p>
+  <p class="muted">Data: NVIDIA FY2026 (year ended Jan 25, 2026), $ millions; Microsoft FY2026 (June 2026); Alphabet, Amazon, Meta FY2025. Ratios use <b>average</b> balances = (beginning + ending) ÷ 2.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">NVIDIA</span> The inputs ($ millions)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th>Item</th><th class="num">Beginning</th><th class="num">Ending</th><th class="num">Average</th></tr>
+    <tr><td>Total assets</td><td class="num">111,601</td><td class="num">206,803</td><td class="num">159,202</td></tr>
+    <tr><td>Shareholders' equity</td><td class="num">79,327</td><td class="num">157,293</td><td class="num">118,310</td></tr>
+    <tr><td>Long-term assets</td><td class="num">31,475</td><td class="num">81,198</td><td class="num">56,337</td></tr>
+    <tr><td>Inventory</td><td class="num">10,080</td><td class="num">21,403</td><td class="num">15,742</td></tr>
+    <tr><td>Accounts receivable</td><td class="num">23,065</td><td class="num">38,466</td><td class="num">30,766</td></tr>
+    <tr><td>Accounts payable</td><td class="num">6,310</td><td class="num">9,812</td><td class="num">8,061</td></tr>
+    <tr><td>Total liabilities</td><td class="num">32,274</td><td class="num">49,510</td><td class="num">40,892</td></tr>
+    <tr><td>Long-term liabilities</td><td class="num">14,227</td><td class="num">17,347</td><td class="num">15,787</td></tr>
+  </table>
+  <p>Income statement: revenue <b>215,938</b>; COGS 62,475; gross profit 153,463; SG&amp;A 4,579; R&amp;D 18,497; EBIT 130,387; interest expense 259; net income <b>120,067</b>. Year end: current assets 125,605; current liabilities 32,163; cash and securities 62,556.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>NVIDIA's ROE, decomposed</div>
+<div class="prob"><p>Compute ROE, net profit margin, asset turnover, equity multiplier and ROA, and check that the three drivers multiply to ROE.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table class="formula-table">
+  <tr><th>Ratio</th><th>Calculation</th><th class="num">Result</th></tr>
+  <tr><td>ROE</td><td>120,067 ÷ 118,310</td><td class="num"><b>101.5%</b></td></tr>
+  <tr><td>Net profit margin</td><td>120,067 ÷ 215,938</td><td class="num">55.6%</td></tr>
+  <tr><td>Asset turnover</td><td>215,938 ÷ 159,202</td><td class="num">1.36</td></tr>
+  <tr><td>Equity multiplier</td><td>159,202 ÷ 118,310</td><td class="num">1.35</td></tr>
+  <tr><td>ROA</td><td>120,067 ÷ 159,202</td><td class="num">75.4%</td></tr>
+</table>
+<p>Check: 0.556 × 1.356 × 1.346 = 1.015 ✓. ROA = 0.556 × 1.356 = 0.754 ✓.</p>
+</div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">COMPARE</span> ROE in a nutshell<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th class="num">ROE</th><th class="num">Net margin</th><th class="num">Asset turnover</th><th class="num">Equity multiplier</th><th class="num">ROA</th></tr>
+    <tr><td>NVIDIA</td><td class="num">101.5%</td><td class="num">55.6%</td><td class="num">1.36</td><td class="num">1.35</td><td class="num">75.4%</td></tr>
+    <tr><td>Microsoft</td><td class="num">34.0%</td><td class="num">40.3%</td><td class="num">0.48</td><td class="num">1.75</td><td class="num">19.4%</td></tr>
+    <tr><td>Alphabet</td><td class="num">35.7%</td><td class="num">32.8%</td><td class="num">0.77</td><td class="num">1.41</td><td class="num">25.3%</td></tr>
+    <tr><td>Amazon</td><td class="num">22.3%</td><td class="num">10.8%</td><td class="num">0.99</td><td class="num">2.07</td><td class="num">10.8%</td></tr>
+    <tr><td>Meta</td><td class="num">30.2%</td><td class="num">30.1%</td><td class="num">0.63</td><td class="num">1.61</td><td class="num">18.8%</td></tr>
+  </table>
+  <p><b>Reading it</b>: NVIDIA's ROE is about three times the hyperscalers' and comes from <b>profitability and efficiency, not debt</b>: it has the highest margin, the highest turnover and the lowest leverage. Amazon has the most leverage (2.07) and the lowest ROE: a thin retail margin only partly offset by turnover. Hyperscaler turnover is low and falling (Microsoft 0.55 in FY2023 → 0.48; Amazon 1.16 in 2022 → 0.99) as data centers pile onto their balance sheets.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">DRILL DOWN</span> Inside the profit margin<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th class="num">NVIDIA</th><th class="num">Microsoft</th><th class="num">Alphabet</th><th class="num">Amazon</th><th class="num">Meta</th></tr>
+    <tr><td>Gross margin</td><td class="num">71.1%</td><td class="num">67.9%</td><td class="num">59.7%</td><td class="num">50.3%</td><td class="num">82.0%</td></tr>
+    <tr><td>SG&amp;A ÷ sales</td><td class="num">2.1%</td><td class="num">10.4%</td><td class="num">12.5%</td><td class="num">8.1%</td><td class="num">12.0%</td></tr>
+    <tr><td>R&amp;D ÷ sales</td><td class="num">8.6%</td><td class="num">10.7%</td><td class="num">15.2%</td><td class="num">15.1%</td><td class="num">28.5%</td></tr>
+    <tr><td>SG&amp;A + R&amp;D</td><td class="num">10.7%</td><td class="num">21.2%</td><td class="num">27.6%</td><td class="num">23.3%</td><td class="num">40.6%</td></tr>
+  </table>
+  <p>NVIDIA: gross margin 153,463 ÷ 215,938 = 71.1%, software-like for a chip seller (design and ecosystem, outsourced manufacturing; scarce chips give pricing power). Its main operating cost is R&amp;D (18,497 ÷ 215,938 = 8.6%); SG&amp;A is just 2.1%. Meta's 82% gross margin reflects advertising, but it spends 28.5% of sales on R&amp;D (and Reality Labs lost ~$19.2bn). Amazon's 50% reflects its retail mix.</p>
+  </div>
+</div>
+
+<div class="panel" data-calc="dupont">
+  <div class="bar"><span class="pill b">CALCULATOR</span> DuPont from raw numbers<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Net income <input id="dp-ni" type="number" value="120067" style="width:110px"> Sales <input id="dp-s" type="number" value="215938" style="width:110px"> Avg total assets <input id="dp-a" type="number" value="159202" style="width:110px"> Avg equity <input id="dp-e" type="number" value="118310" style="width:110px"></p>
+  <div id="dp-out"></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">slides</span>"With Amazon's leverage…"</div>
+<div class="prob"><p>The slides note that with Amazon's equity multiplier NVIDIA's ROE would be about 156%. Verify. Should a company with such margins take on more debt?</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>ROE = 55.6% × 1.36 × 2.07 ≈ <b>156%</b>. Leverage magnifies returns only while the return on assets exceeds the after-tax cost of debt, and it commits the company to fixed interest; a downturn in a cyclical chip business would then hit equity harder. NVIDIA does not need outside funding (capital acquisitions ratio 17x), so extra debt would add risk for a cosmetic ROE gain; it returns cash through buybacks instead (which also raise the multiplier by shrinking equity).</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s33">
+  <div class="bar"><span class="pill g">QUICK TEST</span> DuPont<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>Net margin 10%, asset turnover 1.5, equity multiplier 2. ROE:</div>
+    <div class="opts"><button>13.5%</button><button>15%</button><button>30%</button><button>3%</button></div>
+    <div class="why">0.10 × 1.5 × 2.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>An all-equity company has an equity multiplier of</div>
+    <div class="opts"><button>1</button><button>0</button><button>2</button><button>undefined</button></div>
+    <div class="why">Assets = equity.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">3</span>NVIDIA's very high ROE is driven mainly by</div>
+    <div class="opts"><button>high leverage</button><button>share buybacks only</button><button>low taxes</button><button>margin and turnover</button></div>
+    <div class="why">Its multiplier (1.35) is the lowest of the five.</div>
+  </div>
+  </div>
+</div>
+
+</section>

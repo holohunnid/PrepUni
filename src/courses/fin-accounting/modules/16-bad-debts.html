@@ -1,0 +1,174 @@
+<!-- ============ 16 BAD DEBTS, CASH, CONTROL ============ -->
+<section id="s16">
+<div class="sec-head"><span class="num">16</span><h2>Bad debts, cash &amp; control</h2><span class="sub">ch 6 · allowance method · % of sales vs aging · NVIDIA · internal control</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Expense now, for a customer you cannot name yet<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Selling on credit boosts sales but brings costs: administration, delay, and <b>bad debts</b> (customers who never pay). Matching says the <b>bad debt expense</b> belongs in the period of the sale. But at year end we do not know <i>which</i> customer will default. Waiting would push the expense into a later period.</p>
+  <p><b>Solution: the allowance method.</b> Estimate the total bad debts now, record the expense with an adjusting entry, and park the estimate in a <b>contra-asset</b>, the <b>Allowance for Doubtful Accounts</b>. When a specific account later proves uncollectible, it is <b>written off</b> against the allowance, with <b>no new expense</b>.</p>
+  </div>
+</div>
+
+<div class="grid2" style="align-items:start">
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> Receivables<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <ul>
+    <li><b>Accounts receivable</b>: open-account credit sales.</li>
+    <li><b>Notes receivable</b>: written promises to pay, with stated terms (often interest).</li>
+    <li><b>Trade</b> (from sales) vs <b>nontrade</b> (e.g. employee loans).</li>
+    <li><b>Current</b> (collected within a year) vs <b>noncurrent</b>.</li>
+  </ul>
+  <p>A growing A/R balance can mean growing sales, or growing collection risk.</p>
+  </div>
+</div>
+<div class="panel">
+  <div class="bar"><span class="pill g">KEY</span> The three entries<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="why" colspan="3">1 · Year end: record the estimate (adjusting entry)</td></tr>
+<tr><td class="acct">Bad debt expense (+E, −SE)</td><td class="num">75,995</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Allowance for doubtful accounts (+XA, −A)</td><td class="num"></td><td class="num">75,995</td></tr>
+<tr><td class="why" colspan="3">2 · Later: write off a specific customer</td></tr>
+<tr><td class="acct">Allowance for doubtful accounts (−XA)</td><td class="num">x</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Accounts receivable (−A)</td><td class="num"></td><td class="num">x</td></tr>
+<tr><td class="why" colspan="3">3 · If a written-off customer pays after all (recovery)</td></tr>
+<tr><td class="acct">Accounts receivable (+A)</td><td class="num">x</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Allowance for doubtful accounts (+XA)</td><td class="num"></td><td class="num">x</td></tr>
+<tr><td class="acct">Cash (+A)</td><td class="num">x</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Accounts receivable (−A)</td><td class="num"></td><td class="num">x</td></tr>
+</table>
+  <p class="muted">Entry 3 is standard textbook practice (not on the slides). Bad debt expense is a selling expense.</p>
+  </div>
+</div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">BALANCE SHEET</span> Net realizable value<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table class="fs">
+<tr><td>Accounts receivable, gross</td><td class="num">1,641,000</td></tr>
+<tr><td>Less: allowance for doubtful accounts</td><td class="num">(75,995)</td></tr>
+<tr class="tt"><td>Accounts receivable, net (net realizable value)</td><td class="num">1,565,005</td></tr>
+</table>
+  <p>Why not reduce A/R directly? Because we do not know which invoices will go bad; the customer accounts stay on the books until a specific one is written off. The allowance lets the balance sheet show what the firm <b>expects to collect</b>.</p>
+  <div class="note warn"><div class="t">The write-off changes nothing that matters</div><p>A write-off reduces A/R and the allowance by the same amount: <b>net A/R, total assets and net income are unchanged</b>. The expense was already recorded through the estimate.</p></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">METHODS</span> Two ways to estimate<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p><b>I · Percentage of credit sales</b> (income-statement focus)</p>
+  <p>Expense = historical loss rate × this period's credit sales, debited <b>regardless of the allowance's existing balance</b>.</p>
+  <p>Deckers: 1.0% × 1,500,000 = <b>15,000</b> bad debt expense.</p>
+  <p class="muted">Asks: how much expense belongs on this year's income statement? Simple; backward-looking.</p>
+  </div>
+  <div>
+  <p><b>II · Aging of receivables</b> (balance-sheet focus)</p>
+  <table>
+    <tr><th>Age</th><th class="num">A/R</th><th class="num">%</th><th class="num">Est. uncollectible</th></tr>
+    <tr><td>Not yet due</td><td class="num">115,000</td><td class="num">2%</td><td class="num">2,300</td></tr>
+    <tr><td>1–90 days past due</td><td class="num">69,000</td><td class="num">10%</td><td class="num">6,900</td></tr>
+    <tr><td>Over 90 days</td><td class="num">46,000</td><td class="num">30%</td><td class="num">13,800</td></tr>
+    <tr><td><b>Target ending allowance</b></td><td class="num">230,000</td><td></td><td class="num"><b>23,000</b></td></tr>
+  </table>
+  <p>The aging gives the <b>target balance</b>. If the allowance already has an 8,000 credit balance, the entry adds only the difference: <b>15,000</b>.</p>
+  <p class="muted">The slide prints the A/R total as 245,000; the three rows sum to 230,000. The allowance target of 23,000 is correct.</p>
+  </div>
+  </div>
+  <div class="note tip"><div class="t">The classic exam trap</div><p>% of sales → the result <b>is the expense</b>. Aging → the result <b>is the ending allowance</b>; the expense = target − existing credit balance (or target + existing <i>debit</i> balance, if write-offs exceeded the allowance).</p></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill g">●</span><span class="tag">slides</span>XYZ Inc., 2020</div>
+<div class="prob"><p>Credit sales were $800,000; the estimated bad debt rate is 1% of credit sales. (a) Record the bad debt adjustment. (b) On Dec 31 a $2,500 receivable from March is written off.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">(a)</td><td class="acct">Bad debt expense (+E)</td><td class="num">8,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Allowance for doubtful accounts (+XA)</td><td class="num"></td><td class="num">8,000</td></tr>
+<tr><td class="why" colspan="4">800,000 × 1%.</td></tr>
+<tr><td class="date">(b)</td><td class="acct">Allowance for doubtful accounts (−XA)</td><td class="num">2,500</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Accounts receivable (−A)</td><td class="num"></td><td class="num">2,500</td></tr>
+</table>
+<p>Entry (b) touches only balance-sheet accounts. It is <b>not a second expense</b>: it confirms which customer the estimate was for.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">practice</span>Aging with a debit balance</div>
+<div class="prob"><p>Before adjustment the allowance has a <b>debit</b> balance of 1,200 (write-offs exceeded last year's estimate). The aging schedule says the allowance should be 9,500. Record the adjustment and give the ending allowance. What would the expense be with % of sales at 1.5% of 600,000?</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>Aging: expense = 9,500 + 1,200 = <b>10,700</b> (Dr Bad debt expense / Cr Allowance), ending allowance 9,500 credit.</p>
+<p>% of sales: expense = 1.5% × 600,000 = <b>9,000</b>; ending allowance = 9,000 − 1,200 = 7,800 credit.</p>
+</div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">NVIDIA</span> Spotlight: a flat $4 million allowance<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th>Allowance ($M), 10-K Schedule II</th><th class="num">Beg.</th><th class="num">Additions</th><th class="num">Deductions</th><th class="num">End</th></tr>
+    <tr><td>FY2024</td><td class="num">4</td><td class="num">—</td><td class="num">—</td><td class="num">4</td></tr>
+    <tr><td>FY2025</td><td class="num">4</td><td class="num">—</td><td class="num">—</td><td class="num">4</td></tr>
+    <tr><td>FY2026</td><td class="num">4</td><td class="num">—</td><td class="num">—</td><td class="num">4</td></tr>
+  </table>
+  <p>Additions = bad debt expense; deductions = write-offs. Zero of either for three years, while A/R (net) grew from about $10.0bn (FY2024) to $23.1bn (FY2025) and $38.5bn (FY2026). The receivable is concentrated in a few large, creditworthy customers: two direct customers held 17% and 16% of FY2025 A/R (disclosed only as "Customer A", "Customer B").</p>
+  <p><b>Discussion questions from the slides.</b></p>
+  <ol class="steps">
+    <li><i>Is a flat allowance evidence the estimate is realistic, or that it has not been revisited?</i> With zero write-offs history supports a low rate, but an allowance that does not move while A/R quadruples has clearly not been re-estimated on the larger, more concentrated balance.</li>
+    <li><i>Does "large and famous" justify a near-zero rate?</i> It lowers default probability, but concentration creates a different risk: one customer's problem would hit a third of the receivable at once.</li>
+    <li><i>Where would a customer slowdown show first?</i> Probably in <b>A/R turnover</b> (slower collection, rising days sales outstanding) and in revenue growth, before the allowance, which management adjusts by judgement.</li>
+  </ol>
+  </div>
+</div>
+
+<div class="grid2" style="align-items:start">
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> Cash and cash equivalents<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p><b>Cash</b>: currency, coins, bank deposits (checking, savings). <b>Cash equivalents</b>: short-term, highly liquid investments, easily converted into a known amount of cash, close to maturity, insensitive to interest-rate changes (money orders, checks, certificates of deposit, Treasury bills). Usually one line on the balance sheet.</p>
+  </div>
+</div>
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> Internal control of cash<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p><b>Internal control</b>: policies and procedures that properly account for assets, safeguard them and keep records accurate. Cash is the asset most exposed to theft and fraud. Four functions: <b>recording, custody, authorization</b>, and their <b>separation of duties</b>: the person handling cash must not record cash transactions, and every disbursement must be authorized. Separation of duties is the single most important control.</p>
+  </div>
+</div>
+</div>
+
+<div class="panel quiz" data-quiz="s16">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Bad debts<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">1</span>Writing off a specific uncollectible account under the allowance method</div>
+    <div class="opts"><button>increases bad debt expense</button><button>reduces net income</button><button>reduces net accounts receivable</button><button>leaves net accounts receivable unchanged</button></div>
+    <div class="why">A/R and the allowance fall by the same amount.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">2</span>Aging says the allowance should be 12,000; it has a 3,000 credit balance. Bad debt expense:</div>
+    <div class="opts"><button>12,000</button><button>9,000</button><button>15,000</button><button>3,000</button></div>
+    <div class="why">Bring the account to its target: 12,000 − 3,000.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>The percentage-of-credit-sales method focuses on</div>
+    <div class="opts"><button>the income statement expense</button><button>the ending allowance balance</button><button>cash collections</button><button>write-offs</button></div>
+    <div class="why">Aging is the balance-sheet method.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">4</span>The most important control over cash is</div>
+    <div class="opts"><button>daily counts by the cashier</button><button>keeping cash in a safe</button><button>separating custody from recording</button><button>paying by check</button></div>
+    <div class="why">Separation of duties.</div>
+  </div>
+  </div>
+</div>
+
+</section>

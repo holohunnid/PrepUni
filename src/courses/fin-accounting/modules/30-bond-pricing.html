@@ -1,0 +1,145 @@
+<!-- ============ 30 BOND PRICING ============ -->
+<section id="s30">
+<div class="sec-head"><span class="num">30</span><h2>Bond pricing</h2><span class="sub">ch 9 · liabilities · warranties · par, discount, premium · present value</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Price at the market rate, account at the market rate<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>A <b>liability</b> is an obligation to pay cash, or provide goods or services, as a result of past events. <b>Current</b> liabilities are due within a year (payables, wages and taxes owed, accrued expenses, current maturities of long-term debt, warranties, <b>contract liabilities</b>, the ASC 606 / IFRS 15 name for unearned revenue). <b>Long-term</b> liabilities are measured at the <b>present value</b> of future payments: bonds, leases, pensions.</p>
+  <p>The key idea of this chapter: a bond's price is the present value of its payments at the <b>market rate</b>, and interest expense follows that market rate, not the coupon. So interest expense is rarely equal to the cash paid.</p>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="bar">WORKED EXAMPLE · Warranty provision</div>
+  <div class="body">
+  <p>Expected warranty costs are 3% of current sales of $20 million. Matching: record the expense in the period of the sale.</p>
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Warranty expense (+E, −SE)</td><td class="num">600,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Estimated warranty liability (+L)</td><td class="num"></td><td class="num">600,000</td></tr>
+</table>
+  <p>This is an <b>assurance-type</b> warranty. A warranty <b>sold separately</b> is service-type: a separate performance obligation, recorded as a contract liability until the service is performed.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> Bond vocabulary<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <ul>
+    <li><b>Face (par) value</b>: amount repaid at maturity, usually $1,000 per bond.</li>
+    <li><b>Coupon rate</b> (stated, nominal): contractual interest on face value, usually paid every six months.</li>
+    <li><b>Market rate</b> (yield, effective rate): what investors demand on the issue date for that risk.</li>
+    <li><b>Negotiable</b>: tradable between investors. <b>Private placement</b>: borrowed directly from an institution, not traded, terms negotiated.</li>
+    <li><b>Floating rates</b> track a benchmark; LIBOR ended for USD on June 30, 2023 → SOFR (USD), SONIA (GBP), €STR, SARON (CHF).</li>
+    <li><b>Green bonds</b> commit proceeds to eligible projects; <b>sustainability-linked bonds</b> step up the coupon if a target is missed.</li>
+  </ul>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RULE</span> Issue price<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>\[P = \sum_{t=1}^{n} \frac{C}{(1+i)^t} + \frac{F}{(1+i)^n} = C\cdot\frac{1-(1+i)^{-n}}{i} + \frac{F}{(1+i)^n}\]</p>
+  <p>with \(C\) the coupon per period, \(F\) face value, \(i\) the market rate <b>per period</b>, \(n\) the number of periods. Semi-annual coupons: halve the annual rates, double the years.</p>
+  <table>
+    <tr><th>Market rate vs coupon</th><th>Issue price</th><th>Name</th></tr>
+    <tr><td>Market = coupon</td><td>= face</td><td>Par</td></tr>
+    <tr><td>Market &gt; coupon</td><td>&lt; face</td><td><b>Discount</b> = face − proceeds</td></tr>
+    <tr><td>Market &lt; coupon</td><td>&gt; face</td><td><b>Premium</b> = proceeds − face</td></tr>
+  </table>
+  <p>Intuition: nobody pays 1,000 for a 10% coupon when the market asks 12%, so the price falls until the yield is 12%.</p>
+  <p class="muted">Running example: 10,000 bonds of $1,000 (face $10M), issued Dec 31, 2024, due Dec 31, 2026, 10% annual coupon paid semi-annually = $500,000 every six months, 4 periods.</p>
+  </div>
+</div>
+
+<div class="grid2" style="align-items:start">
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill g">●</span><span class="tag">slides</span>At par (market 10%)</div>
+<div class="prob"><p>Record issue, coupons and repayment.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Dec 31, 2024</td><td class="acct">Cash (+A)</td><td class="num">10,000,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Bonds payable (+L)</td><td class="num"></td><td class="num">10,000,000</td></tr>
+<tr><td class="date">each Jun 30 / Dec 31</td><td class="acct">Interest expense (+E)</td><td class="num">500,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">500,000</td></tr>
+<tr><td class="date">Dec 31, 2026</td><td class="acct">Bonds payable (−L)</td><td class="num">10,000,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">10,000,000</td></tr>
+</table>
+<p>Liability stays at face; expense = coupon; total interest 2,000,000.</p>
+</div></details>
+</div>
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>At a discount (market 12%, 6% per half-year)</div>
+<div class="prob"><p>Compute the issue price and record the issue.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<table>
+  <tr><th>Payment</th><th class="num">t</th><th class="num">1/1.06<sup>t</sup></th><th class="num">PV</th></tr>
+  <tr><td>Coupon 500,000</td><td class="num">1</td><td class="num">0.9434</td><td class="num">471,698</td></tr>
+  <tr><td>Coupon 500,000</td><td class="num">2</td><td class="num">0.8900</td><td class="num">444,998</td></tr>
+  <tr><td>Coupon 500,000</td><td class="num">3</td><td class="num">0.8396</td><td class="num">419,810</td></tr>
+  <tr><td>Coupon 500,000</td><td class="num">4</td><td class="num">0.7921</td><td class="num">396,047</td></tr>
+  <tr><td>Face 10,000,000</td><td class="num">4</td><td class="num">0.7921</td><td class="num">7,920,937</td></tr>
+  <tr><td><b>Issue price</b></td><td></td><td></td><td class="num"><b>9,653,489</b></td></tr>
+</table>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Cash (+A)</td><td class="num">9,653,489</td><td class="num"></td></tr>
+<tr><td class="acct">Discount on bonds payable (+XL, −L)</td><td class="num">346,511</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Bonds payable (+L)</td><td class="num"></td><td class="num">10,000,000</td></tr>
+</table>
+<table class="fs">
+<tr><td>Bonds payable, 10%, due Dec 31, 2026</td><td class="num">10,000,000</td></tr>
+<tr><td>Less: discount on bonds payable</td><td class="num">(346,511)</td></tr>
+<tr class="tt"><td>Net liability (carrying amount)</td><td class="num">9,653,489</td></tr>
+</table>
+<p>Excel: <code>=PV(6%,4,500000,10000000)</code> → −9,653,489. The 346,511 discount is <b>extra interest</b> spread over the life.</p>
+</div></details>
+</div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>At a premium (market 8%, 4% per half-year)</div>
+<div class="prob"><p>Compute the issue price and record the issue.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>PV factors at 4%: 0.9615, 0.9246, 0.8890, 0.8548 → coupons 480,769 + 462,278 + 444,498 + 427,402; face 8,548,042. <b>Issue price 10,362,990</b>.</p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Cash (+A)</td><td class="num">10,362,990</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Premium on bonds payable (+L)</td><td class="num"></td><td class="num">362,990</td></tr>
+<tr class="cr"><td class="acct">Bonds payable (+L)</td><td class="num"></td><td class="num">10,000,000</td></tr>
+</table>
+<p>The premium <b>reduces</b> interest cost: total interest expense = 2,000,000 − 362,990 = <b>1,637,010</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">practice</span>Price a 5-year bond</div>
+<div class="prob"><p>Face 1,000,000, 6% annual coupon paid annually, 5 years, market rate 5%. Price, and premium or discount?</p></div>
+<details><summary>Solution</summary><div class="sol"><p>Annuity factor \((1-1.05^{-5})/0.05 = 4.3295\); \(1.05^{-5} = 0.7835\). Price = 60,000 × 4.3295 + 1,000,000 × 0.7835 = 259,769 + 783,526 = <b>1,043,295</b>: a premium of 43,295 (market &lt; coupon).</p></div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s30">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Bond pricing<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>Coupon 5%, market 7%. The bond is issued at</div>
+    <div class="opts"><button>par</button><button>a discount</button><button>a premium</button><button>face plus accrued interest</button></div>
+    <div class="why">Market &gt; coupon → price below face.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>On the balance sheet, a discount on bonds payable is</div>
+    <div class="opts"><button>an asset</button><button>an expense</button><button>added to bonds payable</button><button>a contra-liability deducted from bonds payable</button></div>
+    <div class="why">Net liability = face − unamortized discount.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>Total interest expense over the life of a bond issued at a discount equals</div>
+    <div class="opts"><button>coupons + discount</button><button>coupons only</button><button>coupons − discount</button><button>face × market rate</button></div>
+    <div class="why">2,000,000 + 346,511 = 2,346,511 in the example.</div>
+  </div>
+  </div>
+</div>
+
+</section>

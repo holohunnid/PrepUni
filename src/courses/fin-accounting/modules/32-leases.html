@@ -1,0 +1,164 @@
+<!-- ============ 32 LEASES ============ -->
+<section id="s32">
+<div class="sec-head"><span class="num">32</span><h2>Leases: ASC 842 vs IFRS 16</h2><span class="sub">ch 9 · right-of-use asset · lease liability · the truck, three ways · NVIDIA</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> From off-balance-sheet rent to right-of-use assets<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>A <b>lease</b> gives the lessee the right to use an asset for a period in exchange for payments to the lessor, who keeps legal title. A contract contains a lease when there is an <b>identified asset</b> and the customer <b>controls its use</b> (gets substantially all the benefits and directs how it is used). A supplier's right to substitute the asset, or a pure service, points away from a lease.</p>
+  <p>Leasing is an alternative to buying with debt. Before 2019 many leases stayed <b>off the balance sheet</b>, so two airlines with the same planes could look completely different. IFRS 16 and ASC 842 (both 2016, effective 2019) put (almost) every lease on the balance sheet: a <b>right-of-use (ROU) asset</b> and a <b>lease liability</b> at the present value of the payments.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">HISTORY</span> Before 2019: operating vs capital (finance) leases<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th>Operating lease</th><th>Capital (U.S.) / finance (IAS 17) lease</th></tr>
+    <tr><td>Substance</td><td>Rental: lessor keeps risks and rewards</td><td>Purchase on credit</td></tr>
+    <tr><td>Lessee balance sheet</td><td>Nothing</td><td>Asset and liability at PV of payments</td></tr>
+    <tr><td>Income statement</td><td>Rent expense</td><td>Depreciation + interest</td></tr>
+    <tr><td>Cash flows</td><td>All operating</td><td>Principal financing; interest operating (U.S.)</td></tr>
+  </table>
+  <p><b>ASC 840</b>: capital lease if <i>any one</i> of: term ≥ 75% of economic life; ownership transfers; bargain purchase option; PV of payments ≥ 90% of fair value. <b>IAS 17</b>: judgement on whether substantially all risks and rewards transfer, no bright lines.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">STANDARDS</span> ASC 842 vs IFRS 16<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th>U.S. GAAP: ASC 842</th><th>IFRS 16</th></tr>
+    <tr><td>Issued / effective</td><td>Feb 2016; public cos. FY beginning after Dec 15, 2018 (private after Dec 15, 2021)</td><td>Jan 2016; Jan 1, 2019</td></tr>
+    <tr><td>Lessee model</td><td><b>Two types</b>: finance and operating, both on balance sheet</td><td><b>One model</b>: all like finance leases</td></tr>
+    <tr><td>Exemptions</td><td>Leases ≤ 12 months</td><td>≤ 12 months, and low-value assets</td></tr>
+    <tr><td>Lessor</td><td>Little changed</td><td>Little changed</td></tr>
+  </table>
+  <p><b>ASC 842 finance lease</b> if any one of five criteria holds: (1) ownership transfers; (2) purchase option reasonably certain to be exercised; (3) term is a major part of remaining economic life (~75%); (4) PV of payments ≈ substantially all of fair value (~90%); (5) specialized asset with no alternative use for the lessor. Otherwise operating.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill r">●●●</span><span class="tag">slides</span>The truck: measure, then expense three ways</div>
+<div class="prob"><p>A 4-year truck lease; payments of 16,462 at the end of each year; discount rate 12% (the rate implicit in the lease, or else the lessee's incremental borrowing rate). No initial direct costs, prepayments or incentives. (a) Initial lease liability and ROU asset. (b) Liability schedule. (c) Expense pattern under a finance lease / IFRS 16 vs a U.S. operating lease. (d) Year-1 entries and year-end balances.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) Liability = 16,462 × (0.8929 + 0.7972 + 0.7118 + 0.6355) = 16,462 × 3.0373 = <b>50,000</b>. ROU asset = liability + initial direct costs + prepaid payments − incentives = <b>50,000</b>.</p>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Commencement</td><td class="acct">Truck right-of-use asset (+A)</td><td class="num">50,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Lease liability (+L)</td><td class="num"></td><td class="num">50,000</td></tr>
+</table>
+<p>(b)</p>
+<table>
+  <tr><th></th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th><th class="num">Year 4</th><th class="num">Total</th></tr>
+  <tr><td>Interest (12% × opening liability)</td><td class="num">6,000</td><td class="num">4,745</td><td class="num">3,339</td><td class="num">1,764</td><td class="num">15,848</td></tr>
+  <tr><td>Principal (payment − interest)</td><td class="num">10,462</td><td class="num">11,717</td><td class="num">13,123</td><td class="num">14,698</td><td class="num">50,000</td></tr>
+  <tr><td>Closing liability</td><td class="num">39,538</td><td class="num">27,821</td><td class="num">14,698</td><td class="num">0</td><td></td></tr>
+</table>
+<p>(c)</p>
+<table>
+  <tr><th></th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th><th class="num">Year 4</th><th class="num">Total</th></tr>
+  <tr><td>Depreciation (50,000 / 4)</td><td class="num">12,500</td><td class="num">12,500</td><td class="num">12,500</td><td class="num">12,500</td><td class="num">50,000</td></tr>
+  <tr><td>+ Interest</td><td class="num">6,000</td><td class="num">4,745</td><td class="num">3,339</td><td class="num">1,764</td><td class="num">15,848</td></tr>
+  <tr><td><b>= Finance lease / IFRS 16</b></td><td class="num">18,500</td><td class="num">17,245</td><td class="num">15,839</td><td class="num">14,264</td><td class="num">65,848</td></tr>
+  <tr><td><b>U.S. operating lease</b> (straight-line)</td><td class="num">16,462</td><td class="num">16,462</td><td class="num">16,462</td><td class="num">16,462</td><td class="num">65,848</td></tr>
+  <tr><td>Cash paid</td><td class="num">16,462</td><td class="num">16,462</td><td class="num">16,462</td><td class="num">16,462</td><td class="num">65,848</td></tr>
+</table>
+<p>Same total, different timing: finance / IFRS 16 expense is <b>front-loaded</b> (interest is highest when the liability is highest).</p>
+<p>(d) Year-1 entries.</p>
+<div class="grid2" style="align-items:start">
+<div><p><b>Finance lease and IFRS 16</b></p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Interest expense (+E)</td><td class="num">6,000</td><td class="num"></td></tr>
+<tr><td class="acct">Lease liability (−L)</td><td class="num">10,462</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">16,462</td></tr>
+<tr><td class="acct">Depreciation expense (+E)</td><td class="num">12,500</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Accumulated depreciation, ROU asset (+XA)</td><td class="num"></td><td class="num">12,500</td></tr>
+</table>
+<p>Cash flows: principal 10,462 financing; interest 6,000 operating (U.S.), operating or financing (IFRS today), financing (IFRS 18).</p></div>
+<div><p><b>U.S. GAAP operating lease</b></p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Lease liability (−L)</td><td class="num">16,462</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">16,462</td></tr>
+<tr><td class="acct">Lease cost (operating expense)</td><td class="num">16,462</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Lease liability (interest accretion, +L)</td><td class="num"></td><td class="num">6,000</td></tr>
+<tr class="cr"><td class="acct">ROU asset (balancing amount, −A)</td><td class="num"></td><td class="num">10,462</td></tr>
+</table>
+<p>Whole payment is an operating cash flow.</p></div>
+</div>
+<table>
+  <tr><th>End of year 1</th><th class="num">Expense</th><th class="num">ROU asset</th><th class="num">Lease liability</th></tr>
+  <tr><td>Finance lease / IFRS 16</td><td class="num">18,500</td><td class="num">37,500</td><td class="num">39,538</td></tr>
+  <tr><td>U.S. operating lease</td><td class="num">16,462</td><td class="num">39,538</td><td class="num">39,538</td></tr>
+</table>
+</div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">EFFECTS</span> On the statements and ratios<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th>U.S. operating</th><th>U.S. finance</th><th>IFRS 16</th></tr>
+    <tr><td>Balance sheet</td><td colspan="3">ROU asset and lease liability in all three</td></tr>
+    <tr><td>Income statement</td><td>Single lease cost (opex)</td><td>Amortization + interest</td><td>Depreciation + interest</td></tr>
+    <tr><td>CF: principal</td><td>Operating</td><td>Financing</td><td>Financing</td></tr>
+    <tr><td>CF: interest</td><td>Operating</td><td>Operating</td><td>Op. or fin. (IFRS 18: fin.)</td></tr>
+  </table>
+  <p>Excluded from the liability (expensed, operating cash flows): short-term and low-value leases, variable payments (e.g. usage-based). Lessees may elect not to separate non-lease components (e.g. maintenance).</p>
+  <table>
+    <tr><th>Measure (vs off-balance-sheet)</th><th>IFRS 16</th><th>U.S. operating lease</th></tr>
+    <tr><td>Debt, total liabilities</td><td>Up</td><td>Up</td></tr>
+    <tr><td>Total assets</td><td>Up</td><td>Up</td></tr>
+    <tr><td>EBITDA</td><td>Up (rent removed)</td><td>Unchanged</td></tr>
+    <tr><td>EBIT</td><td>Up (only depreciation stays)</td><td>Unchanged</td></tr>
+    <tr><td>Net income</td><td>Lower early, higher later</td><td>Straight-line, as before</td></tr>
+    <tr><td>ROA, asset turnover</td><td>Down</td><td>Down</td></tr>
+  </table>
+  <div class="note warn"><div class="t">Common mistake</div><p>IFRS 16 <b>does</b> change the timing of net income (front-loaded). A U.S. operating lease leaves operating income unchanged; only the balance sheet changes. In DuPont terms: more assets lower turnover and ROA and raise the equity multiplier, without changing operating efficiency.</p></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">NVIDIA</span> What does it lease?<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid3">
+    <div class="note fin"><div class="t">$2,944M</div><p>Lease liability on the balance sheet, Jan 25, 2026 ($372M current, $2,572M long-term). Mainly operating leases: offices and data centers.</p></div>
+    <div class="note fin"><div class="t">$462M</div><p>Operating lease cost, fiscal 2026 (up 72% from $269M in fiscal 2024).</p></div>
+    <div class="note fin"><div class="t">$22.7bn</div><p>Leases signed but not yet started (mainly data centers, fiscal 2027–2030, 1.8 to 20 years): ~7.7× today's liability.</p></div>
+  </div>
+  <p>Also: <b>$27bn</b> of multi-year commitments to rent computing power from cloud providers ($7bn, 6, 5, 5, 2, 2 from fiscal 2027). Weighted average discount rate 4.38%, remaining term 8.8 years.</p>
+  <p><b>Q1: Is a cloud capacity contract a lease?</b> Three tests, all needed: (1) <b>identified asset</b> (named servers or a dedicated hall, vs capacity from a shared pool the provider can substitute); (2) <b>substantially all economic benefits</b> (dedicated for the term vs shared or resellable); (3) <b>right to direct use</b> (customer decides what runs, vs provider decides and delivers output). NVIDIA's 10-K says capacity "may be reduced, terminated or sold to others" by the providers: NVIDIA does not control a specific asset, so these look like <b>service contracts</b>, expensed as used and disclosed as commitments. The contract terms decide.</p>
+  <p><b>Q2: What if the $22.7bn were on the balance sheet?</b> Liabilities, debt/equity, total assets and the equity multiplier go up; asset turnover, ROA and the current ratio go down; net income, ROE and operating margin barely move (U.S. operating leases keep a straight-line cost); EBITDA, EBIT and interest coverage unchanged under GAAP (up under IFRS 16). Caveat: 22.7bn is the sum of <b>undiscounted</b> future payments; the liability at commencement is their PV at ~4.4%, so smaller. The ROU asset equals it, so equity does not change.</p>
+  </div>
+</div>
+
+<div class="panel quiz" data-quiz="s32">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Leases<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>Under IFRS 16 a lessee's 5-year office lease is expensed as</div>
+    <div class="opts"><button>a single straight-line rent expense</button><button>nothing: it is off balance sheet</button><button>depreciation plus interest</button><button>a financing cash outflow only</button></div>
+    <div class="why">One model for all leases.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>Moving from off-balance-sheet rent to IFRS 16, EBITDA</div>
+    <div class="opts"><button>rises</button><button>falls</button><button>is unchanged</button><button>becomes negative</button></div>
+    <div class="why">Rent disappears; depreciation and interest sit below EBITDA.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">3</span>Total expense over the full life of a lease is</div>
+    <div class="opts"><button>highest under IFRS 16</button><button>highest for U.S. operating leases</button><button>zero for operating leases</button><button>the same in every pattern</button></div>
+    <div class="why">65,848 in the truck example; only timing differs.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">4</span>Which is <i>not</i> an ASC 842 finance-lease criterion?</div>
+    <div class="opts"><button>Ownership transfers at the end</button><button>The lessee pays monthly</button><button>PV of payments ≈ all of fair value</button><button>Specialized asset with no alternative use</button></div>
+    <div class="why">Payment frequency is irrelevant.</div>
+  </div>
+  </div>
+</div>
+
+</section>

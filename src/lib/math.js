@@ -7,10 +7,12 @@
 // rendering produced — it just happens once, on the build machine.
 import katex from 'katex';
 
-const DELIMS = [
-  { left: '$$', right: '$$', display: true },
-  { left: '$', right: '$', display: false },
-];
+// Two delimiter sets. 'dollar' (the default) is auto-render's. 'paren' is for
+// courses where '$' is ordinary text (currency): math is written \( \) and \[ \].
+const DELIM_SETS = {
+  dollar: { list: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], re: /(\$\$|\$)/, probe: '$' },
+  paren: { list: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], re: /(\\\[|\\\()/, probe: '\\' },
+};
 // auto-render's defaults: math inside these elements is left alone
 const IGNORED = new Set(['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option']);
 // elements whose content the HTML parser treats as raw text (no tags inside)
@@ -42,14 +44,13 @@ function findEndOfMath(delim, text, start) {
   }
   return -1;
 }
-const LEFT_RE = /(\$\$|\$)/;
-function splitAtDelimiters(text) {
+function splitAtDelimiters(text, set) {
   const out = [];
   for (;;) {
-    let i = text.search(LEFT_RE);
+    let i = text.search(set.re);
     if (i === -1) break;
     if (i > 0) { out.push({ type: 'text', data: text.slice(0, i) }); text = text.slice(i); }
-    const d = DELIMS.find((x) => text.startsWith(x.left));
+    const d = set.list.find((x) => text.startsWith(x.left));
     i = findEndOfMath(d.right, text, d.left.length);
     if (i === -1) break;
     const raw = text.slice(0, i + d.right.length);
@@ -63,9 +64,9 @@ function splitAtDelimiters(text) {
 
 // ---------- one text node ----------
 const cache = new Map();
-function renderText(rawHtmlText, ctx) {
-  if (!rawHtmlText.includes('$')) return rawHtmlText;
-  const parts = splitAtDelimiters(decode(rawHtmlText));
+function renderText(rawHtmlText, ctx, set) {
+  if (!rawHtmlText.includes(set.probe)) return rawHtmlText;
+  const parts = splitAtDelimiters(decode(rawHtmlText), set);
   if (parts.length === 1 && parts[0].type === 'text') return rawHtmlText;
   let html = '';
   for (const p of parts) {
@@ -90,10 +91,12 @@ function renderText(rawHtmlText, ctx) {
 // ---------- walk the HTML the way a browser would ----------
 // Text runs between tags (and between comments) are what the browser's text
 // nodes would be; tags and comments are copied through untouched.
-export function renderMath(html, ctx = 'fragment') {
+export function renderMath(html, ctx = 'fragment', delims = 'dollar') {
+  const set = DELIM_SETS[delims];
+  if (!set) throw new Error(`${ctx}: unknown math delimiters "${delims}"`);
   let out = '', i = 0, text = '';
   const ignored = []; // stack of open ignored tag names
-  const flush = () => { out += ignored.length ? text : renderText(text, ctx); text = ''; };
+  const flush = () => { out += ignored.length ? text : renderText(text, ctx, set); text = ''; };
 
   while (i < html.length) {
     const lt = html.indexOf('<', i);

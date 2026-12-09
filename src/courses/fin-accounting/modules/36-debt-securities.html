@@ -1,0 +1,137 @@
+<!-- ============ 36 DEBT SECURITIES ============ -->
+<section id="s36">
+<div class="sec-head"><span class="num">36</span><h2>Debt securities</h2><span class="sub">ch 11 · classification by business model · amortized cost · trading vs AFS · NVIDIA as investor</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> The more influence, the more you see<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Companies buy securities of governments, banks and other companies to earn a return on spare cash or for strategic reasons. Two kinds, two logics:</p>
+  <div class="grid2">
+  <div><p><b>Debt securities</b> (bonds, notes, commercial paper): the investor is a <b>lender</b>. Accounting follows the <b>business model</b>: hold to collect, collect and sell, or trade.</p></div>
+  <div><p><b>Equity securities</b> (shares): the investor is an <b>owner</b>. Accounting follows the <b>level of influence</b>: passive, significant influence, or control.</p></div>
+  </div>
+  <p>The more influence, the more of the investee appears in the investor's statements: fair value changes → a share of earnings → 100% of everything. An investment is <b>current</b> if management intends to sell it within a year or uses it as working capital.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">NVIDIA</span> NVIDIA as an investor (10-Q, July 26, 2026)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th>Stake</th><th>Accounting</th><th>Amount</th></tr>
+    <tr><td>Publicly held equity securities</td><td>Fair value, gains and losses in other income</td><td class="num">$42.8bn (from $12.9bn in Jan 2026)</td></tr>
+    <tr><td>Non-marketable equity (mostly private)</td><td>Cost less impairment, adjusted for observable price changes</td><td class="num">$47.9bn (from $3.8bn a year earlier)</td></tr>
+    <tr><td>Infrastructure financiers (VIEs, not primary beneficiary)</td><td>Equity method, not consolidated</td><td class="num">$3.3bn; max. loss exposure $4.7bn</td></tr>
+    <tr><td>Public company warrants</td><td>Derivatives at fair value (Level 3)</td><td class="num">$824M</td></tr>
+    <tr><td>Acquired businesses</td><td>Consolidated; goodwill tested annually</td><td class="num">$21.1bn goodwill</td></tr>
+  </table>
+  <p>Net gains from equity securities were <b>$23.7bn in the first half of FY27</b>, in other income, not operating income. <b>Discussion</b>: they are not operating performance; an analyst would strip them out to judge the chip business (as the cash flow statement already does), and they show that quoted stakes make earnings swing with share prices.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CLASSIFY</span> Debt securities<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th>Business model</th><th>U.S. GAAP</th><th>IFRS 9</th><th>Measurement</th><th>Price changes go to</th></tr>
+    <tr><td>Hold to collect contractual cash flows</td><td>Held-to-maturity</td><td>Amortized cost</td><td>Amortized cost, effective interest</td><td>Not recognized (disclosed)</td></tr>
+    <tr><td>Hold to collect and sell</td><td>Available-for-sale</td><td>FVOCI</td><td>Fair value</td><td><b>OCI</b>; recycled to income on sale</td></tr>
+    <tr><td>Trading / other</td><td>Trading</td><td>FVTPL</td><td>Fair value</td><td><b>Net income</b></td></tr>
+  </table>
+  <ul>
+    <li>IFRS 9 also requires cash flows that are solely payments of principal and interest; otherwise FVTPL.</li>
+    <li>Reclassification is rare (IFRS 9: only if the business model changes). Selling HTM bonds early can taint the classification.</li>
+    <li>Debt at amortized cost or FVOCI carries an <b>expected credit loss</b> allowance (CECL in U.S. GAAP; IFRS 9's three-stage model).</li>
+    <li>Interest revenue is <b>always</b> income (effective interest). Only the price change differs. Comprehensive income = net income + OCI.</li>
+  </ul>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>The bond from chapter 9, seen by the investor</div>
+<div class="prob"><p>An investor buys the 10,000 bonds (face $1,000, 10% coupon paid semi-annually, due Dec 31, 2026) at a 12% market rate, holding them to collect. Record the purchase and 2025, and the sale back to the issuer for 9,600,000 on Dec 31, 2025.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>Price = PV at 6% per half-year = <b>9,653,489</b>. Amortized cost; no separate discount account: amortization adds directly to the investment.</p>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Dec 31, 2024</td><td class="acct">Investment in bonds (+A)</td><td class="num">9,653,489</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">9,653,489</td></tr>
+<tr><td class="date">Jun 30, 2025</td><td class="acct">Cash (+A)</td><td class="num">500,000</td><td class="num"></td></tr>
+<tr><td class="date"></td><td class="acct">Investment in bonds (discount amortized) (+A)</td><td class="num">79,209</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Interest revenue (6% × 9,653,489)</td><td class="num"></td><td class="num">579,209</td></tr>
+<tr><td class="date">Dec 31, 2025</td><td class="acct">Cash (+A)</td><td class="num">500,000</td><td class="num"></td></tr>
+<tr><td class="date"></td><td class="acct">Investment in bonds (+A)</td><td class="num">83,962</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Interest revenue (6% × 9,732,698)</td><td class="num"></td><td class="num">583,962</td></tr>
+</table>
+<p>The schedule is the issuer's, mirrored: carrying amount 9,732,698 → 9,816,660 → 9,905,660 → 10,000,000; interest revenue 579,209, 583,962, 589,000, 594,340.</p>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Dec 31, 2025</td><td class="acct">Cash (+A)</td><td class="num">9,600,000</td><td class="num"></td></tr>
+<tr><td class="date"></td><td class="acct">Loss on disposal of bonds (+Loss)</td><td class="num">216,660</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Investment in bonds (−A)</td><td class="num"></td><td class="num">9,816,660</td></tr>
+</table>
+<p>The issuer's <b>gain</b> of 216,660 (chapter 9) is exactly the investor's <b>loss</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>Buyit: trading vs available-for-sale</div>
+<div class="prob"><p>Buyit buys a bond for 50,000 on Jan 2, 2027 (ignore interest). Fair value Dec 31, 2027: 58,000. Sold in 2028 for 58,000. Entries under trading and AFS.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<div class="grid2" style="align-items:start">
+<div><p><b>Trading (FVTPL)</b></p>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Jan 2, 2027</td><td class="acct">Investment in bonds</td><td class="num">50,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash</td><td class="num"></td><td class="num">50,000</td></tr>
+<tr><td class="date">Dec 31, 2027</td><td class="acct">Investment in bonds</td><td class="num">8,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Unrealized gain (income statement)</td><td class="num"></td><td class="num">8,000</td></tr>
+<tr><td class="date">2028</td><td class="acct">Cash</td><td class="num">58,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Investment in bonds</td><td class="num"></td><td class="num">58,000</td></tr>
+</table></div>
+<div><p><b>Available-for-sale (FVOCI)</b></p>
+<table class="je">
+<tr><th>Date</th><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="date">Jan 2, 2027</td><td class="acct">Investment in bonds</td><td class="num">50,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Cash</td><td class="num"></td><td class="num">50,000</td></tr>
+<tr><td class="date">Dec 31, 2027</td><td class="acct">Investment in bonds</td><td class="num">8,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Unrealized gain (OCI)</td><td class="num"></td><td class="num">8,000</td></tr>
+<tr><td class="date">2028</td><td class="acct">Cash</td><td class="num">58,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Investment in bonds</td><td class="num"></td><td class="num">58,000</td></tr>
+<tr><td class="date">2028</td><td class="acct">Accumulated OCI</td><td class="num">8,000</td><td class="num"></td></tr>
+<tr class="cr"><td class="date"></td><td class="acct">Gain on sale of investments (income)</td><td class="num"></td><td class="num">8,000</td></tr>
+</table></div>
+</div>
+<table>
+  <tr><th></th><th>Trading</th><th>Available-for-sale</th></tr>
+  <tr><td>2027 net income</td><td class="num">+8,000</td><td class="num">0</td></tr>
+  <tr><td>2027 equity</td><td>Retained earnings +8,000</td><td>Accumulated OCI +8,000</td></tr>
+  <tr><td>2028 net income</td><td class="num">0</td><td class="num">+8,000 (recycled)</td></tr>
+</table>
+<p>Same total income (8,000); different timing. Classification changes the <b>volatility</b> of reported earnings.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s36">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Debt securities<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>A price increase on an available-for-sale bond is reported in</div>
+    <div class="opts"><button>net income</button><button>nowhere</button><button>OCI</button><button>revenue</button></div>
+    <div class="why">Recycled to net income when sold.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>A held-to-maturity bond bought at a discount: interest revenue each period</div>
+    <div class="opts"><button>exceeds the cash coupon</button><button>equals the coupon</button><button>is below the coupon</button><button>is zero</button></div>
+    <div class="why">The discount is amortized into revenue.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>Under IFRS 9, debt held to collect cash flows that are solely principal and interest is measured at</div>
+    <div class="opts"><button>FVTPL</button><button>amortized cost</button><button>FVOCI</button><button>cost less impairment, no interest</button></div>
+    <div class="why">The hold-to-collect business model.</div>
+  </div>
+  </div>
+</div>
+
+</section>

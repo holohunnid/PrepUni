@@ -1,0 +1,78 @@
+<!-- ============ 35 DATA DETECTIVE ============ -->
+<section id="s35">
+<div class="sec-head"><span class="num">35</span><h2>Data Detective, solved</h2><span class="sub">in-class activity · common-size statements · match eight disguised companies</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> The challenge<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Eight companies, disguised as A–H, shown as <b>common-size</b> statements (balance sheet as % of total assets, income statement as % of revenue). Match each to: American Express, AT&amp;T, Cameco, Hanesbrands, Salesforce, Southwest, Twitter, Yum! Brands. Give a rationale and a confidence level (1–5): in practice you recommend without perfect information, and showing your logic lets others check it.</p>
+  <p><b>Method</b>: start with each business model's fingerprint (what must the balance sheet hold to run this business?), assign the unmistakable ones first, then eliminate.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">DATA</span> The key lines<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th>% of assets / revenue</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">F</th><th class="num">G</th><th class="num">H</th></tr>
+    <tr><td>Cash &amp; ST investments</td><td class="num">25.1</td><td class="num">11.4</td><td class="num">59.4</td><td class="num">7.6</td><td class="num">18.1</td><td class="num">28.7</td><td class="num">13.0</td><td class="num">6.1</td></tr>
+    <tr><td>Total receivables</td><td class="num">18.8</td><td class="num">4.1</td><td class="num">9.0</td><td class="num">5.4</td><td class="num">72.4</td><td class="num">10.8</td><td class="num">2.6</td><td class="num">13.1</td></tr>
+    <tr><td>Inventory</td><td class="num">0.0</td><td class="num">0.5</td><td class="num">0.0</td><td class="num">14.1</td><td class="num">0.0</td><td class="num">0.2</td><td class="num">1.7</td><td class="num">27.2</td></tr>
+    <tr><td>PP&amp;E</td><td class="num">9.3</td><td class="num">28.2</td><td class="num">10.4</td><td class="num">53.9</td><td class="num">2.4</td><td class="num">32.0</td><td class="num">70.2</td><td class="num">9.1</td></tr>
+    <tr><td>Goodwill &amp; intangibles</td><td class="num">39.6</td><td class="num">49.5</td><td class="num">16.7</td><td class="num">0.9</td><td class="num">2.2</td><td class="num">11.7</td><td class="num">5.5</td><td class="num">37.3</td></tr>
+    <tr><td>Unearned revenue</td><td class="num">33.8</td><td class="num">0.9</td><td class="num">0.4</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">13.8</td><td class="num">0.0</td></tr>
+    <tr><td>Long-term debt</td><td class="num">3.3</td><td class="num">28.3</td><td class="num">22.0</td><td class="num">19.2</td><td class="num">30.8</td><td class="num">117.5</td><td class="num">13.3</td><td class="num">53.7</td></tr>
+    <tr><td>Additional paid-in capital</td><td class="num">46.4</td><td class="num">20.2</td><td class="num">104.6</td><td class="num">2.9</td><td class="num">6.7</td><td class="num">0.0</td><td class="num">5.8</td><td class="num">3.9</td></tr>
+    <tr><td>Retained earnings</td><td class="num">−1.6</td><td class="num">11.4</td><td class="num">−36.0</td><td class="num">34.1</td><td class="num">4.6</td><td class="num">−114.2</td><td class="num">58.2</td><td class="num">12.3</td></tr>
+    <tr><td>Total equity</td><td class="num">44.7</td><td class="num">32.0</td><td class="num">68.1</td><td class="num">62.5</td><td class="num">10.1</td><td class="num">−119.3</td><td class="num">41.5</td><td class="num">10.0</td></tr>
+    <tr><td>COGS</td><td class="num">20.4</td><td class="num">48.2</td><td class="num">35.2</td><td class="num">62.7</td><td class="num">0.0</td><td class="num">50.0</td><td class="num">65.7</td><td class="num">58.7</td></tr>
+    <tr><td>SG&amp;A</td><td class="num">56.5</td><td class="num">21.7</td><td class="num">40.8</td><td class="num">7.6</td><td class="num">49.3</td><td class="num">16.2</td><td class="num">1.1</td><td class="num">24.1</td></tr>
+    <tr><td>R&amp;D</td><td class="num">14.8</td><td class="num">0.0</td><td class="num">22.1</td><td class="num">0.3</td><td class="num">0.0</td><td class="num">0.4</td><td class="num">0.0</td><td class="num">1.0</td></tr>
+    <tr><td>D&amp;A</td><td class="num">7.2</td><td class="num">15.2</td><td class="num">0.0</td><td class="num">15.3</td><td class="num">3.7</td><td class="num">4.3</td><td class="num">5.8</td><td class="num">1.9</td></tr>
+    <tr><td>Net income</td><td class="num">1.2</td><td class="num">18.3</td><td class="num">−4.4</td><td class="num">−9.5</td><td class="num">7.6</td><td class="num">22.9</td><td class="num">16.5</td><td class="num">1.0</td></tr>
+    <tr><td>Days inventory held</td><td class="num">0</td><td class="num">10</td><td class="num">0</td><td class="num">345</td><td class="num">0</td><td class="num">3</td><td class="num">10</td><td class="num">173</td></tr>
+    <tr><td>DSO</td><td class="num">124</td><td class="num">38</td><td class="num">98</td><td class="num">53</td><td class="num">0</td><td class="num">24</td><td class="num">11</td><td class="num">49</td></tr>
+    <tr><td>Liabilities ÷ equity</td><td class="num">1.2</td><td class="num">2.1</td><td class="num">0.5</td><td class="num">0.6</td><td class="num">8.9</td><td class="num">−1.8</td><td class="num">1.4</td><td class="num">9.0</td></tr>
+    <tr><td>Current ratio</td><td class="num">0.9</td><td class="num">1.0</td><td class="num">9.1</td><td class="num">5.2</td><td class="num">1.8</td><td class="num">1.7</td><td class="num">0.7</td><td class="num">1.9</td></tr>
+  </table>
+  <p class="muted">Selected lines from the activity's Analyze page. Full statements are in the handout.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill r">●●●</span><span class="tag">in class</span>Match the eight companies</div>
+<div class="prob"><p>Assign A–H, with a rationale and a confidence level for each. Try it before opening the solution.</p></div>
+<details><summary>Solution (my analysis: not an official key)</summary><div class="sol">
+<table>
+  <tr><th></th><th>Company</th><th>Fingerprint</th><th>Confidence</th></tr>
+  <tr><td><b>E</b></td><td>American Express</td><td>Receivables (card-member loans) are 72% of assets; no COGS, no inventory, no PP&amp;E to speak of; liabilities 8.9× equity: a bank-like balance sheet.</td><td>5</td></tr>
+  <tr><td><b>F</b></td><td>Yum! Brands</td><td><b>Negative equity</b> (−119%), retained earnings −114%, long-term debt 118% of assets: a heavily franchised model that borrows to fund buybacks. Inventory turns 127× (3 days: fresh food). Highest ROA (20%): franchise fees need few assets.</td><td>5</td></tr>
+  <tr><td><b>D</b></td><td>Cameco</td><td>Inventory held <b>345 days</b> (uranium stockpiles), PP&amp;E 54% (mines, refinery), common stock 24% of assets (Canadian no-par shares, so no APIC), loss year, high current ratio.</td><td>5</td></tr>
+  <tr><td><b>G</b></td><td>Southwest</td><td>PP&amp;E 70% (aircraft); <b>unearned revenue 13.8%</b> (tickets sold, flights not yet flown: the air traffic liability); tiny inventory (fuel, parts); DSO 11 (customers pay up front); large retained earnings and treasury stock; current ratio 0.7.</td><td>5</td></tr>
+  <tr><td><b>A</b></td><td>Salesforce</td><td><b>Unearned revenue 34%</b> (subscriptions billed in advance); SG&amp;A 57% of revenue (direct sales force) and R&amp;D 15%; no inventory; large goodwill (acquisitions); DSO 124 (annual invoices issued just before year end); thin profit.</td><td>4</td></tr>
+  <tr><td><b>C</b></td><td>Twitter</td><td><b>Cash 59%</b> and APIC 105% of assets (recent IPO), retained earnings −36% (accumulated losses), R&amp;D 22% and SG&amp;A 41%, net loss, current ratio 9.1, no inventory.</td><td>4</td></tr>
+  <tr><td><b>B</b></td><td>AT&amp;T</td><td>Goodwill and intangibles 50% (DIRECTV, spectrum licences) plus PP&amp;E 28% (network); D&amp;A 15% of revenue; small inventory (handsets); long-term debt 28% and other non-current liabilities 21%; DPO 109.</td><td>4</td></tr>
+  <tr><td><b>H</b></td><td>Hanesbrands</td><td><b>Inventory 27% of assets, 173 days</b> (apparel made in own plants); goodwill 37% (brand acquisitions); long-term debt 54%, liabilities 9× equity; COGS 59%, SG&amp;A 24% (marketing, retail stores).</td><td>4</td></tr>
+</table>
+<div class="note tip"><div class="t">What to learn from it</div><p>Each business model leaves a mark: unearned revenue → subscriptions or prepaid tickets; huge receivables → lending; months of inventory → manufacturing or commodities; negative equity → debt-financed buybacks; huge APIC with losses → a young company that just raised equity. Read the balance sheet as a description of how the business works.</p></div>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s35">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Reading common-size statements<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>A large unearned-revenue balance points to</div>
+    <div class="opts"><button>a bank</button><button>customers paying before service (subscriptions, tickets)</button><button>a manufacturer with slow inventory</button><button>negative equity</button></div>
+    <div class="why">Salesforce and Southwest.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>Negative total equity with strong profits most likely means</div>
+    <div class="opts"><button>the company is bankrupt</button><button>a recent IPO</button><button>large goodwill</button><button>buybacks and dividends funded by debt over many years</button></div>
+    <div class="why">Yum! Brands.</div>
+  </div>
+  </div>
+</div>
+
+</section>

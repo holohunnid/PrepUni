@@ -1,0 +1,167 @@
+<!-- ============ 18 FIFO LIFO WA ============ -->
+<section id="s18">
+<div class="sec-head"><span class="num">18</span><h2>FIFO, LIFO, weighted average</h2><span class="sub">ch 7 · cost flow assumptions · one data set, three answers</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Cost flow, not physical flow<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>When identical units were bought at different prices, which cost goes to COGS and which stays in inventory? The method is an <b>assumption about costs</b>: it does not have to match how goods physically move. Over the life of the company total COGS is the same; the method shifts it <b>between periods</b>, and with it reported income, taxes and the balance-sheet inventory.</p>
+  </div>
+</div>
+
+<div class="grid2" style="align-items:start">
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> The four methods<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <ul>
+    <li><b>Specific identification</b>: the actual cost of each unit sold. For expensive, low-volume items (cars, jewelry, real estate). Open to manipulation: choose which unit to "sell".</li>
+    <li><b>FIFO</b>: oldest costs to COGS; most recent costs stay in ending inventory.</li>
+    <li><b>LIFO</b>: most recent costs to COGS; oldest costs stay in ending inventory.</li>
+    <li><b>Weighted average</b>: \(\text{avg cost} = \dfrac{\text{cost of goods available}}{\text{units available}}\), applied to both.</li>
+  </ul>
+  </div>
+</div>
+<div class="panel">
+  <div class="bar"><span class="pill g">KEY</span> When prices rise<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th>FIFO</th><th>LIFO</th><th>Wtd avg</th></tr>
+    <tr><td>COGS</td><td>Lowest</td><td>Highest</td><td>Between</td></tr>
+    <tr><td>Gross profit, NI</td><td>Highest</td><td>Lowest</td><td>Between</td></tr>
+    <tr><td>Ending inventory</td><td>Highest (≈ current cost)</td><td>Lowest (old costs)</td><td>Between</td></tr>
+    <tr><td>Income taxes</td><td>Highest</td><td>Lowest, deferred</td><td>Between</td></tr>
+    <tr><td>Allowed by</td><td>IFRS, GAAP</td><td>GAAP only</td><td>IFRS, GAAP</td></tr>
+  </table>
+  <p class="muted">With falling prices every row flips.</p>
+  </div>
+</div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>One data set, three methods (periodic, rising prices)</div>
+<div class="prob">
+<table>
+  <tr><th>Date</th><th class="num">Units</th><th class="num">Cost/unit</th><th class="num">Total</th></tr>
+  <tr><td>Beginning inventory</td><td class="num">1,000</td><td class="num">5.25</td><td class="num">5,250</td></tr>
+  <tr><td>Jan-03 purchase</td><td class="num">500</td><td class="num">5.30</td><td class="num">2,650</td></tr>
+  <tr><td>Jun-20 purchase</td><td class="num">300</td><td class="num">5.60</td><td class="num">1,680</td></tr>
+  <tr><td>Sep-15 purchase</td><td class="num">250</td><td class="num">5.80</td><td class="num">1,450</td></tr>
+  <tr><td>Nov-29 purchase</td><td class="num">200</td><td class="num">5.90</td><td class="num">1,180</td></tr>
+  <tr><td><b>Goods available for sale</b></td><td class="num"><b>2,250</b></td><td></td><td class="num"><b>12,210</b></td></tr>
+</table>
+<p>The year-end count shows 1,200 units on hand, so 1,050 units were sold. Compute ending inventory and COGS under FIFO, LIFO and weighted average.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>Units first</b>: 1,200 on hand + 1,050 sold = 2,250 available. ✓ Under every method, ending inventory + COGS must equal 12,210.</p>
+<p><b>FIFO</b>: ending inventory is built from the <b>latest</b> layers, working backwards.</p>
+<div class="grid2" style="align-items:start">
+<table>
+  <tr><th>Ending inventory</th><th class="num">Units</th><th class="num">Total</th></tr>
+  <tr><td>Nov-29 @ 5.90</td><td class="num">200</td><td class="num">1,180</td></tr>
+  <tr><td>Sep-15 @ 5.80</td><td class="num">250</td><td class="num">1,450</td></tr>
+  <tr><td>Jun-20 @ 5.60</td><td class="num">300</td><td class="num">1,680</td></tr>
+  <tr><td>Jan-03 @ 5.30 (part)</td><td class="num">450</td><td class="num">2,385</td></tr>
+  <tr><td><b>Total</b></td><td class="num">1,200</td><td class="num"><b>6,695</b></td></tr>
+</table>
+<table>
+  <tr><th>COGS</th><th class="num">Units</th><th class="num">Total</th></tr>
+  <tr><td>Beginning @ 5.25</td><td class="num">1,000</td><td class="num">5,250</td></tr>
+  <tr><td>Jan-03 @ 5.30 (part)</td><td class="num">50</td><td class="num">265</td></tr>
+  <tr><td><b>Total</b></td><td class="num">1,050</td><td class="num"><b>5,515</b></td></tr>
+</table>
+</div>
+<p><b>LIFO</b>: COGS is built from the latest layers; the oldest costs stay.</p>
+<div class="grid2" style="align-items:start">
+<table>
+  <tr><th>Ending inventory</th><th class="num">Units</th><th class="num">Total</th></tr>
+  <tr><td>Beginning @ 5.25</td><td class="num">1,000</td><td class="num">5,250</td></tr>
+  <tr><td>Jan-03 @ 5.30 (part)</td><td class="num">200</td><td class="num">1,060</td></tr>
+  <tr><td><b>Total</b></td><td class="num">1,200</td><td class="num"><b>6,310</b></td></tr>
+</table>
+<table>
+  <tr><th>COGS</th><th class="num">Units</th><th class="num">Total</th></tr>
+  <tr><td>Nov-29 @ 5.90</td><td class="num">200</td><td class="num">1,180</td></tr>
+  <tr><td>Sep-15 @ 5.80</td><td class="num">250</td><td class="num">1,450</td></tr>
+  <tr><td>Jun-20 @ 5.60</td><td class="num">300</td><td class="num">1,680</td></tr>
+  <tr><td>Jan-03 @ 5.30 (part)</td><td class="num">300</td><td class="num">1,590</td></tr>
+  <tr><td><b>Total</b></td><td class="num">1,050</td><td class="num"><b>5,900</b></td></tr>
+</table>
+</div>
+<p><b>Weighted average</b>: \(12{,}210 \div 2{,}250 = 5.4267\) per unit. Ending inventory \(1{,}200 \times 5.4267 = 6{,}512\); COGS \(1{,}050 \times 5.4267 = 5{,}698\). Keep the unrounded average in the calculator; round only the final amounts.</p>
+<table>
+  <tr><th></th><th class="num">FIFO</th><th class="num">LIFO</th><th class="num">Wtd avg</th></tr>
+  <tr><td>Ending inventory</td><td class="num">6,695</td><td class="num">6,310</td><td class="num">6,512</td></tr>
+  <tr><td>COGS</td><td class="num">5,515</td><td class="num">5,900</td><td class="num">5,698</td></tr>
+  <tr><td>Goods available</td><td class="num">12,210</td><td class="num">12,210</td><td class="num">12,210</td></tr>
+  <tr><td>Gross profit vs FIFO</td><td class="num">–</td><td class="num">(385)</td><td class="num">(183)</td></tr>
+</table>
+<p>Same goods, same cash, same year: the method alone moves COGS by 385 (7%). With a 25% tax rate LIFO saves 0.25 × 385 ≈ 96 of tax this year.</p>
+</div></details>
+</div>
+
+<div class="panel" data-calc="inv">
+  <div class="bar"><span class="pill b">CALCULATOR</span> Try your own layers<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>One layer per line: <code>units, unit cost</code>, oldest first (first line = beginning inventory). Then the units still on hand.</p>
+  <div class="grid2" style="align-items:start">
+  <div>
+    <textarea id="inv-layers" rows="6" spellcheck="false" style="width:100%;font-family:var(--mono);font-size:13px">1000, 5.25
+500, 5.30
+300, 5.60
+250, 5.80
+200, 5.90</textarea>
+    <p>Units on hand at year end: <input id="inv-end" type="number" value="1200" style="width:100px"></p>
+  </div>
+  <div id="inv-out"></div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RULES</span> LIFO conformity, LIFO reserve, consistency<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <ul>
+    <li><b>Incentives</b>: FIFO reports higher earnings; LIFO pays less tax, and pays it later.</li>
+    <li><b>LIFO conformity rule</b> (U.S. tax law): a company using LIFO for taxable income must also use it in its financial statements. You cannot have low tax and high reported profit at once.</li>
+    <li><b>LIFO reserve</b> = FIFO inventory − LIFO inventory, disclosed by U.S. LIFO companies. Here 6,695 − 6,310 = <b>385</b>. Convert to FIFO: inventory<sub>FIFO</sub> = inventory<sub>LIFO</sub> + LIFO reserve; COGS<sub>FIFO</sub> = COGS<sub>LIFO</sub> − increase in the LIFO reserve.</li>
+    <li><b>Consistency convention</b>: apply the chosen method every year. A change needs a justification, the auditor's approval and disclosure.</li>
+  </ul>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">practice</span>Falling prices</div>
+<div class="prob"><p>Beginning 100 units @ 10; purchases 100 @ 9, 100 @ 8. 120 units sold. Ending inventory and COGS under FIFO and LIFO? Which reports higher profit now?</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>Goods available 300 units, 2,700. FIFO COGS: 100×10 + 20×9 = 1,180; ending 1,520. LIFO COGS: 100×8 + 20×9 = 980; ending 1,720. With <b>falling</b> prices LIFO gives the lower COGS and the higher profit: every row of the table flips.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s18">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Costing methods<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>Prices are rising. Which method gives the ending inventory closest to current cost?</div>
+    <div class="opts"><button>LIFO</button><button>FIFO</button><button>Weighted average</button><button>They are all the same</button></div>
+    <div class="why">FIFO leaves the newest costs in inventory.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>LIFO inventory 400; LIFO reserve 90. FIFO inventory is</div>
+    <div class="opts"><button>310</button><button>400</button><button>360</button><button>490</button></div>
+    <div class="why">FIFO = LIFO + reserve.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>The LIFO conformity rule says</div>
+    <div class="opts"><button>LIFO for taxes requires LIFO in the financial statements</button><button>IFRS companies may use LIFO</button><button>LIFO must be used by all U.S. firms</button><button>the LIFO reserve is taxable</button></div>
+    <div class="why">A U.S. tax rule linking the two sets of books.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">4</span>Over the entire life of a company, FIFO vs LIFO changes</div>
+    <div class="opts"><button>total gross profit</button><button>total sales</button><button>only the timing of COGS between periods</button><button>total cash paid to suppliers</button></div>
+    <div class="why">Total cost is the same; only allocation over time differs (tax timing does create a cash difference along the way).</div>
+  </div>
+  </div>
+</div>
+
+</section>

@@ -1,0 +1,158 @@
+<!-- ============ 23 INTANGIBLES, GOODWILL, CRYPTO ============ -->
+<section id="s23">
+<div class="sec-head"><span class="num">23</span><h2>Intangibles, goodwill, crypto</h2><span class="sub">ch 8 · R&amp;D · goodwill and its impairment · IAS 38 vs ASC 350-60 · depletion · NVIDIA useful lives</span></div>
+
+<div class="grid2" style="align-items:start">
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> Definite-life intangibles<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body"><p>Patents, copyrights. <b>Amortized</b>, straight-line, over the <b>shorter of economic life or legal life</b>.</p></div>
+</div>
+<div class="panel">
+  <div class="bar"><span class="pill g">DEF</span> Indefinite-life intangibles<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body"><p>Trademarks, goodwill. <b>Not amortized</b>; tested at least annually for impairment.</p></div>
+</div>
+</div>
+<p>Only <b>purchased</b> intangibles are recorded, at cost (price, legal fees, filing fees). Internally built brands and know-how do not appear on the balance sheet.</p>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">STANDARDS</span> R&amp;D: U.S. GAAP vs IFRS<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div><p><b>U.S. GAAP</b>: internally developed R&amp;D is <b>expensed as incurred</b>, even if it leads to a patent. Exception: software is expensed until technological feasibility, capitalized after.</p></div>
+  <div><p><b>IFRS (IAS 38)</b>: <b>research</b> (new knowledge) is expensed; <b>development</b> (applying research to production) is <b>capitalized</b> once future benefits are sufficiently certain.</p></div>
+  </div>
+  <p><b>Illustration</b> (all-equity company, assets 10M, revenue 2M, R&amp;D spend 1M, half of it development, 5-year amortization):</p>
+  <table>
+    <tr><th></th><th class="num">IFRS</th><th class="num">U.S. GAAP</th></tr>
+    <tr><td>R&amp;D expensed</td><td class="num">0.5M</td><td class="num">1.0M</td></tr>
+    <tr><td>R&amp;D capitalized</td><td class="num">0.5M</td><td class="num">0</td></tr>
+    <tr><td>EBITDA</td><td class="num">1.5M</td><td class="num">1.0M</td></tr>
+    <tr><td>Amortization of capitalized R&amp;D (0.5 / 5)</td><td class="num">0.1M</td><td class="num">0</td></tr>
+    <tr><td>Net income</td><td class="num">1.4M</td><td class="num">1.0M</td></tr>
+    <tr><td>Total assets (10 + 0.5 − 0.1)</td><td class="num">10.4M</td><td class="num">10.0M</td></tr>
+    <tr><td>Return (NI ÷ assets)</td><td class="num">13.46%</td><td class="num">10.0%</td></tr>
+  </table>
+  <p>Same cash, same research: IFRS shows higher profit and more assets.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RULE</span> Goodwill<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="eqn"><span>Goodwill</span><span class="op">=</span><span>Purchase price</span><span class="op">−</span><span>Fair value of net assets acquired (FV assets − FV liabilities)</span></div>
+  <p>Only <b>purchased</b> goodwill is recorded. It is <b>capitalized, never amortized</b>, tested at least annually, written down if impaired, and <b>never written back up</b>.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">EX</span><span class="pill a">●●</span><span class="tag">slides</span>Millard acquires Tigner ($ millions)</div>
+<div class="prob"><p>Price 10 in cash. Fair value of Tigner's assets 19, liabilities 13. (a) Goodwill and the entry. (b) One year later Tigner (the reporting unit) is estimated to be worth 8. Test and record under U.S. GAAP and IFRS.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) Net assets 19 − 13 = 6; goodwill = 10 − 6 = <b>4</b>.</p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Assets of Tigner, at fair value (+A)</td><td class="num">19</td><td class="num"></td></tr>
+<tr><td class="acct">Goodwill (+A)</td><td class="num">4</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Liabilities of Tigner, at fair value (+L)</td><td class="num"></td><td class="num">13</td></tr>
+<tr class="cr"><td class="acct">Cash (−A)</td><td class="num"></td><td class="num">10</td></tr>
+</table>
+<p>(b) <b>U.S. GAAP (ASC 350)</b>: carrying amount of the reporting unit = 19 − 13 + 4 = 10 &gt; fair value 8 → impaired. Loss = 10 − 8 = <b>2</b>, limited to the goodwill balance (4). <b>IFRS (IAS 36)</b>: carrying 10 − recoverable amount 8 = 2, allocated first to goodwill. Same answer here.</p>
+<table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Goodwill impairment loss (+E, −SE)</td><td class="num">2</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Goodwill (−A)</td><td class="num"></td><td class="num">2</td></tr>
+</table>
+<p>Goodwill falls from 4 to 2. The loss is non-cash and hits net income at once.</p>
+</div></details>
+</div>
+
+<table>
+  <tr><th>Goodwill impairment</th><th>U.S. GAAP (ASC 350)</th><th>IFRS (IAS 36)</th></tr>
+  <tr><td>Level of testing</td><td>Reporting unit (operating segment or one level below)</td><td>Cash-generating unit (smallest group with independent cash flows), often smaller</td></tr>
+  <tr><td>Benchmark</td><td>Fair value of the reporting unit</td><td>Recoverable amount = max(FV less costs of disposal, value in use)</td></tr>
+  <tr><td>Loss</td><td>Carrying − fair value, capped at goodwill</td><td>Carrying − recoverable amount; first to goodwill, then other CGU assets</td></tr>
+  <tr><td>Reversal</td><td>Not allowed</td><td>Not allowed for goodwill</td></tr>
+</table>
+<p class="muted">Before ASU 2017-04 (effective 2020) U.S. GAAP had a second step computing an "implied fair value of goodwill".</p>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CRYPTO</span> Which standard applies?<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>There is no dedicated IFRS standard. A crypto-asset is generally <b>not cash</b> (not a stable, widely accepted medium of exchange) and <b>not a financial instrument</b> under IFRS 9 (no contract). It is <b>inventory (IAS 2)</b> for broker-traders and an <b>intangible asset (IAS 38)</b> for most holders, initially capitalized at cost including transaction fees.</p>
+  <p>Under IAS 38: <b>cost model</b> (indefinite life, so no amortization; impairment to P&amp;L) or <b>revaluation model</b> (if there is an active market; gains above cost to OCI, declines below cost to P&amp;L). Under <b>U.S. GAAP (ASU 2023-08, ASC 350-60)</b>: <b>fair value through net income</b>, for fiscal years beginning after Dec 15, 2024 (NFTs excluded). Before: cost less impairment, no write-ups.</p>
+  <p><b>Illustration</b>: cost 100; fair value 130 at end of year 1, 90 at end of year 2.</p>
+  <table>
+    <tr><th></th><th>IFRS, IAS 38 revaluation</th><th>U.S. GAAP, ASC 350-60</th></tr>
+    <tr><td>Year 1 carrying amount</td><td class="num">130</td><td class="num">130</td></tr>
+    <tr><td>Year 1 effect on net income</td><td class="num">0 (+30 to OCI)</td><td class="num">+30 gain</td></tr>
+    <tr><td>Year 2 carrying amount</td><td class="num">90</td><td class="num">90</td></tr>
+    <tr><td>Year 2 effect on net income</td><td class="num">(10) loss; (30) through OCI</td><td class="num">(40) loss</td></tr>
+  </table>
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="why" colspan="3">IFRS, year 2</td></tr>
+<tr><td class="acct">Revaluation surplus (OCI)</td><td class="num">30</td><td class="num"></td></tr>
+<tr><td class="acct">Loss on crypto-asset (+E, −SE)</td><td class="num">10</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Crypto-asset (−A)</td><td class="num"></td><td class="num">40</td></tr>
+</table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">DEPLETION</span> Natural resources<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Oil, coal, gold, timber: reported at cost (acquisition + exploration + development) less accumulated depletion.</p>
+  <p>\[\text{unit depletion rate} = \frac{\text{acquisition and development cost} - \text{residual value}}{\text{estimated recoverable units}}\]</p>
+  <p>Depletion = rate × units extracted. It first sits in inventory and becomes COGS when sold: the same logic as units-of-production. Example: a mine costs 5.2M, residual 0.2M, 1M tonnes; extracting 80,000 tonnes gives 400,000 of depletion.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">NVIDIA</span> The hyperscaler depreciation debate<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>In February 2023 NVIDIA <b>extended the useful lives</b> of most of its server, storage and network equipment. Effect disclosed in the FY2024 10-K: operating income <b>+$135M</b>, net income <b>+$114M</b>. A change in estimate, no change in the assets.</p>
+  <table>
+    <tr><th>When</th><th>What</th></tr>
+    <tr><td>Amazon, 2020</td><td>Server life 3 → 4 years</td></tr>
+    <tr><td>Industry, 2023–24</td><td>Lives converge around ~6 years across hyperscalers</td></tr>
+    <tr><td>Amazon, early 2025</td><td>Shortened some servers 6 → 5 years: ~$700M hit to operating income</td></tr>
+    <tr><td>Meta, early 2025</td><td>Extended server life to 5.5 years: ~$2.9B less depreciation</td></tr>
+    <tr><td>Michael Burry, Nov 2025</td><td>Argues real GPU life is 2–3 years, implying ~$176B of overstated industry profits, 2026–2028</td></tr>
+  </table>
+  <p><b>Discussion questions</b></p>
+  <ol class="steps">
+    <li><i>If hyperscalers shortened lives to 2–3 years, what happens to NVIDIA's demand?</i> Reported profits of customers fall; economically, shorter lives imply faster replacement, so more frequent GPU purchases (good for NVIDIA's volume) but also less profitable customers who may cut capex.</li>
+    <li><i>A large gap between book and resale value, recognized at once, is an impairment.</i> Under GAAP it is triggered only if undiscounted cash flows fall below carrying value, then measured at fair value; under IFRS, if carrying &gt; max(FV less costs to sell, value in use), and it can later reverse.</li>
+    <li><i>Chain to NVIDIA's credit risk</i>: overstated useful lives → inflated customer earnings and collateral values (GPUs pledged against debt) → if lives are shortened or impaired, customer profitability and borrowing capacity fall → slower payments and concentration risk in NVIDIA's receivables and purchase commitments (recall the 17%/16% customers and the flat allowance).</li>
+  </ol>
+  </div>
+</div>
+
+<div class="panel quiz" data-quiz="s23">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Intangibles and goodwill<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>Price 50; fair value of assets 70, liabilities 30. Goodwill:</div>
+    <div class="opts"><button>20</button><button>10</button><button>50</button><button>−10</button></div>
+    <div class="why">50 − (70 − 30).</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>Goodwill is</div>
+    <div class="opts"><button>never amortized; tested annually for impairment</button><button>amortized over 40 years</button><button>expensed at acquisition</button><button>revalued upward under IFRS</button></div>
+    <div class="why">Both frameworks.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">3</span>Development costs meeting the criteria are capitalized under</div>
+    <div class="opts"><button>U.S. GAAP only</button><button>both</button><button>IFRS only</button><button>neither</button></div>
+    <div class="why">IAS 38; U.S. GAAP expenses R&amp;D (software aside).</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">4</span>Under ASC 350-60, a rise in a bitcoin holding's fair value goes to</div>
+    <div class="opts"><button>OCI</button><button>nowhere: carried at cost</button><button>a revaluation surplus</button><button>net income</button></div>
+    <div class="why">Fair value through net income since ASU 2023-08.</div>
+  </div>
+  </div>
+</div>
+
+</section>

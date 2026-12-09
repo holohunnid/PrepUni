@@ -1,0 +1,112 @@
+<!-- ============ 19 WRITE-DOWNS, IFRS VS GAAP ============ -->
+<section id="s19">
+<div class="sec-head"><span class="num">19</span><h2>Write-downs &amp; IFRS vs GAAP</h2><span class="sub">ch 7 · lower of cost and NRV · reversals · NVIDIA H20 · turnover</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Never carry inventory above what you can recover<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>If inventory's value falls below cost (obsolescence, damage, a price collapse, an export ban) it is <b>written down</b>, and the loss hits income <b>in the period the value falls</b>, not when the goods are eventually sold. That is conservatism at work.</p>
+  <div class="grid2" style="align-items:start">
+  <div><p><b>Net realizable value (NRV)</b> = expected selling price − costs to complete and sell. Used by <b>IFRS for all inventory</b> and by U.S. GAAP for FIFO and average-cost inventory (since ASU 2015-11).</p></div>
+  <div><p><b>Lower of cost or market (LCM)</b>: U.S. GAAP still uses it for LIFO and retail-method inventory. Market = current replacement cost, capped at NRV (ceiling) and floored at NRV minus a normal margin.</p></div>
+  </div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="bar">WORKED EXAMPLE · cost 100, NRV falls to 70</div>
+  <div class="body">
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Cost of goods sold (inventory write-down) (+E, −SE)</td><td class="num">30</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Inventory (−A)</td><td class="num"></td><td class="num">30</td></tr>
+</table>
+  <p>Next year NRV recovers to 95.</p>
+  <div class="grid2" style="align-items:start">
+  <div><p><b>IFRS (IAS 2)</b>: reverse the write-down, but never above original cost.</p>
+  <table class="je">
+<tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr>
+<tr><td class="acct">Inventory (+A)</td><td class="num">25</td><td class="num"></td></tr>
+<tr class="cr"><td class="acct">Cost of goods sold (reversal) (−E, +SE)</td><td class="num"></td><td class="num">25</td></tr>
+</table></div>
+  <div><p><b>U.S. GAAP</b>: no entry. The written-down 70 is the new cost; the extra profit shows up only when the goods are sold.</p></div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">STANDARDS</span> IFRS vs U.S. GAAP: inventories<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table>
+    <tr><th></th><th>U.S. GAAP</th><th>IFRS (IAS 2)</th></tr>
+    <tr><td>LIFO</td><td>Allowed (conformity rule; LIFO reserve disclosed)</td><td><b>Prohibited</b></td></tr>
+    <tr><td>Cost formula</td><td>May differ by type of inventory</td><td>Same formula for inventories of similar nature and use</td></tr>
+    <tr><td>Write-down basis</td><td>Lower of cost and NRV (FIFO, average); LCM (LIFO, retail)</td><td>Lower of cost and NRV</td></tr>
+    <tr><td>Reversal of write-down</td><td><b>Not permitted</b></td><td><b>Required</b> if NRV recovers, up to original cost</td></tr>
+  </table>
+  <p>Two otherwise identical companies, one on U.S. GAAP with LIFO and one on IFRS, report different COGS, inventory and tax when prices rise: purely from a policy choice. To compare, add back the LIFO reserve.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">NVIDIA</span> When a write-down moves gross margin<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid3">
+    <div class="note fin"><div class="t">$4.5bn</div><p>H20 charge, Q1 FY2026: excess inventory and purchase obligations.</p></div>
+    <div class="note fin"><div class="t">60.5% vs 71.3%</div><p>GAAP gross margin vs non-GAAP (excluding the charge and other items).</p></div>
+    <div class="note fin"><div class="t">$21.4bn</div><p>Inventory, Jan 2026, vs $10.1bn a year earlier (+112%), while sales grew 65%.</p></div>
+  </div>
+  <p><b>What happened</b>: on April 9, 2025 the U.S. government required a licence to export the H20 chip to China, and said on April 14 it would apply indefinitely. Sales effectively stopped, so NVIDIA wrote the inventory down and recognized purchase obligations it could no longer use. Under U.S. GAAP the write-down cannot be reversed, even if the chips are sold later.</p>
+  <p><b>Analyst view</b>: non-GAAP margins show the underlying business, but the charge is a real cost of holding too much inventory.</p>
+  <p><b>Discussion: ~92 days of inventory.</b> Is the build-up a warning sign or the cost of securing scarce supply? In the notes, check the split between raw materials, work in process and finished goods (finished goods piling up is the worse sign), purchase obligations, and further write-downs.</p>
+  <div class="eqn"><span>Inventory turnover = COGS ÷ average inventory</span><span class="op">→</span><span>Days in inventory = 365 ÷ turnover</span></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">?</span><span class="pill a">●●</span><span class="tag">practice</span>Write-down under both frameworks</div>
+<div class="prob"><p>Year-end 2025: cost 50,000; selling price 52,000; costs to sell 6,000. In 2026, before any sales, the selling price recovers to 60,000 (costs to sell unchanged). Entries under IFRS and U.S. GAAP for both years.</p></div>
+<details><summary>Solution</summary><div class="sol">
+<p>2025: NRV = 52,000 − 6,000 = 46,000 &lt; 50,000 → write-down <b>4,000</b> under both (Dr COGS 4,000 / Cr Inventory 4,000).</p>
+<p>2026: NRV = 54,000. <b>IFRS</b>: reverse up to original cost: the reversal is capped at 4,000 (Dr Inventory 4,000 / Cr COGS 4,000); inventory back to 50,000, not 54,000. <b>U.S. GAAP</b>: no entry; inventory stays at 46,000.</p>
+</div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">SUMMARY</span> Chapter 7 in seven ideas<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <ol class="steps">
+    <li>Inventory is an asset until sold; its cost then becomes COGS; sales − COGS = gross profit.</li>
+    <li>Perpetual systems update inventory and COGS at each sale; periodic systems compute COGS = beginning + purchases − ending.</li>
+    <li>FIFO, LIFO, weighted average and specific identification split the same goods available between COGS and ending inventory.</li>
+    <li>Rising prices: FIFO → highest profit and inventory; LIFO → lowest profit and taxes (COGS 5,515 / 5,698 / 5,900 in the exercise).</li>
+    <li>LIFO is allowed under U.S. GAAP (conformity rule, LIFO reserve) and prohibited under IFRS.</li>
+    <li>Write down to the lower of cost and NRV; IFRS reverses if NRV recovers, U.S. GAAP forbids it.</li>
+    <li>NVIDIA's $4.5bn H20 charge cut the quarter's gross margin by about 11 points.</li>
+  </ol>
+  </div>
+</div>
+
+<div class="panel quiz" data-quiz="s19">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Write-downs and standards<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>Under IFRS, an inventory write-down is reversed</div>
+    <div class="opts"><button>never</button><button>when NRV recovers, up to original cost</button><button>up to the new NRV, even above cost</button><button>only for LIFO inventory</button></div>
+    <div class="why">IAS 2 requires the reversal, capped at original cost.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>Cost 80; selling price 90; costs to sell 15. The carrying amount is</div>
+    <div class="opts"><button>80</button><button>90</button><button>75</button><button>65</button></div>
+    <div class="why">NRV = 75 &lt; cost 80.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>Which is prohibited under IFRS?</div>
+    <div class="opts"><button>LIFO</button><button>FIFO</button><button>Weighted average</button><button>Specific identification</button></div>
+    <div class="why">IAS 2 does not permit LIFO.</div>
+  </div>
+  </div>
+</div>
+
+</section>

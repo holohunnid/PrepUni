@@ -1,7 +1,9 @@
 // Single source of truth for every course on the site.
 //
 // A course is a folder under src/courses/<id>/ with meta.json, hero.html and
-// modules/NN-name.html (one <section id="sN"> per file). Modules are grouped
+// modules/NN-name.html (one <section id="sN"> per file). meta.json may set
+// "math": "paren" so that '$' is plain text and math is written \( \) and \[ \].
+// Modules are grouped
 // into topics by the "part" field in meta.json: a module with "part" starts a
 // new topic, the ones after it belong to it (these are also the sidebar groups).
 // Registering a course here is all it takes to publish it —
@@ -21,6 +23,16 @@ export const COURSES = [
     accent: 'green',
     badge: 'L1–L8 · GARCH',
     summary: 'Linear model, OLS, projection & R², Gauss–Markov, hypothesis testing (z, t, χ², F), mutual funds, AR(1) forecasting, GARCH, VaR & expected shortfall.',
+  },
+  {
+    id: 'fin-accounting',
+    base: '/financial-accounting',
+    shortTitle: 'Financial Accounting',
+    group: 'semester',
+    groupLabel: 'Semester Courses',
+    accent: 'green',
+    badge: 'CH 1–13 · FSA',
+    summary: 'Debits and credits, accruals and adjustments, receivables, inventory (FIFO/LIFO), long-lived assets, impairment and goodwill, cash flows, bonds and leases, DuPont analysis and consolidation, with IFRS vs U.S. GAAP throughout.',
   },
   {
     id: 'stats-msc',
@@ -180,7 +192,7 @@ export function getCourses() {
         sub: searchMeta.sub,
         headings: searchMeta.headings,
         excerpt: searchMeta.excerpt,
-        html: renderMath(cleanChrome(raw), path),
+        html: renderMath(cleanChrome(raw), path, meta.math),
       };
     });
 
@@ -205,7 +217,7 @@ export function getCourses() {
       ...meta,
       ...cfg,
       allHref: `${base}/all/`,
-      heroHtml: renderMath(cleanChrome(hero), `${id}/hero.html`),
+      heroHtml: renderMath(cleanChrome(hero), `${id}/hero.html`, meta.math),
       modules,
       topics,
     };

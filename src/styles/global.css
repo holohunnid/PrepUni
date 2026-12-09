@@ -2246,3 +2246,40 @@ a.study-card.accent-amber:hover .card-arrow { color: var(--amber); }
   .wx summary { display: none; }
   .mcq .why { display: block; }
 }
+
+/* ==========================================================================
+   Accounting blocks (Financial Accounting): journal entries, statements,
+   T-accounts and equation strips. Built on the tokens above so all three
+   themes work.
+   ========================================================================== */
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+table.je { font-size: 13.5px; }
+table.je td, table.je th { padding: 6px 12px; }
+table.je tr.cr td.acct { padding-left: 40px; color: var(--muted); }
+table.je td.num { width: 17%; }
+table.je td.date { color: var(--muted); white-space: nowrap; width: 1%; font-size: 12.5px; }
+table.je td.why { color: var(--muted); font-size: 12.5px; font-style: italic; background: var(--panel); }
+
+table.fs { border: none; border-radius: 0; font-size: 13.5px; margin: 10px 0; }
+table.fs td, table.fs th { border-left: none; border-bottom: 1px dashed var(--border); padding: 5px 10px; }
+table.fs th { border-bottom: 1px solid var(--border2); }
+table.fs tr:nth-child(even) td { background: transparent; }
+table.fs tr.h td { color: var(--green); font-weight: 600; border-bottom: 1px solid var(--border); padding-top: 12px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+table.fs tr.t td { border-top: 1px solid var(--border2); font-weight: 600; }
+table.fs tr.tt td { border-top: 1px solid var(--text); border-bottom: 3px double var(--text); font-weight: 700; }
+table.fs td.in { padding-left: 28px; }
+
+.taccts { display: flex; flex-wrap: wrap; gap: 16px; margin: 14px 0; }
+.tacct { min-width: 190px; flex: 1 1 190px; max-width: 300px; font-size: 13px; background: var(--panel); border-radius: var(--radius-sm); }
+.tacct .tt { text-align: center; font-weight: 600; border-bottom: 2px solid var(--text); padding: 4px 0 3px; }
+.tacct .tb { display: grid; grid-template-columns: 1fr 1fr; }
+.tacct .tb > div { padding: 4px 8px; font-variant-numeric: tabular-nums; }
+.tacct .tb > div:first-child { border-right: 2px solid var(--text); }
+.tacct .tb > div > div { display: flex; justify-content: space-between; gap: 8px; line-height: 1.7; }
+.tacct .tb .bal { border-top: 1px solid var(--border2); font-weight: 600; margin-top: 3px; }
+.tacct .tb span.r { color: var(--muted); }
+
+.eqn { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 14px; margin: 14px 0; text-align: center; }
+.eqn span { border: 1px solid var(--border); background: var(--panel2); padding: 6px 12px; border-radius: var(--radius-sm); }
+.eqn span.op { border: none; background: none; padding: 0; color: var(--muted); }
