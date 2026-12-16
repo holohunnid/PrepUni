@@ -1,0 +1,98 @@
+<!-- ============ 22 CASE: NIKE'S COST OF CAPITAL ============ -->
+<section id="s22">
+<div class="sec-head"><span class="num">22</span><h2>Case: Nike's cost of capital</h2><span class="sub">CAPM, unlevered cost, WACC · why data providers disagree</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">THE CASE</span> Inputs<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>Input</th><th class="num">Value</th></tr>
+  <tr><td>Market value of equity</td><td class="num">$55.6bn (reference estimate)</td></tr>
+  <tr><td>Financial debt</td><td class="num">$7.893bn (book value as a proxy for market value)</td></tr>
+  <tr><td>Equity beta</td><td class="num">1.10</td></tr>
+  <tr><td>Risk-free rate</td><td class="num">4.0%</td></tr>
+  <tr><td>Market risk premium</td><td class="num">5.5%</td></tr>
+  <tr><td>Credit spread on Nike's debt</td><td class="num">1.0%</td></tr>
+  <tr><td>Tax rate</td><td class="num">22.7%</td></tr>
+</table></div>
+<p>Debt beta zero; ignore operating leases and excess cash. In the case you must find E and D yourself: market cap from a finance site, debt from the balance sheet (notes payable + current portion + long-term debt).</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">22.1</span><span class="pill a">●●</span><span class="tag">case</span>Questions 1 to 4</div>
+<div class="prob">
+<p>(1) Cost of equity. (2) Cost of debt. (3) Asset beta and unlevered cost of capital. (4) After-tax WACC.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>Weights:</b> V = 55.6 + 7.893 = 63.493; E/V = <b>87.57%</b>, D/V = <b>12.43%</b>.</p>
+<ol class="steps">
+  <li>r<sub>E</sub> = 4.0% + 1.10 × 5.5% = <b>10.05%</b>.</li>
+  <li>r<sub>D</sub> ≈ 4.0% + 1.0% = <b>5.00%</b> (a yield, so slightly above the expected return).</li>
+  <li>β<sub>U</sub> = 0.8757 × 1.10 + 0 = <b>0.963</b>; r<sub>U</sub> = 4.0% + 0.963 × 5.5% = <b>9.30%</b>.</li>
+  <li>WACC = 0.8757 × 10.05% + 0.1243 × 5.00% × (1 − 0.227) = <b>9.28%</b>.</li>
+</ol>
+</div></details>
+</div>
+
+<div class="note tip"><span class="t">CONSISTENCY CHECK</span>
+<p>With β<sub>D</sub> = 0 the CAPM cost of debt would be 4%, not 5%. The case uses both, so r<sub>U</sub> from betas (9.30%) differs a little from the pre-tax average of r<sub>E</sub> and r<sub>D</sub> (9.42%). Same issue as Thurbinar in module 21. State your assumption and move on.</p>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">22.2</span><span class="pill a">●●</span><span class="tag">case</span>Question 5: a provider says 8.18%</div>
+<div class="prob">
+<p>Your WACC is about 9.28%. What could explain a gap of 1.1 points?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<ul>
+  <li><b>Lower beta</b>: another window, frequency or index, or a beta adjusted towards 1.</li>
+  <li><b>Lower market risk premium</b>: 4.5% instead of 5.5% alone cuts r<sub>E</sub> by 1.1 points.</li>
+  <li><b>Lower risk-free rate</b>: a shorter maturity, or another date.</li>
+  <li><b>Capital structure</b>: including operating leases as debt raises D/V.</li>
+  <li><b>Dates and market values</b>: the share price moves every day.</li>
+  <li><b>Cost of debt and tax rate</b>: small effect here, because D/V is only 12%.</li>
+</ul>
+<p>To reach 8.18% with everything else unchanged, the premium would have to be about <b>4.36%</b> or beta <b>0.87</b>. A WACC is a range, not a number.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">22.3</span><span class="pill a">●●</span><span class="tag">practice</span>Does it matter?</div>
+<div class="prob">
+<p>Nike's free cash flow next year is F, growing 3% a year. How much higher is firm value at 8.18% than at 9.28%?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Value = F ÷ (WACC − 3%): F ÷ 0.0518 against F ÷ 0.0628, so <b>21%</b> higher. One point in the WACC moves the value by a fifth.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">22.4</span><span class="pill a">●●</span><span class="tag">practice</span>Sensitivity of the WACC</div>
+<div class="prob">
+<p>How does Nike's WACC change if (a) beta is 0.66 (the 2015 figure on the data sheet); (b) debt doubles with the same r<sub>E</sub> and r<sub>D</sub>?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) r<sub>E</sub> = 4% + 0.66 × 5.5% = 7.63%; WACC = <b>7.16%</b>.</p>
+<p>(b) D = 15.786, V = 71.386: mechanically <b>8.68%</b>. But this is <b>wrong</b> as a forecast: r<sub>E</sub> rises with leverage. Relever first: r<sub>E</sub> = 9.30% + (15.786/55.6) × (9.30% − 5%) = 10.52%, WACC = 9.05%.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s22">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Nike<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">1</span>The debt weight uses market value. If it is not available</div>
+    <div class="opts"><button>use total liabilities</button><button>use zero</button><button>use the face value of equity</button><button>book value of financial debt is an acceptable proxy</button></div>
+    <div class="why">For healthy firms the two are close.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>Which input has the largest effect on Nike's WACC?</div>
+    <div class="opts"><button>the tax rate</button><button>the cost of debt</button><button>the credit spread</button><button>the cost of equity (beta and premium)</button></div>
+    <div class="why">Equity is 88% of value.</div>
+  </div>
+  </div>
+</div>
+
+</section>

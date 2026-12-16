@@ -1,0 +1,97 @@
+<!-- ============ 26 DEFAULT RISK, RATINGS, SOVEREIGN BONDS ============ -->
+<section id="s26">
+<div class="sec-head"><span class="num">26</span><h2>Default risk, ratings, sovereign bonds</h2><span class="sub">promised vs expected · yield vs expected return · inflation as default</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> A high yield is a promise, not an expected return<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>For a bond that may default:</p>
+<ul>
+  <li><b>Price</b> = PV of <b>promised</b> payments at the <b>YTM</b> = PV of <b>expected</b> payments at the <b>expected return</b> (cost of debt \(r_D\)).</li>
+  <li>Since promised > expected, <b>YTM > expected return</b>.</li>
+</ul>
+<p>\[ \underbrace{\frac{FV}{(1+YTM)^N}}_{\text{promise, high rate}}=P=\underbrace{\frac{FV\,[(1-p)+p\cdot R]}{(1+r_D)^N}}_{\text{expectation, fair rate}} \] with \(p\) the default probability and \(R\) the recovery rate. The <b>credit spread</b> = YTM − yield of a government bond with the same maturity.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RATINGS</span> Investment grade and junk<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>AAA, AA, A, <b>BBB</b> | BB, B, CCC, … : everything from BB down is <b>high yield ("junk")</b>. Lower rating → higher yield → lower price for the same coupon. Spreads widen in crises.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">SOVEREIGN</span> Can a state default?<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>A state that borrows in <b>its own</b> currency can always print money to repay, so US Treasuries are treated as default free. But printing creates inflation: the debt is repaid in money worth less ("inflating it away"), so expected inflation shows up in yields. A state that borrows in a currency it does not control can truly default, as <b>Greece</b> did on its debt in 2012. History (Reinhart and Rogoff) is full of sovereign defaults.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">26.1</span><span class="pill a">●●</span><span class="tag">set 6 · 6-27</span>Grummon's risky zero</div>
+<div class="prob">
+<p>5-year zero-coupon corporate bond. 20% chance of default, with 50 cents recovered per dollar. Investors require 6%. Price per $100 and YTM?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Expected payment = 0.8 × 100 + 0.2 × 50 = <b>90</b>. Price = 90 ÷ 1.06⁵ = <b>$67.25</b>. YTM: (100 ÷ 67.25)^(1/5) − 1 = <b>8.26%</b>.</p>
+<p>The yield is 8.26%, the expected return 6%: the difference pays for expected losses, not extra profit.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">26.2</span><span class="pill a">●●</span><span class="tag">set 6 · 6-30</span>HMK's bond issue</div>
+<div class="prob">
+<p>HMK needs $10m. It issues 5-year bonds, face $1,000, 6.5% annual coupon.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Rating</th><th class="num">AAA</th><th class="num">AA</th><th class="num">A</th><th class="num">BBB</th><th class="num">BB</th></tr>
+  <tr><td>YTM</td><td class="num">6.20%</td><td class="num">6.30%</td><td class="num">6.50%</td><td class="num">6.90%</td><td class="num">7.50%</td></tr>
+</table></div>
+<p>(a) Price if rated AA? (b) How many bonds, what total face value? (c) Which rating sells at par? (d) If the price is $959.54, what rating? Junk?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) 271.58 + 736.77 = <b>$1,008.36</b>.</p>
+<p>(b) 10,000,000 ÷ 1,008.36 = 9,917.1 → <b>9,918 bonds</b>, face value <b>$9,918,000</b>.</p>
+<p>(c) Par needs yield = coupon = 6.5% → <b>A</b>.</p>
+<p>(d) Solve for the yield: <b>7.5%</b> → <b>BB</b>, which is junk.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">26.3</span><span class="pill r">●●●</span><span class="tag">practice</span>One-year risky bond</div>
+<div class="prob">
+<p>Face 1,000, 5% coupon, one year. 8% chance of default with a recovery of 400 in total. Expected return required 5.5%, risk-free 3%. Price, YTM, credit spread?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Expected payment = 0.92 × 1,050 + 0.08 × 400 = 998.00. Price = <b>945.97</b>. YTM = 1,050 ÷ 945.97 − 1 = <b>11.00%</b>. Spread = <b>8.00%</b>, of which only 2.5 points are a risk premium; the rest compensates expected losses.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s26">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Default risk<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>For a bond with default risk</div>
+    <div class="opts"><button>YTM &lt; expected return</button><button>the two are unrelated</button><button>YTM > expected return</button><button>YTM = expected return</button></div>
+    <div class="why">The promise is better than the expectation.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>The highest rating that counts as junk is</div>
+    <div class="opts"><button>BB</button><button>BBB</button><button>CCC</button><button>B</button></div>
+    <div class="why">Investment grade stops at BBB.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>A state with debt in its own currency is most likely to hurt lenders through</div>
+    <div class="opts"><button>inflation</button><button>refusal to pay coupons</button><button>bankruptcy court</button><button>lower ratings</button></div>
+    <div class="why">It can always print the money.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">4</span>Cost of debt in the WACC for a distressed firm should be</div>
+    <div class="opts"><button>its bond yield</button><button>the risk-free rate</button><button>zero</button><button>the expected return, below the yield</button></div>
+    <div class="why">See module 20.</div>
+  </div>
+  </div>
+</div>
+
+</section>

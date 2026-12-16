@@ -1,0 +1,166 @@
+<!-- ============ 03 NPV AND THE LAW OF ONE PRICE ============ -->
+<section id="s3">
+<div class="sec-head"><span class="num">03</span><h2>NPV and the law of one price</h2><span class="sub">one price for one cash flow · arbitrage step by step · separation of investing and financing · exercise set 2 solved</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Two ideas that make valuation possible<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p><b>Law of one price.</b> Two things with the same cash flows must have the same price. Otherwise you buy the cheap one, sell the expensive one, and lock in a risk-free profit. That trade is <b>arbitrage</b>, and it disappears as soon as people notice it.</p>
+<p><b>NPV.</b> Because markets let you convert money between dates, currencies and commodities at market prices, you can express every cost and benefit in <b>today's cash</b>: \[ NPV = PV(\text{benefits}) - PV(\text{costs}) \] Accept if NPV > 0. The answer does not depend on your preferences: you can always borrow or lend to turn the NPV into cash today.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">METHOD</span> Finding and using an arbitrage<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li><b>Replicate</b> the cash flows of the security with other traded securities.</li>
+  <li>Price the replicating portfolio. That is the <b>no-arbitrage price</b>.</li>
+  <li>If the security is cheaper than its replica: <b>buy the security, sell the replica</b>. If it is more expensive: do the opposite.</li>
+  <li>Check: all future cash flows cancel, and you keep a positive amount today.</li>
+</ol>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.1</span><span class="pill g">●</span><span class="tag">slides</span>Currency triangle</div>
+<div class="prob">
+<p>$1.80 per £, $1.20 per €, €1.60 per £. Is there an arbitrage?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Start with $1 → £: 1 ÷ 1.80 = £0.5556 → €: × 1.60 = €0.8889 → $: × 1.20 = <b>$1.0667</b>. You end with more than $1, so yes: +6.67% risk-free. Without arbitrage the €/£ rate must be 1.80 ÷ 1.20 = <b>1.50</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.2</span><span class="pill g">●</span><span class="tag">set 2 · 3-1</span>Honda's rebate</div>
+<div class="prob">
+<p>Honda would cut a minivan's price by $2,000. Sales would rise from 40,000 to 55,000. The margin <b>with</b> the rebate is $6,000 per vehicle. Good idea?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Benefit: 15,000 extra vehicles × $6,000 = $90m. Cost: $2,000 less on the 40,000 it would have sold anyway = $80m. Net = <b>+$10m</b>, so yes.</p>
+<p>Check with totals: 55,000 × 6,000 = 330m, against 40,000 × 8,000 = 320m. <b>Compare the world with the decision to the world without it</b>: this is the incremental logic of chapter 3.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.3</span><span class="pill a">●●</span><span class="tag">set 2 · 3-7</span>A yen investment</div>
+<div class="prob">
+<p>Invest $1m today, receive ¥114m in one year, no risk. US risk-free rate 4%, Japanese 2%, spot rate ¥110 per $. NPV?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Discount yen at the <b>yen</b> rate, then convert at today's spot: 114 ÷ 1.02 = ¥111.76m; ÷ 110 = $1.0160m. NPV = 1.016 − 1 = <b>+$16,000</b>. Accept.</p>
+<p><b>Trap:</b> do not discount yen at the US rate. The currency of the cash flow and of the rate must match.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.4</span><span class="pill a">●●</span><span class="tag">set 2 · 3-9</span>Government contract</div>
+<div class="prob">
+<p>Pay $10m today and $5m in one year; receive $20m in one year. Risk-free rate 10%. (a) NPV? (b) How can the firm turn the NPV into cash today?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) NPV = 20/1.1 − 10 − 5/1.1 = 18.18 − 10 − 4.55 = <b>$3.64m</b>.</p>
+<p>(The official sheet shows 3.63 because it rounds each term first.)</p>
+<p>(b) Borrow 18.18 today (repaid by the 20 received: 18.18 × 1.1 = 20). Spend 10, put 4.55 in the bank (it grows to 5 and pays next year's cost). What is left today, about 3.64, is the NPV in cash.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.5</span><span class="pill g">●</span><span class="tag">set 2 · 3-10</span>Choose one, choose two</div>
+<div class="prob">
+<p>Risk-free rate 10%.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Project</th><th class="num">Today</th><th class="num">In one year</th></tr>
+  <tr><td>A</td><td class="num">−10</td><td class="num">20</td></tr>
+  <tr><td>B</td><td class="num">5</td><td class="num">5</td></tr>
+  <tr><td>C</td><td class="num">20</td><td class="num">−10</td></tr>
+</table></div>
+<p>NPV of each? Best single project? Best pair?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>NPV A = −10 + 20/1.1 = <b>8.18</b>; B = 5 + 5/1.1 = <b>9.55</b>; C = 20 − 10/1.1 = <b>10.91</b>. One project: C. Two: B + C, because NPVs add up.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.6</span><span class="pill g">●</span><span class="tag">set 2 · 3-12</span>Two banks, two rates</div>
+<div class="prob">
+<p>Bank One pays and charges 5.5% risk-free, Bank Enn 6%. What is the arbitrage, and what happens next?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Borrow at One (5.5%), deposit at Enn (6%): 0.5% for free. One is flooded with loan requests and raises its rate; Enn is flooded with deposits and lowers its rate, until they are equal.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.7</span><span class="pill a">●●</span><span class="tag">set 2 · 3-17</span>Pricing by replication</div>
+<div class="prob">
+<p>B1 costs $94 and pays $100 in one year. B2 costs $85 and pays $100 in two years. (a) Price of a security paying 100 and 100? (b) Paying 100 and 500? (c) A security paying 50 and 100 trades at $130. What do you do?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) B1 + B2 = 94 + 85 = <b>$179</b>.</p>
+<p>(b) B1 + 5 × B2 = 94 + 425 = <b>$519</b>.</p>
+<p>(c) Fair price = ½ × 94 + 85 = <b>$132</b> > 130, so it is cheap. Buy two units (−260), sell one B1 (+94) and two B2 (+170): <b>+$4 today</b>. Next year you receive 2 × 50 = 100 and owe 100; in year 2 you receive 200 and owe 200. Nothing left to pay.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.8</span><span class="pill a">●●</span><span class="tag">set 2 · 3-19</span>Xia Corporation: pay out the cash or keep it?</div>
+<div class="prob">
+<p>Xia has $100,000 cash and three risk-free projects; unused cash earns 10%.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Project</th><th class="num">Today</th><th class="num">In one year</th></tr>
+  <tr><td>A</td><td class="num">−20,000</td><td class="num">30,000</td></tr>
+  <tr><td>B</td><td class="num">−10,000</td><td class="num">25,000</td></tr>
+  <tr><td>C</td><td class="num">−60,000</td><td class="num">80,000</td></tr>
+</table></div>
+<p>Value Xia (a) as cash + NPVs, (b) from next year's cash flows, (c) if the unused cash is paid out today.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>NPVs: A 7,272.73, B 12,727.27, C 12,727.27. All positive: do all three, keep 10,000.</p>
+<p>(a) 100,000 + 32,727.27 = <b>132,727.27</b>.</p>
+<p>(b) (135,000 + 10,000 × 1.1) ÷ 1.1 = 146,000 ÷ 1.1 = <b>132,727.27</b>.</p>
+<p>(c) 10,000 + 135,000 ÷ 1.1 = <b>132,727.27</b>.</p>
+<p>Same value each time. A firm creates no value by doing what investors can do themselves (here: lend at 10%). This is the <b>separation principle</b>, and chapter 7 is built on it.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">03.9</span><span class="pill a">●●</span><span class="tag">practice</span>Bundle for sale</div>
+<div class="prob">
+<p>Zero-coupon bonds pay $1,000: one-year price $950, two-year price $890. A bond paying $60 in year 1 and $1,060 in year 2 trades at $1,010. Is there an arbitrage? Size of the gain per bond?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Replica: 0.06 × 950 + 1.06 × 890 = 57.00 + 943.40 = <b>$1,000.40</b>. The bond trades at 1,010, too expensive. <b>Sell the bond, buy the replica</b>: gain = 1,010 − 1,000.40 = <b>$9.60</b> today, zero later.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s3">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Law of one price<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>A security is cheaper than its replicating portfolio. You</div>
+    <div class="opts"><button>wait for maturity</button><button>sell the security and buy the portfolio</button><button>buy the security and sell the portfolio</button><button>buy both</button></div>
+    <div class="why">Buy low, sell high; future cash flows cancel.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">2</span>Two risk-free projects have NPVs of 5 and 8. Doing both gives</div>
+    <div class="opts"><button>8, the maximum</button><button>13</button><button>6.5, the average</button><button>it depends on the shareholders' preferences</button></div>
+    <div class="why">Present values add up (value additivity).</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>A ¥ cash flow should be discounted</div>
+    <div class="opts"><button>at the average of the two rates</button><button>at the ¥ rate, then converted at the spot rate</button><button>at the $ rate</button><button>at the spot rate without discounting</button></div>
+    <div class="why">Currency of the cash flow and of the rate must match.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">4</span>A firm pays idle cash out as a dividend instead of lending it at the market rate. Shareholder wealth</div>
+    <div class="opts"><button>is unchanged</button><button>doubles</button><button>rises</button><button>falls</button></div>
+    <div class="why">Investors can lend at the same rate themselves.</div>
+  </div>
+  </div>
+</div>
+
+</section>

@@ -1,0 +1,82 @@
+<!-- ============ 36 CASE: OPTIMAL LEVERAGE FOR ALPINE INDUSTRIES ============ -->
+<section id="s36">
+<div class="sec-head"><span class="num">36</span><h2>Case: optimal leverage for Alpine Industries</h2><span class="sub">a complete trade-off calculation · interactive version</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">THE CASE</span> You are the new CFO<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>Alpine is all-equity financed. The board wants to issue debt and buy back shares.</p>
+<ul>
+  <li>Expected free cash flow CHF 50m a year forever; unlevered cost of capital 10%; tax 25%.</li>
+  <li>Debt would stay constant forever; the tax shield can be fully used.</li>
+  <li>If distress occurs, the present value of its costs is CHF 200m.</li>
+</ul>
+<div style="overflow-x:auto"><table>
+  <tr><th>Debt (CHF m)</th><th class="num">0</th><th class="num">100</th><th class="num">200</th><th class="num">300</th><th class="num">400</th><th class="num">500</th></tr>
+  <tr><td>Probability of distress</td><td class="num">0%</td><td class="num">1%</td><td class="num">5%</td><td class="num">12.5%</td><td class="num">27.5%</td><td class="num">50%</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">36.1</span><span class="pill r">●●●</span><span class="tag">case</span>Solve the case</div>
+<div class="prob">
+<p>(1) Current market value? (2) For each debt level: PV of the tax shield, expected distress costs, levered value. (3) How much debt, what D/(D+E), how much value for existing shareholders?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>(1)</b> V<sub>U</sub> = 50 ÷ 0.10 = <b>CHF 500m</b>.</p>
+<p><b>(2)</b> Permanent debt: PV(ITS) = τ<sub>c</sub> × D.</p>
+<div style="overflow-x:auto"><table><tr><th>Debt</th><th class="num">+ Tax shield (25% × D)</th><th class="num">− Expected distress (p × 200)</th><th class="num">Levered value</th><th class="num">Equity</th><th class="num">D/(D+E)</th></tr>
+<tr><td>0</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">500.0</td><td class="num">500.0</td><td class="num">0.0%</td></tr>
+<tr><td>100</td><td class="num">25.0</td><td class="num">2.0</td><td class="num">523.0</td><td class="num">423.0</td><td class="num">19.1%</td></tr>
+<tr><td>200</td><td class="num">50.0</td><td class="num">10.0</td><td class="num">540.0</td><td class="num">340.0</td><td class="num">37.0%</td></tr>
+<tr><td><b>300</b></td><td class="num"><b>75.0</b></td><td class="num"><b>25.0</b></td><td class="num"><b>550.0</b></td><td class="num"><b>250.0</b></td><td class="num"><b>54.5%</b></td></tr>
+<tr><td>400</td><td class="num">100.0</td><td class="num">55.0</td><td class="num">545.0</td><td class="num">145.0</td><td class="num">73.4%</td></tr>
+<tr><td>500</td><td class="num">125.0</td><td class="num">100.0</td><td class="num">525.0</td><td class="num">25.0</td><td class="num">95.2%</td></tr>
+</table></div>
+<p><b>(3)</b> Issue <b>CHF 300m</b>. Value rises to <b>550</b>, so shareholders gain <b>CHF 50m (+10%)</b>. D/(D+E) = 300 ÷ 550 = <b>54.5%</b>.</p>
+<p><b>Marginal view:</b> from 200 to 300 you gain 25 of tax shield and add 15 of distress cost: worth it. From 300 to 400 you gain 25 and add 30: stop.</p>
+<p><b>Who gets the 50?</b> The existing shareholders, at once when the plan is announced, because the share price rises before the buyback (module 38, Kurz and Rally). Their wealth: 300 in cash from the buyback + 250 of remaining equity = 550.</p>
+</div></details>
+</div>
+
+<div class="note tip"><span class="t">WHAT TO DISCUSS</span>
+<p>The result depends on guesses: the distress cost (200), the probabilities, and the assumption that EBIT always covers the interest. Firms also keep spare borrowing capacity for bad times. So the model says "somewhere around 300", not "exactly 300".</p>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">FIGURE</span> Change the tax rate and the distress cost<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div class="ctrl"><label>Tax % <input type="range" id="al_t" min="0" max="40" step="1" value="25"> <span class="val" id="al_t_v"></span></label><label>Distress cost (CHF m) <input type="range" id="al_c" min="0" max="500" step="10" value="200"> <span class="val" id="al_c_v"></span></label></div><svg id="alsvg" viewBox="0 0 640 260" style="width:100%"></svg><div id="al_out" class="readout"></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">36.2</span><span class="pill a">●●</span><span class="tag">practice</span>Alpine with other numbers</div>
+<div class="prob">
+<p>Find the optimal debt if (a) distress costs are CHF 400m; (b) the tax rate falls to 15% (costs 200).</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) Values: 500, 521, 530, 525, 490, 425 → <b>200</b> (value 530).</p>
+<p>(b) Values: 500.0, 513.0, 520.0, 520.0, 505.0, 475.0 → a <b>tie between 200 and 300</b> (value 520 both): the marginal shield (15) equals the marginal distress cost (15). Choose 200 to keep some borrowing capacity. Higher distress costs or lower taxes mean less debt.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s36">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Alpine<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>Going from 300 to 400 of debt is wrong because</div>
+    <div class="opts"><button>equity becomes negative</button><button>r<sub>D</sub> rises above r<sub>U</sub></button><button>the extra distress cost (30) exceeds the extra tax shield (25)</button><button>the total tax shield falls</button></div>
+    <div class="why">Think at the margin.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">2</span>If distress were free, the model would recommend</div>
+    <div class="opts"><button>50% debt</button><button>as much debt as possible</button><button>300</button><button>no debt</button></div>
+    <div class="why">Only the tax shield is left.</div>
+  </div>
+  </div>
+</div>
+
+</section>

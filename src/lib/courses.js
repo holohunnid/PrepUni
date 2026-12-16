@@ -15,6 +15,16 @@ import { renderMath } from './math.js';
 
 export const COURSES = [
   {
+    id: 'corp-finance',
+    base: '/corporate-finance',
+    shortTitle: 'Corporate Finance',
+    group: 'semester',
+    groupLabel: 'Semester Courses',
+    accent: 'green',
+    badge: 'CH 1–9 · CASES',
+    summary: 'Time value of money, NPV and IRR, free cash flow, CAPM and WACC, bonds, stocks, capital structure, WACC vs APV and raising equity, with ten exercise sets, three cases, a mock exam and a formula cheat sheet.',
+  },
+  {
     id: 'fin-econometrics',
     base: '/financial-econometrics',
     shortTitle: 'Financial Econometrics',

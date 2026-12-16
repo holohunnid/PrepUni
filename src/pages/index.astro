@@ -8,6 +8,7 @@ const allCourses = getCourses();
 const totalModules = allCourses.reduce((sum, c) => sum + c.modules.length, 0);
 const totalTopics = allCourses.reduce((sum, c) => sum + c.topics.length, 0);
 
+const corp = getCourse('corp-finance');
 const econ = getCourse('fin-econometrics');
 const acct = getCourse('fin-accounting');
 const statsMsc = getCourse('stats-msc');
@@ -60,6 +61,17 @@ const opt = getCourse('optimization');
         <p><a href="/statistics">Open Statistics hub →</a></p>
       </div>
       <div class="card-grid">
+        <CourseCard
+          href="/corporate-finance/"
+          title="Corporate Finance — L. Frésard"
+          badge="NEW · 51 MODULES"
+          accent="green"
+          meta={corp.stats}
+          description="The nine chapters, from time value of money to raising equity: NPV and IRR, free cash flow, CAPM and WACC, bonds, stocks, capital structure, WACC vs APV, IPOs and rights issues. Exercise Sets 1–10 and the Nike, Alpine and Sampa Video cases solved step by step, plus a mock exam and a printable formula cheat sheet."
+          tags={['NPV & IRR', 'Free Cash Flow', 'CAPM & WACC', 'Bonds & Stocks', 'Capital Structure', 'Formula Sheet']}
+          courseId={corp.id}
+          totalModules={corp.modules.length}
+        />
         <CourseCard
           href="/financial-accounting/"
           title="Financial Accounting — B. Seistrajkova"

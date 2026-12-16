@@ -1,0 +1,132 @@
+<!-- ============ 11 PAYBACK, PROFITABILITY INDEX, AND THE PRIVATE-EQUITY TRICK ============ -->
+<section id="s11">
+<div class="sec-head"><span class="num">11</span><h2>Payback, profitability index, and the private-equity trick</h2><span class="sub">simple rules and their limits · choosing under a constraint · how a high IRR can destroy value</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Three more rules and what they miss<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>Rule</th><th>Formula</th><th>Accept if</th><th>What it ignores</th></tr>
+  <tr><td><b>Payback</b></td><td>years until the investment is recovered</td><td>shorter than a chosen cutoff</td><td>time value; everything after the cutoff</td></tr>
+  <tr><td><b>Return on investment</b></td><td>(total cash in − investment) ÷ investment</td><td>above a chosen hurdle</td><td>time value; length of the project</td></tr>
+  <tr><td><b>Profitability index</b></td><td>NPV ÷ resource used</td><td>rank from highest</td><td>(a valid tool for <b>one</b> scarce resource)</td></tr>
+</table></div>
+<p>Firms still use payback because it is simple and works as a rough liquidity check for small projects. Surveys of CFOs (Graham and Harvey) find NPV and IRR used most, and payback still common.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">11.1</span><span class="pill g">●</span><span class="tag">slides</span>Payback of three projects</div>
+<div class="prob">
+<p>Costs 80, 120, 150; cash flows 25, 30, 35 a year for five years. Payback?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>A: 80/25 = <b>3.2</b> years; B: 120/30 = <b>4.0</b>; C: 150/35 = <b>4.29</b>. With a 4-year cutoff A and B pass. Nothing here says whether they create value: at 10%, the NPVs are 14.8, −6.3 and −17.3. B passes the payback test and <b>loses money</b>.</p>
+</div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">METHOD</span> Profitability index under a constraint<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li>Compute PI = NPV ÷ units of the <b>scarce</b> resource (money, space, hours).</li>
+  <li>Rank from high to low.</li>
+  <li>Accept down the list until the resource is used up.</li>
+</ol>
+<p>It can fail if the last project does not fit exactly, or if there are two constraints at once. Then compare total NPVs of the feasible combinations.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">11.2</span><span class="pill a">●●</span><span class="tag">slides</span>100,000 square feet</div>
+<div class="prob">
+<div style="overflow-x:auto"><table>
+  <tr><th>Project</th><th class="num">NPV</th><th class="num">Space</th></tr>
+  <tr><td>1</td><td class="num">100,000</td><td class="num">40,000</td></tr>
+  <tr><td>2</td><td class="num">88,000</td><td class="num">30,000</td></tr>
+  <tr><td>3</td><td class="num">80,000</td><td class="num">38,000</td></tr>
+  <tr><td>4</td><td class="num">50,000</td><td class="num">24,000</td></tr>
+  <tr><td>5</td><td class="num">12,000</td><td class="num">1,000</td></tr>
+</table></div>
+<p>Only 100,000 sq ft are available. Which projects?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<div style="overflow-x:auto"><table>
+  <tr><th>Rank</th><th class="num">Project</th><th class="num">PI (NPV per sq ft)</th><th class="num">Space used, cumulative</th></tr>
+  <tr><td>1st</td><td class="num">5</td><td class="num">12.00</td><td class="num">1,000</td></tr>
+  <tr><td>2nd</td><td class="num">2</td><td class="num">2.93</td><td class="num">31,000</td></tr>
+  <tr><td>3rd</td><td class="num">1</td><td class="num">2.50</td><td class="num">71,000</td></tr>
+  <tr><td>4th</td><td class="num">3</td><td class="num">2.11</td><td class="num">109,000: too much</td></tr>
+  <tr><td>5th</td><td class="num">4</td><td class="num">2.08</td><td class="num">95,000: fits</td></tr>
+</table></div>
+<p>Strict ranking gives 5, 2, 1 (NPV 200,000) and leaves 29,000 sq ft empty. Project 3 does not fit, but <b>project 4 does</b> (24,000): 5 + 2 + 1 + 4 uses 95,000 and gives <b>250,000</b>.</p>
+<p>Is there something better? 5 + 1 + 3 = 79,000 sq ft, NPV 192,000; 5 + 2 + 3 + 4 = 93,000, NPV 230,000. So 250,000 is the best. The slide stops at the ranking table; always test what still fits.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">11.3</span><span class="pill a">●●</span><span class="tag">set 4 · 7-29</span>The florist's $1,000 budget</div>
+<div class="prob">
+<div style="overflow-x:auto"><table>
+  <tr><th>Flower</th><th class="num">NPV per bunch</th><th class="num">Cost per bunch</th><th class="num">Max bunches</th></tr>
+  <tr><td>Roses</td><td class="num">3</td><td class="num">20</td><td class="num">25</td></tr>
+  <tr><td>Lilies</td><td class="num">8</td><td class="num">30</td><td class="num">10</td></tr>
+  <tr><td>Pansies</td><td class="num">4</td><td class="num">30</td><td class="num">10</td></tr>
+  <tr><td>Orchids</td><td class="num">20</td><td class="num">80</td><td class="num">5</td></tr>
+</table></div>
+<p>What to buy?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<div style="overflow-x:auto"><table>
+  <tr><th>Flower</th><th class="num">PI (NPV per $)</th><th class="num">Max spend</th></tr>
+  <tr><td>Lilies</td><td class="num">0.267</td><td class="num">300</td></tr>
+  <tr><td>Orchids</td><td class="num">0.250</td><td class="num">400</td></tr>
+  <tr><td>Roses</td><td class="num">0.150</td><td class="num">500</td></tr>
+  <tr><td>Pansies</td><td class="num">0.133</td><td class="num">300</td></tr>
+</table></div>
+<p>Lilies 300 + orchids 400 + <b>roses 300</b> (15 bunches) = 1,000. NPV = 80 + 100 + 45 = <b>$225</b>.</p>
+</div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">CASE (SLIDES)</span> How exiting early boosts the IRR and destroys value<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>A private equity fund raises 100 and puts 50 in company A and 50 in company B. A quickly becomes worth 90; B is still worth 50. If it holds, both double over five years (a return of \(2^{1/5}-1\approx\) 15% a year, above the stock market's long-run 11%).</p>
+<div style="overflow-x:auto"><table>
+  <tr><th></th><th>Year 0</th><th>Year 5</th><th class="num">IRR</th></tr>
+  <tr><td>Keep both</td><td>−100</td><td>180 + 100 = 280</td><td class="num">23%</td></tr>
+  <tr><td>Sell A at once</td><td>−100 + 90 = −10</td><td>100</td><td class="num">58%</td></tr>
+</table></div>
+<p>Selling A jumps the IRR to 58%, but investors who reinvest the 90 at 11% end with 90 × 1.11⁵ + 100 = <b>252</b>, less than 280. The IRR silently assumes the 90 can be reinvested at the fund's own high rate.</p>
+<p><b>Conclusion:</b> paying managers on IRR rewards early exits that destroy value. Judge them on NPV (or on money multiples and market-adjusted measures next to IRR).</p>
+  </div>
+</div>
+
+<div class="panel quiz" data-quiz="s11">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Rules and limits<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>Payback ignores</div>
+    <div class="opts"><button>neither of these</button><button>only the time value of money</button><button>both of these</button><button>only cash flows after the cutoff</button></div>
+    <div class="why">Both are why it is only a rough screen.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>With one limited resource, rank projects by</div>
+    <div class="opts"><button>cost</button><button>NPV</button><button>IRR</button><button>NPV per unit of the resource</button></div>
+    <div class="why">The profitability index.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>NPV 60 on a budget of 40 gives a PI of</div>
+    <div class="opts"><button>0.67</button><button>1.5</button><button>100</button><button>20</button></div>
+    <div class="why">60 ÷ 40.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">4</span>A fund sells its winner after one month. Its IRR rises because</div>
+    <div class="opts"><button>risk fell</button><button>more value was created</button><button>the cash comes back very early and IRR assumes reinvestment at that rate</button><button>the cost of capital fell</button></div>
+    <div class="why">The total money earned by investors is lower.</div>
+  </div>
+  </div>
+</div>
+
+</section>

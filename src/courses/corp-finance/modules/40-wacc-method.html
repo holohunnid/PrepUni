@@ -1,0 +1,107 @@
+<!-- ============ 40 THE WACC METHOD ============ -->
+<section id="s40">
+<div class="sec-head"><span class="num">40</span><h2>The WACC method</h2><span class="sub">put the tax saving in the discount rate · debt capacity · Avco's project</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Two places to count the tax shield. Never both.<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>Method</th><th>Cash flow</th><th>Discount rate</th><th>Tax shield is…</th></tr>
+  <tr><td><b>WACC</b></td><td>FCF</td><td>WACC (after tax)</td><td>inside the rate</td></tr>
+  <tr><td><b>APV</b></td><td>FCF, then the tax shields separately</td><td>r<sub>U</sub> for FCF</td><td>a separate line</td></tr>
+  <tr><td>Capital cash flow</td><td>FCF + interest tax shield</td><td>r<sub>U</sub></td><td>inside the cash flow</td></tr>
+</table></div>
+<p>In all methods the FCF is the same: computed as if there were no debt, with tax on EBIT. <b>Interest never appears in the FCF.</b></p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">METHOD</span> WACC in four steps<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li>Free cash flow (chapter 3).</li>
+  <li>\(r_{WACC}=\frac{E}{E+D}r_E+\frac{D}{E+D}r_D(1-\tau_c)\), with <b>market-value</b> weights.</li>
+  <li>\(V_0^L=\sum \frac{FCF_t}{(1+r_{WACC})^t}\).</li>
+  <li>NPV = \(V_0^L\) − investment.</li>
+</ol>
+<p><b>Valid only if</b> the project has the same risk as the firm <b>and</b> the firm keeps its debt-to-value ratio constant. If the risk differs, find a new r<sub>U</sub>. If the debt follows a fixed schedule, use APV.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">40.1</span><span class="pill a">●●</span><span class="tag">slides</span>Avco's RFX project</div>
+<div class="prob">
+<p>Sales 60 a year for 4 years; manufacturing costs 25, operating expenses 9; today: R&amp;D and marketing 6.67 and equipment 24 (straight-line, 4 years); no NWC; tax 40%. Market balance sheet: debt 300 at 6%, equity 300 at 10%. (a) FCF? (b) WACC and NPV?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>(a)</b> Year 0: −24 − 6.67 × (1 − 0.40) = <b>−28</b>. Years 1–4: EBIT = 60 − 25 − 9 − 6 = 20; after tax 12; + depreciation 6 = <b>18</b>.</p>
+<p><b>(b)</b> WACC = 0.5 × 10% + 0.5 × 6% × 0.6 = <b>6.8%</b>. Value = 18 × annuity(6.8%, 4) = <b>61.25</b>. NPV = 61.25 − 28 = <b>33.25</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">40.2</span><span class="pill a">●●</span><span class="tag">slides</span>Debt capacity: how much debt goes with the project?</div>
+<div class="prob">
+<p>Avco keeps D/V = 50%. How much debt must it add now and in each later year? What happens to the 28?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+\[ D_t=d\times V_t^L, \qquad V_t^L=\text{PV at }t\text{ of the remaining FCF at the WACC} \]
+<div style="overflow-x:auto"><table>
+  <tr><th>Year</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th></tr>
+  <tr><td>FCF</td><td class="num">−28</td><td class="num">18</td><td class="num">18</td><td class="num">18</td><td class="num">18</td></tr>
+  <tr><td>Value of remaining FCF</td><td class="num">61.25</td><td class="num">47.41</td><td class="num">32.63</td><td class="num">16.85</td><td class="num">0</td></tr>
+  <tr><td>Debt (50%)</td><td class="num">30.62</td><td class="num">23.71</td><td class="num">16.32</td><td class="num">8.43</td><td class="num">0</td></tr>
+</table></div>
+<p>Today: borrow 30.62, invest 28, pay the remaining 2.62 to shareholders. Equity rises by 30.62. Shareholder gain = 30.62 + 2.62 = <b>33.25</b> = the NPV.</p>
+<p>The debt is 50% of the <b>value created</b> (61.25), not 50% of the cost (28).</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">40.3</span><span class="pill g">●</span><span class="tag">practice</span>The quick WACC formula</div>
+<div class="prob">
+<p>r<sub>U</sub> 9.5%, D/V 50%, r<sub>D</sub> 6%, tax 40%. WACC without computing r<sub>E</sub>?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(r_{WACC}=r_U-d\,\tau_c\,r_D\) = 9.5% − 0.5 × 0.4 × 6% = <b>8.3%</b>. (Valid when debt is kept proportional to value.)</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">40.4</span><span class="pill a">●●</span><span class="tag">practice</span>WACC method from scratch</div>
+<div class="prob">
+<p>Project: 120 today, FCF 40, 60, 70. Firm: D/E 0.6, r<sub>E</sub> 13%, r<sub>D</sub> 5.5%, tax 30%. NPV and initial debt capacity?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>WACC = 0.625 × 13% + 0.375 × 5.5% × 0.7 = <b>9.57%</b>. Value 139.70; NPV = <b>19.70</b>; debt = 0.375 × 139.70 = <b>52.39</b>.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s40">
+  <div class="bar"><span class="pill g">QUICK TEST</span> WACC method<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">1</span>In the WACC method the interest tax shield is</div>
+    <div class="opts"><button>added to the FCF</button><button>in the discount rate</button><button>ignored</button><button>valued separately</button></div>
+    <div class="why">Through r<sub>D</sub>(1 − τ).</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">2</span>A project costs 28 and is worth 61.25 with D/V = 50%. The debt to add is</div>
+    <div class="opts"><button>14</button><button>33.25</button><button>28</button><button>30.6</button></div>
+    <div class="why">Half of the value.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>The firm's WACC can be used for a project if</div>
+    <div class="opts"><button>it has the same risk and the firm keeps its D/V</button><button>it is large</button><button>the NPV is positive</button><button>it is financed only by debt</button></div>
+    <div class="why">Two conditions.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">4</span>Subtracting interest from FCF and discounting at the WACC</div>
+    <div class="opts"><button>gives equity value</button><button>is correct for small firms</button><button>is the APV</button><button>counts the cost of debt twice</button></div>
+    <div class="why">Financing is already in the rate.</div>
+  </div>
+  </div>
+</div>
+
+</section>

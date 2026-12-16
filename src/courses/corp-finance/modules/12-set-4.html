@@ -1,0 +1,95 @@
+<!-- ============ 12 EXERCISE SET 4, SOLVED ============ -->
+<section id="s12">
+<div class="sec-head"><span class="num">12</span><h2>Exercise set 4, solved</h2><span class="sub">royalties · multiple IRRs · no IRR · payback of a movie</span></div>
+
+<div class="note "><span class="t">IN THIS SET</span>
+<p>Problems 7-7, 7-24 (module 10) and 7-29 (module 11) are solved where the theory is. Here are the four that test the limits of IRR and payback.</p>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">12.1</span><span class="pill a">●●</span><span class="tag">set 4 · 7-5</span>Is the book worth writing?</div>
+<div class="prob">
+<p>An ex-president gets $10m today to write a book that takes three years. Speeches would have paid $8m at the end of each of those years. Cost of capital 10%. (a) NPV without royalties? (b) Royalties start at $5m in the year after completion (year 4) and fall 30% a year forever. NPV now?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) The lost speeches are an <b>opportunity cost</b>: \(10-\frac{8}{0.1}\left[1-\frac{1}{1.1^3}\right]=10-19.895=\mathbf{-9.895}\) million.</p>
+<p>(b) Shrinking perpetuity, \(g=-30\%\): value in year 3 = 5 ÷ (0.10 + 0.30) = 12.5. Today: 12.5 ÷ 1.1³ = 9.391. NPV = <b>−0.503</b> million, about −$503,000. Still no.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">12.2</span><span class="pill r">●●●</span><span class="tag">set 4 · 7-13</span>Software with a support cost forever</div>
+<div class="prob">
+<p>Cost $5m today, profits $1m a year for 10 years, support costs $0.1m a year <b>forever</b>. (a) NPV at 2%, 6%, 12%? (b) How many IRRs? (c) Can you use the IRR rule?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(NPV(r)=-5+\frac{1}{r}\left[1-\frac{1}{(1+r)^{10}}\right]-\frac{0.1}{r}\)</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>r</th><th class="num">NPV ($)</th></tr>
+  <tr><td>2%</td><td class="num">−1,017,415</td></tr>
+  <tr><td>6%</td><td class="num">693,420</td></tr>
+  <tr><td>12%</td><td class="num">−183,110</td></tr>
+</table></div>
+<p>Negative, positive, negative: the profile crosses zero <b>twice</b>, at <b>2.75%</b> and <b>10.88%</b>. With two IRRs the rule "accept if IRR > r" means nothing. Use NPV: at 6%, accept.</p>
+<p><b>Why:</b> the cash flows change sign twice (out, in, out again). At very low rates the endless support cost dominates; at high rates the initial cost does.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">12.3</span><span class="pill r">●●●</span><span class="tag">set 4 · 7-16</span>The gold mine without an IRR</div>
+<div class="prob">
+<p>$250m investment, net operating profit 30 − 10 = $20m a year for 20 years, then $5m a year <b>forever</b> to stabilise the mine. IRR?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(NPV(r)=-250+\frac{20}{r}\left[1-\frac{1}{(1+r)^{20}}\right]-\frac{1}{(1+r)^{20}}\cdot\frac{5}{r}\)</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>r</th><th class="num">NPV ($m)</th></tr>
+  <tr><td>2%</td><td class="num">−91.2</td></tr>
+  <tr><td>4%</td><td class="num">−35.2</td></tr>
+  <tr><td>7%</td><td class="num">−56.6</td></tr>
+  <tr><td>10%</td><td class="num">−87.2</td></tr>
+  <tr><td>15%</td><td class="num">−126.9</td></tr>
+</table></div>
+<p>NPV is negative at every rate, so there is <b>no IRR</b>, and the mine is a bad idea whatever the cost of capital.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">12.4</span><span class="pill a">●●</span><span class="tag">set 4 · 7-20</span>The movie</div>
+<div class="prob">
+<p>Cost $10m now; $5m in <b>two</b> years (one year to film, then release), then $2m a year for four years. Payback? Would you make it with a two-year limit? NPV at 10%?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Cash flows: −10, 0, 5, 2, 2, 2, 2. Cumulative: −10, −10, −5, −3, −1, <b>+1</b>. Payback occurs in <b>year 5</b> → reject with a two-year limit.</p>
+<p>NPV = \(-10+\frac{5}{1.1^2}+\frac{1}{1.1^2}\cdot\frac{2}{0.1}\left[1-\frac{1}{1.1^4}\right]\) = <b>−0.628</b> million. Reject too: here the two rules agree, by luck.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s12">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Set 4<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">1</span>A perpetuity that <b>falls</b> by 30% a year at r = 10% is valued as</div>
+    <div class="opts"><button>C/(0.10 + 0.30)</button><button>C/(0.10 − 0.30)</button><button>C/0.30</button><button>it has no value</button></div>
+    <div class="why">g = −30%, so r − g = 40%.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>The number of IRRs can exceed one when</div>
+    <div class="opts"><button>the cost of capital is low</button><button>the project is long</button><button>cash flows change sign more than once</button><button>the project is very profitable</button></div>
+    <div class="why">Out, in, out again.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>If NPV is negative at every discount rate</div>
+    <div class="opts"><button>you should accept</button><button>there is no IRR and you reject</button><button>IRR = 0</button><button>payback must be infinite</button></div>
+    <div class="why">The profile never crosses zero.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">4</span>Giving up paid speeches to write a book is</div>
+    <div class="opts"><button>a sunk cost</button><button>irrelevant</button><button>a financing cost</button><button>an opportunity cost, include it</button></div>
+    <div class="why">It only arises because of the decision.</div>
+  </div>
+  </div>
+</div>
+
+</section>

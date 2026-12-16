@@ -1,0 +1,136 @@
+<!-- ============ 07 TAXES, INFLATION AND RETIREMENT ============ -->
+<section id="s7">
+<div class="sec-head"><span class="num">07</span><h2>Taxes, inflation and retirement</h2><span class="sub">after-tax rates · retirement accounts · nominal vs real · two big planning cases</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Match the cash flow with the rate<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ul>
+  <li>After-tax cash flows → <b>after-tax</b> rate: \(r_{after}=r\,(1-\tau)\).</li>
+  <li>Nominal cash flows (with inflation) → <b>nominal</b> rate. Real cash flows (today's purchasing power) → <b>real</b> rate.</li>
+</ul>
+<p>\[ 1+r_{nominal}=(1+r_{real})(1+\pi) \qquad r_{nominal}\approx r_{real}+\pi \] Both routes give the same PV. Mixing them gives nonsense.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">ACCOUNTS</span> Three ways to save (pre-tax amount X, N years)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>Account</th><th>Tax now</th><th>Tax later</th><th>Final wealth</th></tr>
+  <tr><td>401(k) / pillar-type</td><td>none</td><td>on withdrawal, \(\tau_{WD}\)</td><td>\(X(1+r)^N(1-\tau_{WD})\)</td></tr>
+  <tr><td>Roth IRA</td><td>yes, \(\tau_{now}\)</td><td>none</td><td>\(X(1-\tau_{now})(1+r)^N\)</td></tr>
+  <tr><td>Brokerage</td><td>yes, \(\tau_{now}\)</td><td>every year on returns</td><td>\(X(1-\tau_{now})[1+r(1-\tau)]^N\)</td></tr>
+</table></div>
+<p>If \(\tau_{now}=\tau_{WD}\), the first two are <b>identical</b> (multiplication commutes). Choose the Roth if you expect a <b>higher</b> tax rate later, the 401(k) if lower. The brokerage account is the worst of the three, so tax-free municipal bonds belong there, not in a sheltered account.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.1</span><span class="pill g">●</span><span class="tag">slides</span>Municipal or corporate bonds?</div>
+<div class="prob">
+<p>AA corporates yield 5.6% (taxable), AA municipals 3.8% (tax free). Which one at a 25% tax rate? At 36%?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Corporate after tax: 5.6% × 0.75 = <b>4.20%</b> > 3.8% → corporate. At 36%: 5.6% × 0.64 = <b>3.58%</b> &lt; 3.8% → municipal. Break-even tax rate: 1 − 3.8/5.6 = <b>32.1%</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.2</span><span class="pill a">●●</span><span class="tag">slides</span>Powerball with a 41% tax</div>
+<div class="prob">
+<p>Same choice as module 05, but every payment <b>and</b> investment income is taxed at 41%.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Lump sum after tax: 95,974,824 × 0.59 = <b>56,625,146</b>. Annual payment after tax: 10,040,000 × 0.59 = 5,923,600. After-tax rate: 10% × 0.59 = 5.9%.</p>
+<p>Payments: 5,923,600 + annuity of 19 at 5.9% (66,616,046) = <b>72,539,646</b>. Now the <b>annual payments win</b>. The tax scales both choices equally, but it also lowers the discount rate, which favours distant money.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.3</span><span class="pill g">●</span><span class="tag">slides</span>Next year's yield</div>
+<div class="prob">
+<p>A 1-year Treasury yields 3%, expected inflation is 1%. The real rate is stable and next year's inflation is expected to be 2.5%. Forecast next year's yield.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Real rate: 1.03/1.01 − 1 = <b>1.98%</b>. Next year: 1.0198 × 1.025 − 1 = <b>4.53%</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.4</span><span class="pill r">●●●</span><span class="tag">slides</span>Retirement plan with inflation</div>
+<div class="prob">
+<p>You retire in 35 years and then live 20 more (payments in years 36 to 55). You want the purchasing power of <b>$50,000 of today</b> every year. Nominal return 9%, inflation 3%. (a) Savings needed at retirement? (b) First deposit next year, if deposits grow with inflation?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>Step 1.</b> First withdrawal in year 36, in nominal money: 50,000 × 1.03³⁶ = <b>$144,913.92</b>.</p>
+<p><b>Step 2.</b> 20 withdrawals growing 3%, valued at year 35: \(\frac{144{,}913.92}{0.06}\left[1-\left(\frac{1.03}{1.09}\right)^{20}\right]=\mathbf{\$1{,}636{,}884.72}\).</p>
+<p><b>Step 3.</b> This is the <b>future value</b> of 35 growing deposits: \(C=\frac{1{,}636{,}884.72\times0.06}{1.09^{35}-1.03^{35}}=\mathbf{\$5{,}580.26}\).</p>
+</div></details>
+</div>
+
+<div class="note tip"><span class="t">THE RETIREMENT RECIPE</span>
+<p>Two streams meet on the retirement date. Value the withdrawals there with a <b>PV</b> formula, value the deposits there with an <b>FV</b> formula, set them equal, and solve for the unknown.</p>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.5</span><span class="pill a">●●</span><span class="tag">set 3 · 4-44</span>Retirement with level contributions</div>
+<div class="prob">
+<p>You are 30, work until 65, live to 100. You need $100,000 at the end of each retirement year (35 payments). The plan earns 7%. Equal contribution at the end of each working year?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Needed at 65: 35-year annuity of 100,000 = 1,294,767. Contributions: \(C\cdot\frac{1.07^{35}-1}{0.07}\) must equal that, so C = <b>$9,366.29</b>.</p>
+<p>Same answer in today's money: PV of benefits = 121,272 and C = that ÷ annuity factor 12.9477.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.6</span><span class="pill r">●●●</span><span class="tag">slides</span>Carolyn's pension and the true cost of overtime</div>
+<div class="prob">
+<p>Carolyn retires in one year, at 53, and lives 30 more years. Her pension starts at 90% of final salary and grows 3% a year; rate 5.5%. (The slides take the first pension payment one year after retirement.) (a) PV today if she earns $80,000. (b) She works 200 overtime hours at $60 in her final year. What does each overtime hour really cost the state?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) First pension 0.9 × 80,000 = 72,000. At 53: \(\frac{72{,}000}{0.025}\left[1-\left(\frac{1.03}{1.055}\right)^{30}\right]\) = 1,477,394.82. Today: ÷ 1.055 = <b>$1,400,374.23</b>.</p>
+<p>(b) Final salary 92,000, pension 82,800, PV today $1,610,430.37. The increase is $210,056.13. Add the 12,000 of wages: \(\frac{12{,}000+210{,}056.13}{200}=\mathbf{\$1{,}110.28}\) <b>per hour</b>, against a wage of $60. The promise costs about 17 times the wage.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">07.7</span><span class="pill a">●●</span><span class="tag">practice</span>Real or nominal?</div>
+<div class="prob">
+<p>You need 30,000 a year in today's money for 10 years, first payment in one year. Nominal rate 6%, inflation 2%. Compute the PV both ways.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p><b>Nominal:</b> first payment 30,000 × 1.02 = 30,600, growing 2%: \(\frac{30{,}600}{0.04}\left[1-\left(\frac{1.02}{1.06}\right)^{10}\right]\) = <b>244,279.71</b>.</p>
+<p><b>Real:</b> rate 1.06/1.02 − 1 = 3.9216%, flat 30,000 for 10 years: <b>244,279.71</b>. Identical.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s7">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Taxes and inflation<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>Pre-tax return 8%, tax 25%. After-tax return</div>
+    <div class="opts"><button>10.7%</button><button>6.4%</button><button>6.0%</button><button>2.0%</button></div>
+    <div class="why">8% × 0.75.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>Nominal rate 7%, inflation 3%. The exact real rate is</div>
+    <div class="opts"><button>4.12%</button><button>4.00%</button><button>3.88%</button><button>10.21%</button></div>
+    <div class="why">1.07/1.03 − 1.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">3</span>You expect a much higher tax rate in retirement. Better to use</div>
+    <div class="opts"><button>they are identical</button><button>the brokerage account</button><button>the 401(k)</button><button>the Roth account</button></div>
+    <div class="why">Pay the tax now, at the low rate.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">4</span>Cash flows forecast with inflation must be discounted at</div>
+    <div class="opts"><button>the inflation rate</button><button>the real rate</button><button>the nominal rate</button><button>zero</button></div>
+    <div class="why">Nominal with nominal.</div>
+  </div>
+  </div>
+</div>
+
+</section>

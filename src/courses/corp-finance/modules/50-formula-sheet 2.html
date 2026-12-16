@@ -1,0 +1,189 @@
+<!-- ============ 50 FORMULA CHEAT SHEET ============ -->
+<section id="s50">
+<div class="sec-head"><span class="num">50</span><h2>Formula cheat sheet</h2><span class="sub">every formula of the course, chapter by chapter · use the print button for a PDF</span></div>
+
+<div class="note tip"><span class="t">PRINT IT</span>
+<p>This page stands alone: the print button at the top gives a light PDF of the formulas only. <b>End of period</b> is the default timing everywhere.</p>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 0</span> Reading the firm<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>Market cap · enterprise value</td><td>shares × price · market cap + debt − cash</td></tr>
+  <tr><td>Market-to-book · leverage</td><td>market cap ÷ book equity · \(D/E\)</td></tr>
+  <tr><td>EPS · P/E · ROE</td><td>net income ÷ shares · price ÷ EPS · net income ÷ book equity</td></tr>
+  <tr><td>Interest coverage</td><td>EBIT ÷ interest</td></tr>
+  <tr><td>Law of one price</td><td>same payoffs → same price; buy cheap, sell dear</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 1</span> Time value of money<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th><th>Watch out</th></tr>
+  <tr><td>Future · present value</td><td>\(FV_N=C(1+r)^N,\quad PV=\frac{C}{(1+r)^N}\)</td><td>only add values of the same date</td></tr>
+  <tr><td>Perpetuity</td><td>\(PV=\frac{C}{r}\)</td><td>first payment in <b>one</b> year</td></tr>
+  <tr><td>Growing perpetuity</td><td>\(PV=\frac{C_1}{r-g}\)</td><td>needs \(g\lt r\); \(C_1\) is <b>next</b> year's</td></tr>
+  <tr><td>Annuity</td><td>\(PV=\frac{C}{r}\left[1-\frac{1}{(1+r)^N}\right]\)</td><td>value one period before the first payment</td></tr>
+  <tr><td>Annuity, future value</td><td>\(FV=\frac{C}{r}\left[(1+r)^N-1\right]\)</td><td>value on the date of the last payment</td></tr>
+  <tr><td>Growing annuity</td><td>\(PV=\frac{C_1}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^N\right]\)</td><td>if \(r=g\): \(\frac{N C_1}{1+r}\)</td></tr>
+  <tr><td>Annuity due (first payment today)</td><td>\(PV_{due}=PV\times(1+r)\)</td><td></td></tr>
+  <tr><td>Delayed stream, first payment in year \(k\)</td><td>\(\frac{PV\text{ formula}}{(1+r)^{k-1}}\)</td><td>\(k-1\), not \(k\)</td></tr>
+  <tr><td>Loan payment</td><td>\(C=\frac{P\,r}{1-(1+r)^{-N}}\)</td><td>rate per payment period</td></tr>
+  <tr><td>Loan balance</td><td>PV of the <b>remaining</b> payments</td><td></td></tr>
+  <tr><td>Rate from two values</td><td>\(r=\left(\frac{FV}{PV}\right)^{1/N}-1\)</td><td></td></tr>
+  <tr><td>APR → EAR</td><td>\(EAR=\left(1+\frac{APR}{m}\right)^m-1\)</td><td>discount with APR/m, never with the APR</td></tr>
+  <tr><td>Equivalent period rate</td><td>\(r_{n}=(1+EAR)^{n}-1\), \(n\) in years</td><td>month: \(n=1/12\)</td></tr>
+  <tr><td>Continuous compounding</td><td>\(EAR=e^{APR}-1\)</td><td></td></tr>
+  <tr><td>Real rate</td><td>\(1+r_{real}=\frac{1+r_{nominal}}{1+\pi}\)</td><td>nominal flows with nominal rates</td></tr>
+  <tr><td>After-tax rate</td><td>\(r\,(1-\tau)\)</td><td></td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 2</span> Investment rules<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th><th>Decision</th></tr>
+  <tr><td>NPV</td><td>\(\sum_{t=0}^{N}\frac{CF_t}{(1+r)^t}\)</td><td>accept if > 0; choose the largest</td></tr>
+  <tr><td>IRR</td><td>rate with NPV = 0</td><td>accept if > r, <b>only</b> for normal flows (first −, then +)</td></tr>
+  <tr><td>Crossover rate</td><td>IRR of the difference B − A</td><td>ranking changes there</td></tr>
+  <tr><td>Payback</td><td>years until the sum of flows reaches 0</td><td>ignores time value and later flows</td></tr>
+  <tr><td>Profitability index</td><td>\(\frac{NPV}{\text{scarce resource used}}\)</td><td>rank when one resource is limited</td></tr>
+  <tr><td>Equivalent annual annuity</td><td>\(\frac{NPV\times r}{1-(1+r)^{-N}}\)</td><td>different lives, repeated projects</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 3</span> Free cash flow<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+\[ FCF=(\text{Revenues}-\text{Costs}-\text{Depreciation})(1-\tau_c)+\text{Depreciation}-\text{CapEx}-\Delta NWC \]
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>Same, with the tax shield visible</td><td>\((\text{Rev}-\text{Costs})(1-\tau_c)+\tau_c\,\text{Dep}-\text{CapEx}-\Delta NWC\)</td></tr>
+  <tr><td>Net working capital</td><td>cash + inventory + receivables − payables</td></tr>
+  <tr><td>Change in NWC</td><td>\(NWC_t-NWC_{t-1}\); recovered at the end</td></tr>
+  <tr><td>Sale of an asset, after tax</td><td>price − τ × (price − book value)</td></tr>
+  <tr><td>Terminal value</td><td>\(TV_N=\frac{FCF_{N}(1+g)}{r-g}\), or multiple × EBITDA</td></tr>
+  <tr><td>Include</td><td>opportunity costs, side effects on other products, taxes</td></tr>
+  <tr><td>Exclude</td><td>sunk costs, interest, dividends, allocated overhead that does not change</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 4</span> Cost of capital<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>CAPM</td><td>\(E[r_i]=r_f+\beta_i(E[r_M]-r_f)\)</td></tr>
+  <tr><td>Beta</td><td>\(\beta_i=\frac{Cov(r_i,r_M)}{Var(r_M)}\) = slope of excess returns</td></tr>
+  <tr><td>Portfolio or firm beta</td><td>\(\sum w_i\beta_i\) (market-value weights)</td></tr>
+  <tr><td>Unlever</td><td>\(\beta_U=\frac{E}{E+D}\beta_E+\frac{D}{E+D}\beta_D\)</td></tr>
+  <tr><td>Relever</td><td>\(\beta_E=\beta_U+\frac{D}{E}(\beta_U-\beta_D)\); if \(\beta_D=0\): \(\beta_U(1+\frac{D}{E})\)</td></tr>
+  <tr><td>Unlevered cost of capital (pre-tax WACC)</td><td>\(r_U=\frac{E}{E+D}r_E+\frac{D}{E+D}r_D\)</td></tr>
+  <tr><td>WACC</td><td>\(r_{WACC}=\frac{E}{E+D}r_E+\frac{D}{E+D}r_D(1-\tau_c)\)</td></tr>
+  <tr><td>Shortcut</td><td>\(r_{WACC}=r_U-\frac{D}{E+D}\tau_c r_D\) (constant ratio)</td></tr>
+  <tr><td>Cost of risky debt</td><td>yield − default probability × loss rate</td></tr>
+  <tr><td>Net debt</td><td>debt − excess cash</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 5</span> Bonds<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>Coupon</td><td>coupon rate × face ÷ payments per year</td></tr>
+  <tr><td>Price</td><td>\(P=\frac{CPN}{y}\left[1-\frac{1}{(1+y)^N}\right]+\frac{FV}{(1+y)^N}\) (per period)</td></tr>
+  <tr><td>Zero-coupon yield</td><td>\(y=\left(\frac{FV}{P}\right)^{1/N}-1\)</td></tr>
+  <tr><td>Price from the yield curve</td><td>\(P=\sum_n\frac{CF_n}{(1+y_n)^n}\)</td></tr>
+  <tr><td>Forward rate, year N</td><td>\(f_N=\frac{(1+y_N)^N}{(1+y_{N-1})^{N-1}}-1\)</td></tr>
+  <tr><td>Premium · par · discount</td><td>coupon rate > · = · &lt; yield</td></tr>
+  <tr><td>Price in a later year</td><td>PV of the payments left, at the yield of that day</td></tr>
+  <tr><td>Risky bond</td><td>\(P=\frac{E[\text{payment}]}{(1+r_D)^N}\); YTM uses the <b>promised</b> payment</td></tr>
+  <tr><td>Credit spread</td><td>YTM − government yield, same maturity</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 6</span> Stocks<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>One-year return</td><td>\(r_E=\frac{Div_1}{P_0}+\frac{P_1-P_0}{P_0}\)</td></tr>
+  <tr><td>Constant growth</td><td>\(P_0=\frac{Div_1}{r_E-g}\)</td></tr>
+  <tr><td>Two stages</td><td>\(P_0=\sum_{t=1}^{N}\frac{Div_t}{(1+r_E)^t}+\frac{1}{(1+r_E)^N}\cdot\frac{Div_{N+1}}{r_E-g}\)</td></tr>
+  <tr><td>Growth from reinvestment</td><td>\(g=(1-POR)\times ROE\)</td></tr>
+  <tr><td>Dividend</td><td>\(Div_t=EPS_t\times POR_t\)</td></tr>
+  <tr><td>Forward P/E</td><td>\(\frac{P_0}{EPS_1}=\frac{POR}{r_E-g}\)</td></tr>
+  <tr><td>Value of growth (PVGO)</td><td>\(P_0-\frac{EPS_1}{r_E}\)</td></tr>
+  <tr><td>Total payout model</td><td>\(P_0=\frac{PV(\text{dividends + buybacks})}{\text{shares}}\)</td></tr>
+  <tr><td>DCF of the firm</td><td>\(P_0=\frac{EV+\text{cash}-\text{debt}}{\text{shares}}\), \(EV=PV(FCF)\) at the WACC</td></tr>
+  <tr><td>Multiples</td><td>peer ratio × own figure; with EV ratios subtract net debt</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 7</span> Capital structure<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>MM I, no taxes</td><td>\(V_L=V_U\)</td></tr>
+  <tr><td>MM II, no taxes</td><td>\(r_E=r_U+\frac{D}{E}(r_U-r_D)\)</td></tr>
+  <tr><td>Tax shield of one year</td><td>\(\tau_c\times r_D\times D_{\text{start of year}}\)</td></tr>
+  <tr><td>Permanent debt</td><td>\(PV(ITS)=\tau_c D\), so \(V_L=V_U+\tau_c D\)</td></tr>
+  <tr><td>Debt changing at rate g</td><td>\(PV(ITS)=\frac{\tau_c r_D D}{r_D-g}\) (repaid at 5% a year: g = −5%)</td></tr>
+  <tr><td>Trade-off</td><td>\(V_L=V_U+PV(ITS)-PV(\text{distress})\)</td></tr>
+  <tr><td>Expected distress cost</td><td>probability × cost</td></tr>
+  <tr><td>Buyback with taxes</td><td>new price \(=\frac{V_U+\tau_c D}{\text{old shares}}\); shares bought \(=\frac{D}{\text{new price}}\)</td></tr>
+  <tr><td>Debt and equity at maturity</td><td>debt: min(V, promised); equity: max(V − promised, 0)</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 8</span> Valuation with debt<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>WACC method</td><td>\(V_0^L=\sum\frac{FCF_t}{(1+r_{WACC})^t}\)</td></tr>
+  <tr><td>Debt capacity</td><td>\(D_t=d\times V_t^L\)</td></tr>
+  <tr><td>APV</td><td>\(V^L=V_U+PV(ITS)\), with \(V_U=\sum\frac{FCF_t}{(1+r_U)^t}\)</td></tr>
+  <tr><td>Rate for the tax shield</td><td>constant ratio → \(r_U\); fixed schedule → \(r_D\)</td></tr>
+  <tr><td>Capital cash flow</td><td>\(\sum\frac{FCF_t+ITS_t}{(1+r_U)^t}\)</td></tr>
+  <tr><td>Roll value forward</td><td>\(V_{t+1}=V_t(1+r)-FCF_{t+1}\)</td></tr>
+  <tr><td>Recapitalisation</td><td>old \(r_E,r_D\) → \(r_U\) → new \(r_E\) → new WACC → new V</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">CH 9</span> Raising equity<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>What</th><th>Formula</th></tr>
+  <tr><td>Post-money</td><td>pre-money + money raised = all shares × price of the round</td></tr>
+  <tr><td>Investor's share</td><td>money raised ÷ post-money</td></tr>
+  <tr><td>Price of the round</td><td>pre-money ÷ shares before</td></tr>
+  <tr><td>Convert a preferred share?</td><td>if ownership % × sale price > preference</td></tr>
+  <tr><td>First-day return</td><td>(close − offer) ÷ offer</td></tr>
+  <tr><td>Money left on the table</td><td>shares sold × (close − offer)</td></tr>
+  <tr><td>Net proceeds</td><td>shares × offer price × (1 − spread)</td></tr>
+  <tr><td>Price after a rights issue</td><td>\(\frac{\text{old shares}\times P+\text{money raised}}{\text{old + new shares}}\)</td></tr>
+  <tr><td>Value of one right</td><td>price before − price after</td></tr>
+  <tr><td>Auction IPO</td><td>highest price with cumulative demand ≥ shares offered</td></tr>
+</table></div>
+  </div>
+</div>
+
+</section>

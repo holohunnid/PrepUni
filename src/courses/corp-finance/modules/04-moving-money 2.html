@@ -1,0 +1,137 @@
+<!-- ============ 04 MOVING MONEY THROUGH TIME ============ -->
+<section id="s4">
+<div class="sec-head"><span class="num">04</span><h2>Moving money through time</h2><span class="sub">future value · present value · the three rules · risky cash flows</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> A franc today is worth more than a franc tomorrow<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>Money in the bank earns interest, so $100 today becomes $104 in a year at 4%. Reading it backwards: $104 in a year is worth only $100 today. The rate you use is the <b>opportunity cost of capital</b>: what you could earn elsewhere on something with the same risk and maturity. \[ FV = PV\,(1+r)^t \qquad\qquad PV = \frac{FV}{(1+r)^t} \]</p>
+  </div>
+</div>
+
+<figure><svg viewBox="0 0 560 120" style="width:100%;max-width:640px">
+<line x1="40" y1="60" x2="520" y2="60" stroke="var(--muted)"/>
+<g stroke="var(--muted)"><line x1="60" y1="54" x2="60" y2="66"/><line x1="210" y1="54" x2="210" y2="66"/><line x1="360" y1="54" x2="360" y2="66"/><line x1="500" y1="54" x2="500" y2="66"/></g>
+<text x="60" y="84" class="svgtxt" text-anchor="middle">0</text><text x="210" y="84" class="svgtxt" text-anchor="middle">1</text><text x="360" y="84" class="svgtxt" text-anchor="middle">2</text><text x="500" y="84" class="svgtxt" text-anchor="middle">3</text>
+<path d="M70 44 C 120 14, 160 14, 204 44" fill="none" stroke="var(--green)"/><text x="136" y="16" class="svgtxt g" text-anchor="middle">× (1 + r) : compounding →</text>
+<path d="M494 44 C 450 14, 410 14, 366 44" fill="none" stroke="var(--blue)"/><text x="430" y="16" class="svgtxt b" text-anchor="middle">← ÷ (1 + r) : discounting</text>
+<text x="280" y="108" class="svgtxt a" text-anchor="middle">only add cash flows that stand on the same date</text></svg></figure>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RULES</span> The three rules of time travel<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li><b>Only compare or add</b> amounts that are on the same date.</li>
+  <li>To move a cash flow <b>forward</b> \(t\) periods, multiply by \((1+r)^t\).</li>
+  <li>To move it <b>back</b> \(t\) periods, divide by \((1+r)^t\).</li>
+</ol>
+<p>A stream of cash flows is just the sum: \(PV=\sum_t CF_t/(1+r)^t\). The period of the rate must match the period of \(t\) (years with years, months with months).</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RISK</span> When the cash flow is uncertain<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li>Compute the <b>expected</b> cash flow: probabilities × outcomes.</li>
+  <li>Discount it at a <b>risk-adjusted</b> rate (chapter 4 tells you which).</li>
+</ol>
+<p>Do not mix the two: risk goes into the rate, probabilities go into the cash flow.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">04.1</span><span class="pill g">●</span><span class="tag">slides</span>One year, two rates</div>
+<div class="prob">
+<p>What is $100 in one year worth today at 4%? At 8%?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>100 ÷ 1.04 = <b>$96.15</b>; 100 ÷ 1.08 = <b>$92.59</b>. Higher opportunity cost, lower present value.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">04.2</span><span class="pill g">●</span><span class="tag">slides</span>A risky bonus</div>
+<div class="prob">
+<p>Your bonus is $50,000 (25%), $20,000 (50%) or $0 (25%), paid in one year. The risk-adjusted rate is 10%. PV?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Expected = 0.25 × 50,000 + 0.5 × 20,000 + 0 = $22,500. PV = 22,500 ÷ 1.10 = <b>$20,454.55</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">04.3</span><span class="pill g">●</span><span class="tag">slides</span>Compounding for ten years</div>
+<div class="prob">
+<p>$100 at 4%: balance after 2 years and after 10 years? How much of the 10-year gain is interest on interest?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>After 2: 100 × 1.04² = <b>108.16</b>. After 10: 100 × 1.04¹⁰ = <b>148.02</b>. Simple interest would give 140, so 8.02 is interest on interest.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">04.4</span><span class="pill a">●●</span><span class="tag">slides</span>$5,000 in 2 years or $7,000 in 5 years?</div>
+<div class="prob">
+<p>You can borrow and lend at 12%. Show that the ranking is the same whichever date you compare on.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<div style="overflow-x:auto"><table>
+  <tr><th>Compare at</th><th>$5,000 in year 2</th><th>$7,000 in year 5</th></tr>
+  <tr><td>Today</td><td>5,000/1.12² = 3,985.97</td><td>7,000/1.12⁵ = 3,971.99</td></tr>
+  <tr><td>Year 2</td><td>5,000.00</td><td>7,000/1.12³ = 4,982.46</td></tr>
+  <tr><td>Year 5</td><td>5,000 × 1.12³ = 7,024.64</td><td>7,000.00</td></tr>
+</table></div>
+<p>The first wins on every date. As a bundle, both are worth the sum, <b>$7,957.96</b> today: no arbitrage means no bundle discount.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">04.5</span><span class="pill g">●</span><span class="tag">slides</span>The marketing strategy</div>
+<div class="prob">
+<p>Extra cash flows of $300,000, $500,000 and $200,000 over three years. Cost of capital 12%. What is the most you would spend today?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\[ \frac{300{,}000}{1.12}+\frac{500{,}000}{1.12^2}+\frac{200{,}000}{1.12^3}=267{,}857.14+398{,}596.94+142{,}356.05=\mathbf{808{,}810.13} \] If it costs $500,000, the NPV is $308,810.13 (chapter 2 starts here).</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">04.6</span><span class="pill a">●●</span><span class="tag">practice</span>How long, what rate?</div>
+<div class="prob">
+<p>(a) At 6%, how many years until money doubles? (b) An investment turned 8,000 into 13,000 in 7 years. What annual return?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) \(1.06^t=2 \Rightarrow t=\ln 2/\ln 1.06=\mathbf{11.9}\) years. (Rule of 72: 72 ÷ 6 = 12.)</p>
+<p>(b) \(r=(13{,}000/8{,}000)^{1/7}-1=\mathbf{7.18\%}\).</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s4">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Moving money<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">1</span>PV of 1,210 received in two years at 10%</div>
+    <div class="opts"><button>1,000</button><button>1,100</button><button>1,008</button><button>1,464</button></div>
+    <div class="why">1,210 ÷ 1.1².</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>If the discount rate rises, the PV of a positive future cash flow</div>
+    <div class="opts"><button>may rise or fall</button><button>does not change</button><button>falls</button><button>rises</button></div>
+    <div class="why">You divide by a larger number.</div>
+  </div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">3</span>Which sum is meaningful without any further calculation?</div>
+    <div class="opts"><button>$100 in year 1 + $50 in year 2</button><button>¥100 today + $100 today</button><button>$100 today + $100 next year</button><button>$100 in year 3 + $50 in year 3</button></div>
+    <div class="why">Same currency, same date.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">4</span>Probabilities of good and bad outcomes belong</div>
+    <div class="opts"><button>in neither</button><button>in both</button><button>in the cash flow (expected value)</button><button>in the discount rate</button></div>
+    <div class="why">Systematic risk goes in the rate; the probability weighting gives E[CF].</div>
+  </div>
+  </div>
+</div>
+
+</section>

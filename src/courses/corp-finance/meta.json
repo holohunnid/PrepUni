@@ -1,0 +1,282 @@
+{
+  "id": "corp-finance",
+  "brand": "CORPORATE FINANCE",
+  "title": "Corporate Finance · L. Frésard · USI",
+  "tag": "MSc Finance · USI",
+  "math": "paren",
+  "stats": "51 modules · 269 solved exercises · 184 quiz questions · 12 calculators",
+  "home": "/",
+  "homeLabel": "courses",
+  "footer": "Corporate Finance, Master in Finance, USI · Prof. Laurent Frésard · built from the chapter decks (time value of money, investment rules, forecasting cash flows, cost of capital, bonds, stocks, capital structure, valuation with debt, raising equity), Exercise Sets 1–10 with their solutions, and the Alpine Industries, Nike and Sampa Video cases · textbook: Berk & DeMarzo, Corporate Finance (exercise statements are shortened, numbers unchanged) · drills, quick tests and the mock exam are written for practice and are not past exams · the print button produces a light-theme PDF.",
+  "modules": [
+    {
+      "anchor": "s1",
+      "num": "01",
+      "title": "Course map & how to study",
+      "part": "Start here"
+    },
+    {
+      "anchor": "s2",
+      "num": "02",
+      "title": "Reading the firm: market values and ratios",
+      "part": "Foundations"
+    },
+    {
+      "anchor": "s3",
+      "num": "03",
+      "title": "NPV and the law of one price"
+    },
+    {
+      "anchor": "s4",
+      "num": "04",
+      "title": "Moving money through time",
+      "part": "Ch 1 · Time value of money"
+    },
+    {
+      "anchor": "s5",
+      "num": "05",
+      "title": "Annuities and perpetuities"
+    },
+    {
+      "anchor": "s6",
+      "num": "06",
+      "title": "Loans: payments, balances, rates"
+    },
+    {
+      "anchor": "s7",
+      "num": "07",
+      "title": "Taxes, inflation and retirement"
+    },
+    {
+      "anchor": "s8",
+      "num": "08",
+      "title": "Choosing the formula: guided problems"
+    },
+    {
+      "anchor": "s9",
+      "num": "09",
+      "title": "Drills: time value of money"
+    },
+    {
+      "anchor": "s10",
+      "num": "10",
+      "title": "NPV and IRR",
+      "part": "Ch 2 · Investment rules"
+    },
+    {
+      "anchor": "s11",
+      "num": "11",
+      "title": "Payback, profitability index, and the private-equity trick"
+    },
+    {
+      "anchor": "s12",
+      "num": "12",
+      "title": "Exercise set 4, solved"
+    },
+    {
+      "anchor": "s13",
+      "num": "13",
+      "title": "Drills: investment rules"
+    },
+    {
+      "anchor": "s14",
+      "num": "14",
+      "title": "From sales to free cash flow",
+      "part": "Ch 3 · Forecasting cash flows"
+    },
+    {
+      "anchor": "s15",
+      "num": "15",
+      "title": "The HomeNet project, start to finish"
+    },
+    {
+      "anchor": "s16",
+      "num": "16",
+      "title": "The golf-ball machine"
+    },
+    {
+      "anchor": "s17",
+      "num": "17",
+      "title": "Exercise set 5, part 1: project cash flows"
+    },
+    {
+      "anchor": "s18",
+      "num": "18",
+      "title": "Drills: forecasting cash flows"
+    },
+    {
+      "anchor": "s19",
+      "num": "19",
+      "title": "Risk, beta and the CAPM",
+      "part": "Ch 4 · Cost of capital"
+    },
+    {
+      "anchor": "s20",
+      "num": "20",
+      "title": "Unlevering, relevering and WACC"
+    },
+    {
+      "anchor": "s21",
+      "num": "21",
+      "title": "Exercise set 5, part 2: cost of capital"
+    },
+    {
+      "anchor": "s22",
+      "num": "22",
+      "title": "Case: Nike's cost of capital"
+    },
+    {
+      "anchor": "s23",
+      "num": "23",
+      "title": "Drills: cost of capital"
+    },
+    {
+      "anchor": "s24",
+      "num": "24",
+      "title": "Bond prices and yields",
+      "part": "Ch 5 · Bonds"
+    },
+    {
+      "anchor": "s25",
+      "num": "25",
+      "title": "Term structure and forward rates"
+    },
+    {
+      "anchor": "s26",
+      "num": "26",
+      "title": "Default risk, ratings, sovereign bonds"
+    },
+    {
+      "anchor": "s27",
+      "num": "27",
+      "title": "Exercise set 6, the remaining problems"
+    },
+    {
+      "anchor": "s28",
+      "num": "28",
+      "title": "Drills: bonds"
+    },
+    {
+      "anchor": "s29",
+      "num": "29",
+      "title": "The dividend discount model",
+      "part": "Ch 6 · Stocks"
+    },
+    {
+      "anchor": "s30",
+      "num": "30",
+      "title": "Growth, payout and multiples"
+    },
+    {
+      "anchor": "s31",
+      "num": "31",
+      "title": "Exercise set 7 and Nike's EPS forecast"
+    },
+    {
+      "anchor": "s32",
+      "num": "32",
+      "title": "Drills: stocks"
+    },
+    {
+      "anchor": "s33",
+      "num": "33",
+      "title": "Modigliani–Miller: why financing may not matter",
+      "part": "Ch 7 · Capital structure"
+    },
+    {
+      "anchor": "s34",
+      "num": "34",
+      "title": "Financing a project and recapitalising a firm"
+    },
+    {
+      "anchor": "s35",
+      "num": "35",
+      "title": "Taxes, distress and the trade-off"
+    },
+    {
+      "anchor": "s36",
+      "num": "36",
+      "title": "Case: optimal leverage for Alpine Industries"
+    },
+    {
+      "anchor": "s37",
+      "num": "37",
+      "title": "Exercise set 8, solved (no taxes)"
+    },
+    {
+      "anchor": "s38",
+      "num": "38",
+      "title": "Exercise set 9, solved (with taxes)"
+    },
+    {
+      "anchor": "s39",
+      "num": "39",
+      "title": "Drills: capital structure"
+    },
+    {
+      "anchor": "s40",
+      "num": "40",
+      "title": "The WACC method",
+      "part": "Ch 8 · Valuation with debt"
+    },
+    {
+      "anchor": "s41",
+      "num": "41",
+      "title": "The APV method, and projects with other risk"
+    },
+    {
+      "anchor": "s42",
+      "num": "42",
+      "title": "Exercise set 10, solved"
+    },
+    {
+      "anchor": "s43",
+      "num": "43",
+      "title": "Case: Sampa Video"
+    },
+    {
+      "anchor": "s44",
+      "num": "44",
+      "title": "Drills: valuation with debt"
+    },
+    {
+      "anchor": "s45",
+      "num": "45",
+      "title": "Equity for private companies",
+      "part": "Ch 9 · Raising equity"
+    },
+    {
+      "anchor": "s46",
+      "num": "46",
+      "title": "Initial public offerings"
+    },
+    {
+      "anchor": "s47",
+      "num": "47",
+      "title": "Seasoned offerings and rights issues"
+    },
+    {
+      "anchor": "s48",
+      "num": "48",
+      "title": "Drills: raising equity"
+    },
+    {
+      "anchor": "s49",
+      "num": "49",
+      "title": "Mock exam",
+      "part": "Exam practice"
+    },
+    {
+      "anchor": "s50",
+      "num": "50",
+      "title": "Formula cheat sheet",
+      "part": "Formula cheat sheet"
+    },
+    {
+      "anchor": "s51",
+      "num": "51",
+      "title": "Traps, quick decisions & your scores",
+      "part": "Traps and scores"
+    }
+  ]
+}
