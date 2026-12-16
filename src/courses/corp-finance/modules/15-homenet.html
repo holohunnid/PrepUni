@@ -1,0 +1,157 @@
+<!-- ============ 15 THE HOMENET PROJECT, START TO FINISH ============ -->
+<section id="s15">
+<div class="sec-head"><span class="num">15</span><h2>The HomeNet project, start to finish</h2><span class="sub">Linksys/Cisco case from the slides · earnings, FCF, NPV · break-even, scenario, sensitivity · terminal value</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> The project<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>Linksys (Cisco) has spent $300,000 on a feasibility study for HomeNet, a wireless home product with a four-year life. Data ($):</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Sales</td><td>100,000 units a year, years 1–4, at 260</td></tr>
+  <tr><td>Unit cost</td><td>110</td></tr>
+  <tr><td>Overhead</td><td>2.8m a year</td></tr>
+  <tr><td>R&amp;D upfront</td><td>15m</td></tr>
+  <tr><td>Equipment upfront</td><td>7.5m, straight-line over 5 years</td></tr>
+  <tr><td>Lab space</td><td>could be rented out for 0.2m a year</td></tr>
+  <tr><td>Cannibalisation</td><td>25% of buyers would have bought an existing router (price 100, cost 60)</td></tr>
+  <tr><td>Receivables / payables</td><td>15% of sales / 15% of cost of goods sold</td></tr>
+  <tr><td>Tax rate</td><td>40%; losses are offset against other Cisco profits</td></tr>
+  <tr><td>Cost of capital</td><td>12%</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">STEP BY STEP</span> Building the numbers ($ thousands)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li><b>Feasibility study:</b> sunk. Ignore.</li>
+  <li><b>Sales:</b> 100 × 260 = 26,000 − cannibalised 25 × 100 = 2,500 → <b>23,500</b>.</li>
+  <li><b>COGS:</b> 100 × 110 = 11,000 − saved 25 × 60 = 1,500 → <b>9,500</b>.</li>
+  <li><b>SG&amp;A:</b> 2,800 + lost rent 200 → <b>3,000</b>.</li>
+  <li><b>Depreciation:</b> 7,500 ÷ 5 = <b>1,500</b>, for <b>five</b> years although sales last four.</li>
+  <li><b>NWC:</b> 15% × 23,500 − 15% × 9,500 = <b>2,100</b>, invested in year 1, recovered in year 5.</li>
+</ol>
+<div style="overflow-x:auto"><table>
+  <tr><th></th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
+  <tr><td>Sales</td><td class="num">–</td><td class="num">23,500</td><td class="num">23,500</td><td class="num">23,500</td><td class="num">23,500</td><td class="num">–</td></tr>
+  <tr><td>Cost of goods sold</td><td class="num">–</td><td class="num">(9,500)</td><td class="num">(9,500)</td><td class="num">(9,500)</td><td class="num">(9,500)</td><td class="num">–</td></tr>
+  <tr><td>SG&amp;A</td><td class="num">–</td><td class="num">(3,000)</td><td class="num">(3,000)</td><td class="num">(3,000)</td><td class="num">(3,000)</td><td class="num">–</td></tr>
+  <tr><td>R&amp;D</td><td class="num">(15,000)</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+  <tr><td>Depreciation</td><td class="num">–</td><td class="num">(1,500)</td><td class="num">(1,500)</td><td class="num">(1,500)</td><td class="num">(1,500)</td><td class="num">(1,500)</td></tr>
+  <tr><td><b>EBIT</b></td><td class="num"><b>(15,000)</b></td><td class="num"><b>9,500</b></td><td class="num"><b>9,500</b></td><td class="num"><b>9,500</b></td><td class="num"><b>9,500</b></td><td class="num"><b>(1,500)</b></td></tr>
+  <tr><td>Tax at 40%</td><td class="num">6,000</td><td class="num">(3,800)</td><td class="num">(3,800)</td><td class="num">(3,800)</td><td class="num">(3,800)</td><td class="num">600</td></tr>
+  <tr><td><b>Unlevered net income</b></td><td class="num"><b>(9,000)</b></td><td class="num"><b>5,700</b></td><td class="num"><b>5,700</b></td><td class="num"><b>5,700</b></td><td class="num"><b>5,700</b></td><td class="num"><b>(900)</b></td></tr>
+  <tr><td>+ Depreciation</td><td class="num">–</td><td class="num">1,500</td><td class="num">1,500</td><td class="num">1,500</td><td class="num">1,500</td><td class="num">1,500</td></tr>
+  <tr><td>− Capex</td><td class="num">(7,500)</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+  <tr><td>− Increase in NWC</td><td class="num">–</td><td class="num">(2,100)</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">2,100</td></tr>
+  <tr><td><b>Free cash flow</b></td><td class="num"><b>(16,500)</b></td><td class="num"><b>5,100</b></td><td class="num"><b>7,200</b></td><td class="num"><b>7,200</b></td><td class="num"><b>7,200</b></td><td class="num"><b>2,700</b></td></tr>
+</table></div>
+<p>\[ NPV=-16{,}500+\frac{5{,}100}{1.12}+\frac{7{,}200}{1.12^2}+\frac{7{,}200}{1.12^3}+\frac{7{,}200}{1.12^4}+\frac{2{,}700}{1.12^5}=\mathbf{5{,}026}\text{ thousand} \] <b>Positive: launch.</b></p>
+  </div>
+</div>
+
+<div class="note tip"><span class="t">WHERE STUDENTS LOSE POINTS HERE</span>
+<p>The tax line in year 0 is <b>+6,000</b>: Cisco earns elsewhere, so a 15,000 loss saves 40% × 15,000 in tax. A stand-alone start-up would not get this in year 0. And the working capital comes back in year 5, when the last customers pay, not in year 4.</p>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">REALISM</span> Changing volumes, prices and costs<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>In the second version, units are 100, 125, 125, 50 (thousands), all prices and unit costs fall 10% a year, and SG&amp;A rises 4% a year.</p>
+<p>Year 2 sales: 125 × 234 − 31.25 × 90 = 29,250 − 2,812.5 = <b>26,438</b>. Year 2 costs: 125 × 99 − 31.25 × 54 = <b>10,688</b>.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th></th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
+  <tr><td>Sales</td><td class="num">23,500</td><td class="num">26,438</td><td class="num">23,794</td><td class="num">8,566</td><td class="num">–</td></tr>
+  <tr><td>COGS</td><td class="num">(9,500)</td><td class="num">(10,688)</td><td class="num">(9,619)</td><td class="num">(3,463)</td><td class="num">–</td></tr>
+  <tr><td>SG&amp;A</td><td class="num">(3,000)</td><td class="num">(3,120)</td><td class="num">(3,245)</td><td class="num">(3,375)</td><td class="num">–</td></tr>
+  <tr><td>Depreciation</td><td class="num">(1,500)</td><td class="num">(1,500)</td><td class="num">(1,500)</td><td class="num">(1,500)</td><td class="num">(1,500)</td></tr>
+  <tr><td><b>EBIT</b></td><td class="num"><b>9,500</b></td><td class="num"><b>11,130</b></td><td class="num"><b>9,430</b></td><td class="num"><b>228</b></td><td class="num"><b>(1,500)</b></td></tr>
+  <tr><td><b>Unlevered net income</b></td><td class="num"><b>5,700</b></td><td class="num"><b>6,678</b></td><td class="num"><b>5,658</b></td><td class="num"><b>137</b></td><td class="num"><b>(900)</b></td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">FIGURE</span> Move the assumptions, watch the NPV<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div class="ctrl"><label>Units (000) <input type="range" id="hn_u" min="60" max="140" step="1" value="100"> <span class="val" id="hn_u_v"></span></label><label>Price <input type="range" id="hn_p" min="200" max="320" step="1" value="260"> <span class="val" id="hn_p_v"></span></label><label>Unit cost <input type="range" id="hn_c" min="80" max="160" step="1" value="110"> <span class="val" id="hn_c_v"></span></label><label>Cannibalisation % <input type="range" id="hn_k" min="0" max="100" step="1" value="25"> <span class="val" id="hn_k_v"></span></label><label>Cost of capital % <input type="range" id="hn_r" min="5" max="30" step="0.1" value="12"> <span class="val" id="hn_r_v"></span></label></div><div id="hn_out" class="readout"></div><svg id="hnsvg" viewBox="0 0 640 230" style="width:100%"></svg>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">RISK CHECK</span> Three ways to question an NPV<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ul>
+  <li><b>Break-even analysis:</b> the value of <b>one</b> input that makes NPV = 0.</li>
+  <li><b>Scenario analysis:</b> change <b>several</b> inputs together, because they move together (a lower price sells more units).</li>
+  <li><b>Sensitivity analysis:</b> swing each input between a bad and a good value; the longest bar deserves the most research.</li>
+</ul>
+<div style="overflow-x:auto"><table>
+  <tr><th>Input</th><th class="num">Base</th><th class="num">NPV = 0 at</th></tr>
+  <tr><td>Units (000)</td><td class="num">100</td><td class="num">about 79.8</td></tr>
+  <tr><td>Price</td><td class="num">260</td><td class="num">232</td></tr>
+  <tr><td>Unit cost</td><td class="num">110</td><td class="num">138</td></tr>
+  <tr><td>Cost of capital (= IRR)</td><td class="num">12%</td><td class="num">24.1%</td></tr>
+  <tr><td>Cannibalisation</td><td class="num">25%</td><td class="num">96%</td></tr>
+</table></div>
+<p>The most dangerous assumptions are units and price: a 10% lower price wipes out most of the value.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">TERMINAL VALUE</span> Projects that do not end<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>If the project continues, add a <b>continuation value</b> in the last forecast year \(n\): \[ TV_n=\frac{FCF_n(1+g)}{r-g},\qquad PV=\frac{TV_n}{(1+r)^n} \] Alternatives: liquidation value of the assets, or a multiple of earnings. Use a modest \(g\) (inflation plus a little): nothing grows faster than the economy forever. Also check that \(FCF_n\) is a <b>normal</b> year, with capex at least equal to depreciation if the business grows.</p>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">15.1</span><span class="pill a">●●</span><span class="tag">practice</span>HomeNet without cannibalisation</div>
+<div class="prob">
+<p>Suppose nobody would have bought the old router. NPV?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Sales 26,000, COGS 11,000, EBIT 10,500, net income 6,300. NWC = 15% × 15,000 = 2,250. FCF: −16,500; 5,550; 7,800 (×3); 2,850. NPV = <b>6,800</b> thousand, so cannibalisation costs 1,774.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">15.2</span><span class="pill a">●●</span><span class="tag">practice</span>What if the space had no other use?</div>
+<div class="prob">
+<p>How does the NPV change if the lab space could not be rented out?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>SG&amp;A falls by 200, so FCF rises by 200 × (1 − 0.4) = 120 in years 1–4: ΔNPV = 120 × annuity(12%, 4) = <b>+364</b> thousand. Working with <b>changes</b> is much faster than rebuilding the table.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s15">
+  <div class="bar"><span class="pill g">QUICK TEST</span> HomeNet<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>The $300,000 study is</div>
+    <div class="opts"><button>depreciated</button><button>deducted in year 0</button><button>ignored</button><button>deducted after tax</button></div>
+    <div class="why">Sunk.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>25% of HomeNet buyers would have bought the old router. You</div>
+    <div class="opts"><button>ignore it</button><button>subtract only the lost sales</button><button>subtract the lost router sales and the saved router costs</button><button>subtract 25% of HomeNet's sales</button></div>
+    <div class="why">The lost margin is what matters.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>Year 5 has no sales but positive FCF because of</div>
+    <div class="opts"><button>interest income</button><button>the depreciation tax saving and recovered working capital</button><button>an accounting error</button><button>new R&amp;D</button></div>
+    <div class="why">0.4 × 1,500 + 2,100 = 2,700.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">4</span>The break-even cost of capital is also called</div>
+    <div class="opts"><button>the hurdle rate</button><button>the WACC</button><button>the IRR</button><button>the profitability index</button></div>
+    <div class="why">NPV = 0.</div>
+  </div>
+  </div>
+</div>
+
+</section>

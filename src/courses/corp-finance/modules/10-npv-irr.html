@@ -1,0 +1,153 @@
+<!-- ============ 10 NPV AND IRR ============ -->
+<section id="s10">
+<div class="sec-head"><span class="num">10</span><h2>NPV and IRR</h2><span class="sub">the NPV rule · what the IRR is · when the two disagree · incremental IRR · profile plotter</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> NPV is the rule; everything else is a shortcut<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>\[ NPV=-I_0+\sum_{t=1}^{N}\frac{CF_t}{(1+r)^t} \] NPV is the wealth a project creates <b>in today's money</b>, after paying investors what they could earn elsewhere. Accept if NPV > 0. If projects exclude each other, take the <b>highest NPV</b>.</p>
+<p>The <b>IRR</b> is the discount rate that makes NPV zero: the project's break-even cost of capital. Accept if IRR > r. For a normal project (pay first, receive later) it gives the same accept/reject answer as NPV.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">FIGURE</span> NPV profile: edit the cash flows<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div class="ctrl"><label>Cash flows (year 0, 1, 2 …) <input type="text" id="np_a" value="-500, 300, 500, 200" style="width:240px"></label><label>Second project (optional) <input type="text" id="np_b" value="" style="width:240px"></label><label>Cost of capital % <input type="text" id="np_r" value="12"></label></div><svg id="npsvg" viewBox="0 0 640 280" style="width:100%"></svg><div id="np_out" class="readout"></div>
+<p class="muted">Try −30, 15, 20 against −80, 39, 52 at 8% (the Playhouse and the Fort below): the lines cross at 7.5%.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">TRAPS</span> Four ways the IRR misleads<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div style="overflow-x:auto"><table>
+  <tr><th>Problem</th><th>What happens</th><th>Fix</th></tr>
+  <tr><td><b>Scale</b></td><td>500% on $1 beats 20% on $1m by IRR, not by wealth</td><td>compare NPVs</td></tr>
+  <tr><td><b>Timing / life</b></td><td>a fast small gain shows a high IRR; the $ value of a return depends on how long it runs</td><td>compare NPVs</td></tr>
+  <tr><td><b>Sign changes</b></td><td>cash flows that turn negative again can give 2 IRRs, or none</td><td>plot the profile, use NPV</td></tr>
+  <tr><td><b>Reverse order</b></td><td>you receive first and pay later (like a loan): a <b>low</b> IRR is good</td><td>accept if IRR &lt; r</td></tr>
+</table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">INCREMENTAL IRR</span> Using IRR correctly for mutually exclusive projects<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<ol class="steps">
+  <li>Subtract the small project's cash flows from the large one's.</li>
+  <li>Compute the IRR of the difference (the <b>crossover rate</b>).</li>
+  <li>If it exceeds the cost of capital, the extra investment pays: take the large project. Otherwise take the small one.</li>
+</ol>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">10.1</span><span class="pill g">●</span><span class="tag">slides</span>Marketing strategy</div>
+<div class="prob">
+<p>Invest $500,000; receive 300,000, 500,000, 200,000. Cost of capital 12%. NPV and IRR?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>NPV = 808,810.13 − 500,000 = <b>$308,810.13</b>. IRR solves \(0=-500+\frac{300}{1+r}+\frac{500}{(1+r)^2}+\frac{200}{(1+r)^3}\): <b>46.73%</b>. Far above 12%: accept. Investors are 308,810 better off than putting the 500,000 elsewhere at 12%.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">10.2</span><span class="pill g">●</span><span class="tag">slides</span>Four start-ups, choose one</div>
+<div class="prob">
+<p>Each lasts forever.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Project</th><th class="num">Investment</th><th class="num">First cash flow</th><th class="num">Growth</th><th class="num">Cost of capital</th></tr>
+  <tr><td>Dating app</td><td class="num">250,000</td><td class="num">55,000</td><td class="num">4%</td><td class="num">7%</td></tr>
+  <tr><td>Green energy</td><td class="num">350,000</td><td class="num">75,000</td><td class="num">4%</td><td class="num">8%</td></tr>
+  <tr><td>Water purification</td><td class="num">400,000</td><td class="num">120,000</td><td class="num">5%</td><td class="num">8%</td></tr>
+  <tr><td>Smart clothes</td><td class="num">500,000</td><td class="num">125,000</td><td class="num">8%</td><td class="num">12%</td></tr>
+</table></div>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>NPV = −I + CF ÷ (r − g):</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Project</th><th class="num">NPV</th><th class="num">IRR = CF/I + g</th></tr>
+  <tr><td>Dating app</td><td class="num">1,583K</td><td class="num">26.0%</td></tr>
+  <tr><td>Green energy</td><td class="num">1,525K</td><td class="num">25.4%</td></tr>
+  <tr><td>Water purification</td><td class="num">3,600K</td><td class="num">35.0%</td></tr>
+  <tr><td>Smart clothes</td><td class="num">2,625K</td><td class="num">33.0%</td></tr>
+</table></div>
+<p>Choose <b>water purification</b>: highest NPV, $3,600,000.</p>
+</div></details>
+</div>
+
+<div class="note warn"><span class="t">SLIDE ERROR</span>
+<p>The slide shows $2,600,000 for water purification and therefore recommends smart clothes. But 120,000 ÷ (8% − 5%) = 4,000,000, and 4,000,000 − 400,000 = <b>3,600,000</b>. Notice also how sensitive these numbers are: the spread r − g is only 3%, so small errors in g move the NPV enormously.</p>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">10.3</span><span class="pill a">●●</span><span class="tag">set 4 · 7-7</span>A cruise ship</div>
+<div class="prob">
+<p>Cost $500m, cash flow $70m a year for 20 years, cost of capital 12%. Draw the NPV profile, find the IRR, and say how wrong the 12% could be.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(NPV(r)=-500+\frac{70}{r}\left[1-\frac{1}{(1+r)^{20}}\right]\)</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>r</th><th class="num">NPV ($m)</th></tr>
+  <tr><td>0%</td><td class="num">900.00</td></tr>
+  <tr><td>5%</td><td class="num">372.35</td></tr>
+  <tr><td>10%</td><td class="num">95.95</td></tr>
+  <tr><td>12%</td><td class="num">22.86</td></tr>
+  <tr><td>13%</td><td class="num">−8.27</td></tr>
+  <tr><td>15%</td><td class="num">−61.85</td></tr>
+</table></div>
+<p>IRR = <b>12.72%</b>. Accept, but with little margin: if the true cost of capital is only 0.72% higher, the decision flips.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">10.4</span><span class="pill a">●●</span><span class="tag">set 4 · 7-24</span>Playhouse or Fort?</div>
+<div class="prob">
+<p>$ thousands; only one can be built; cost of capital 8%.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th></th><th class="num">Year 0</th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">IRR</th></tr>
+  <tr><td>Playhouse</td><td class="num">−30</td><td class="num">15</td><td class="num">20</td><td class="num">10.4%</td></tr>
+  <tr><td>Fort</td><td class="num">−80</td><td class="num">39</td><td class="num">52</td><td class="num">8.6%</td></tr>
+</table></div>
+<p>Use the incremental IRR, then check with NPV.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Fort − Playhouse: −50, 24, 32. IRR = <b>7.52%</b> &lt; 8%: the extra 50 does not earn its cost. Take the <b>Playhouse</b>.</p>
+<p>Check: NPV Playhouse = 1.04, Fort = 0.69. Same answer. At a cost of capital below 7.5% the Fort would win.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s10">
+  <div class="bar"><span class="pill g">QUICK TEST</span> NPV and IRR<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">1</span>The IRR is the discount rate at which</div>
+    <div class="opts"><button>the payback equals the project life</button><button>the project earns the market return</button><button>NPV is maximal</button><button>NPV = 0</button></div>
+    <div class="why">By definition.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>Mutually exclusive projects: choose</div>
+    <div class="opts"><button>the lowest investment</button><button>the shortest payback</button><button>the highest NPV</button><button>the highest IRR</button></div>
+    <div class="why">You want the most wealth, not the highest percentage.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>Incremental IRR (large − small) = 11%, cost of capital 9%. Choose</div>
+    <div class="opts"><button>the small project</button><button>the large project</button><button>neither</button><button>cannot say</button></div>
+    <div class="why">The extra investment earns more than it costs.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">4</span>Cash flows −100, +230, −132 have</div>
+    <div class="opts"><button>one IRR</button><button>two IRRs</button><button>no IRR</button><button>an IRR equal to the cost of capital</button></div>
+    <div class="why">10% and 20%: two sign changes.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">5</span>A project pays +100 today and −108 in a year. Cost of capital 10%. </div>
+    <div class="opts"><button>Reject: IRR 8% &lt; 10%</button><button>The IRR does not exist</button><button>Accept: NPV = 100 − 108/1.1 > 0</button><button>Indifferent</button></div>
+    <div class="why">It is like borrowing at 8% when the market charges 10%.</div>
+  </div>
+  </div>
+</div>
+
+</section>

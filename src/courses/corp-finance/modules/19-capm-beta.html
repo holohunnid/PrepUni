@@ -1,0 +1,91 @@
+<!-- ============ 19 RISK, BETA AND THE CAPM ============ -->
+<section id="s19">
+<div class="sec-head"><span class="num">19</span><h2>Risk, beta and the CAPM</h2><span class="sub">systematic vs idiosyncratic risk · security market line · estimating beta by regression</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Investors are paid only for risk they cannot diversify<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>Total risk = <b>idiosyncratic</b> risk (a factory fire, a failed product: disappears in a diversified portfolio) + <b>systematic</b> risk (recessions, interest rates: hits everything). Only systematic risk earns a premium, and <b>beta</b> measures it: how much the asset moves when the market moves 1%. \[ E[r_i]=r_f+\beta_i\,\underbrace{(E[r_M]-r_f)}_{\text{market risk premium}} \] \(\beta=0\): earns the risk-free rate. \(\beta=1\): earns the market return. \(\beta=2\): swings twice as much and earns twice the premium.</p>
+  </div>
+</div>
+
+<div class="note warn"><span class="t">MARKET RETURN OR MARKET RISK PREMIUM?</span>
+<p>Read the question twice. "Expected market <b>return</b> 10%, risk-free 4%" → premium 6%. "Market risk <b>premium</b> 6%" → use 6% directly. Subtracting the risk-free rate from a premium is the most common mistake in this chapter.</p>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">ESTIMATION</span> Getting beta from data<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>Regress the stock's excess returns on the market's excess returns: \[ r_i-r_f=\alpha_i+\beta_i\,(r_M-r_f)+\varepsilon_i \]</p>
+<ul>
+  <li><b>Slope</b> = beta. <b>Intercept</b> = alpha: past average return beyond the CAPM. <b>R²</b> = share of the variance explained by the market.</li>
+  <li>The slides' regression for <b>Target</b> (120 monthly returns vs the S&amp;P 500): beta 1.021, standard error 0.125, R² 0.36. The 95% confidence interval is <b>0.77 to 1.27</b>, while a data provider quoted 0.90: same firm, different window, different answer. Beta is an estimate, not a fact.</li>
+  <li>To reduce the error, average the (unlevered) betas of several comparable firms.</li>
+</ul>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">KEY IDEA</span> The discount rate belongs to the project<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>Discount cash flows at the return investors would earn on assets with <b>similar risk and maturity</b>. So different projects in the same firm need different rates. A firm is a portfolio of its projects: \[ \beta_{firm}=\sum_i \frac{V_i}{V}\,\beta_i \] If you use one company-wide rate, you accept risky projects that are too weak and reject safe ones that are good.</p>
+  </div>
+</div>
+
+<figure><svg viewBox="0 0 520 220" style="width:100%;max-width:560px"><line x1="50" y1="180" x2="490" y2="180" stroke="var(--muted)"/><line x1="50" y1="20" x2="50" y2="180" stroke="var(--muted)"/><text x="490" y="198" class="svgtxt" text-anchor="end">project beta</text><text x="56" y="18" class="svgtxt">required return</text><line x1="50" y1="150" x2="480" y2="40" stroke="var(--green)" stroke-width="2"/><text x="470" y="34" class="svgtxt g" text-anchor="end">security market line</text><line x1="50" y1="95" x2="480" y2="95" stroke="var(--amber)" stroke-dasharray="5 4"/><text x="64" y="88" class="svgtxt a">one company-wide rate</text><circle cx="130" cy="112" r="5" fill="var(--blue)"/><text x="60" y="122" class="svgtxt b" text-anchor="start"></text><text x="142" y="116" class="svgtxt b">safe, good: wrongly rejected</text><circle cx="400" cy="78" r="5" fill="var(--red)"/><text x="412" y="82" class="svgtxt r" text-anchor="start">risky, weak:</text><text x="412" y="94" class="svgtxt r" text-anchor="start"></text><text x="330" y="112" class="svgtxt r">wrongly accepted</text></svg></figure>
+
+<div class="wx">
+<div class="bar"><span class="n">19.1</span><span class="pill g">●</span><span class="tag">slides</span>A firm with three divisions</div>
+<div class="prob">
+<div style="overflow-x:auto"><table>
+  <tr><th>Division</th><th class="num">Share of value</th><th class="num">Beta</th></tr>
+  <tr><td>1</td><td class="num">30%</td><td class="num">1.2</td></tr>
+  <tr><td>2</td><td class="num">50%</td><td class="num">0.9</td></tr>
+  <tr><td>3</td><td class="num">20%</td><td class="num">1.5</td></tr>
+</table></div>
+<p>Long-term Treasuries yield 5.2%; historical excess return of the market 7.3%. Firm beta and cost of capital?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>β = 0.3 × 1.2 + 0.5 × 0.9 + 0.2 × 1.5 = <b>1.11</b>. Cost of capital = 5.2% + 1.11 × 7.3% = <b>13.303%</b>.</p>
+<p>7.3% is already an excess return: do not subtract 5.2%. And use 13.3% only for a project with the firm's average risk; division 2's projects need 5.2% + 0.9 × 7.3% = 11.77%.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">19.2</span><span class="pill a">●●</span><span class="tag">practice</span>Estimating beta by hand</div>
+<div class="prob">
+<p>Excess returns over four years: market 10%, −5%, 15%, 0%; stock 14%, −8%, 20%, 2%. Beta and alpha?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Means: 5% and 7%. Sum of cross products = 340, sum of squares for the market = 250. β = 340 ÷ 250 = <b>1.36</b>. α = 7% − 1.36 × 5% = <b>0.20%</b> per year. With four observations the standard error is huge.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s19">
+  <div class="bar"><span class="pill g">QUICK TEST</span> CAPM<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">1</span>A biotech firm's drug trial has a 50% chance of failure, unrelated to the economy. This risk</div>
+    <div class="opts"><button>lowers the expected cash flow but not the cost of capital</button><button>raises the risk-free rate</button><button>doubles the market premium</button><button>raises its beta</button></div>
+    <div class="why">Idiosyncratic: put it in the probabilities.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">2</span>r<sub>f</sub> = 3%, expected market return 9%, β = 1.5. Required return</div>
+    <div class="opts"><button>12%</button><button>9%</button><button>13.5%</button><button>16.5%</button></div>
+    <div class="why">3 + 1.5 × (9 − 3).</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">3</span>Positive historical alpha should</div>
+    <div class="opts"><button>be ignored when estimating the cost of equity</button><button>be added to the cost of equity</button><button>replace the CAPM</button><button>reduce beta</button></div>
+    <div class="why">Alpha does not persist.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">4</span>A conglomerate uses its average cost of capital for every project. It will tend to</div>
+    <div class="opts"><button>reject everything</button><button>accept too many risky projects</button><button>accept too many safe projects</button><button>make no systematic mistake</button></div>
+    <div class="why">Risky projects look better than they are.</div>
+  </div>
+  </div>
+</div>
+
+</section>

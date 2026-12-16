@@ -1,0 +1,157 @@
+<!-- ============ 05 ANNUITIES AND PERPETUITIES ============ -->
+<section id="s5">
+<div class="sec-head"><span class="num">05</span><h2>Annuities and perpetuities</h2><span class="sub">four formulas · the one-period-before rule · growing payments · calculator</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Four shortcuts for regular payments<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>When payments come at <b>equal intervals</b> and are <b>equal</b> (or grow at a constant rate), one formula replaces the long sum. \(C\) is the <b>first</b> payment.</p>
+<div style="overflow-x:auto"><table>
+  <tr><th>Stream</th><th>PV, one period before the first payment</th><th>Condition</th></tr>
+  <tr><td>Annuity (N payments of C)</td><td>\(\dfrac{C}{r}\left[1-\dfrac{1}{(1+r)^N}\right]\)</td><td></td></tr>
+  <tr><td>Growing annuity</td><td>\(\dfrac{C}{r-g}\left[1-\left(\dfrac{1+g}{1+r}\right)^N\right]\)</td><td>\(r\neq g\)</td></tr>
+  <tr><td>Perpetuity</td><td>\(\dfrac{C}{r}\)</td><td></td></tr>
+  <tr><td>Growing perpetuity</td><td>\(\dfrac{C}{r-g}\)</td><td>\(g\lt r\)</td></tr>
+</table></div>
+<p>Future value (at the date of the <b>last</b> payment): annuity \(C\,\dfrac{(1+r)^N-1}{r}\), growing annuity \(C\,\dfrac{(1+r)^N-(1+g)^N}{r-g}\).</p>
+  </div>
+</div>
+
+<div class="note warn"><span class="t">THE ONE-PERIOD-BEFORE RULE</span>
+<p>The PV formulas give the value <b>one period before the first payment</b>, not "today".</p>
+<ul>
+  <li>First payment in one year → the value is today's. Done.</li>
+  <li>First payment <b>today</b> → take it apart: first payment + annuity of N − 1 payments.</li>
+  <li>First payment in year 6 → the formula gives the value in year <b>5</b>; divide by \((1+r)^5\) to bring it to today.</li>
+</ul>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">WHY</span> Where the formulas come from<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<p>A perpetuity \(C\) at rate \(r\) is a bank deposit of \(C/r\) whose interest you spend every year. An annuity is a perpetuity starting now <b>minus</b> a perpetuity starting after year N: \[ PV=\frac{C}{r}-\frac{1}{(1+r)^N}\cdot\frac{C}{r} \] With growth, replace \(r\) by \(r-g\): growth works against discounting.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">CALCULATOR</span> Annuities and perpetuities<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+<div class="ctrl"><label>First payment <input type="text" id="tv_c" value="10000"></label><label>Rate % <input type="text" id="tv_r" value="10"></label><label>Growth % <input type="text" id="tv_g" value="0"></label><label>Payments N <input type="text" id="tv_n" value="30"></label></div><div id="tv_out"></div>
+  </div>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.1</span><span class="pill g">●</span><span class="tag">slides</span>Thirty years or forever?</div>
+<div class="prob">
+<p>An insurer sells (a) $10,000 a year for 30 years and (b) $10,000 a year forever. Rate 10%. PV of each?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) \(\frac{10{,}000}{0.10}\left[1-\frac{1}{1.1^{30}}\right]=\mathbf{94{,}269.14}\). (b) 10,000 ÷ 0.10 = <b>100,000</b>.</p>
+<p>Everything after year 30 is worth only 5,730.86 today: distant cash flows hardly matter at 10%.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.2</span><span class="pill g">●</span><span class="tag">slides</span>Rental property</div>
+<div class="prob">
+<p>Rent of $10,000 next year, growing 3% a year forever, cost of capital 10%. Value?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>10,000 ÷ (0.10 − 0.03) = <b>$142,857.14</b>.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.3</span><span class="pill a">●●</span><span class="tag">slides</span>Saving for five years</div>
+<div class="prob">
+<p>Invest $1,000 at the end of each of the next 5 years at 13%. (a) Balance after 5 years? (b) Single deposit today that gives the same?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>(a) \(1{,}000\cdot\frac{1.13^5-1}{0.13}=\mathbf{6{,}480.27}\). (b) ÷ 1.13⁵ = <b>$3,517.23</b>, which is also the PV of the annuity.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.4</span><span class="pill a">●●</span><span class="tag">slides</span>Powerball: lump sum or payments?</div>
+<div class="prob">
+<p>Choose between $95,974,824 today and 20 annual payments of $10,040,000, the first one <b>today</b>. Opportunity cost 10%.</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>First payment today + annuity of the other 19: \[ 10{,}040{,}000+\frac{10{,}040{,}000}{0.10}\left[1-\frac{1}{1.1^{19}}\right]=10{,}040{,}000+83{,}983{,}798=\mathbf{94{,}023{,}798} \] The lump sum is larger: <b>take the lump sum</b>. (Module 07 shows how taxes reverse this.)</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.5</span><span class="pill a">●●</span><span class="tag">slides</span>Pension with growing contributions</div>
+<div class="prob">
+<p>You pay in $5,000 next year and increase it 4% a year; the fund earns 8%; you work 35 years. Balance at retirement?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(5{,}000\cdot\frac{1.08^{35}-1.04^{35}}{0.08-0.04}=\mathbf{\$1{,}354{,}906.91}\).</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.6</span><span class="pill a">●●</span><span class="tag">set 3 · 4-26</span>A drug patent</div>
+<div class="prob">
+<p>Profits of $2m in the first year, growing 5% a year, for 17 years, then zero. Rate 10%. PV?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>\(\frac{2}{0.10-0.05}\left[1-\left(\frac{1.05}{1.10}\right)^{17}\right]=\mathbf{\$21.861}\) million.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.7</span><span class="pill a">●●</span><span class="tag">set 3 · 4-27</span>School fees when r = g</div>
+<div class="prob">
+<p>Tuition is $10,000 today and grows 5% a year; 13 years in total, paid at the start of each year. Rate 5%. How much do you need in the bank now?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>The formula divides by \(r-g=0\), so do it by hand. Each payment \(10{,}000\times1.05^t\) discounted by \(1.05^t\) is exactly 10,000. Total = 13 × 10,000 = <b>$130,000</b>.</p>
+<p><b>Remember:</b> if \(r=g\), the PV of N payments is \(N\times C/(1+r)\) with the first payment in one year, or \(N\times C\) with the first payment today.</p>
+</div></details>
+</div>
+
+<div class="wx">
+<div class="bar"><span class="n">05.8</span><span class="pill r">●●●</span><span class="tag">practice</span>Delayed growing perpetuity</div>
+<div class="prob">
+<p>A foundation wants to pay a scholarship of 20,000 starting in <b>6 years</b>, growing 2% a year forever. Rate 7%. How much must be donated today?</p>
+</div>
+<details><summary>Solution</summary><div class="sol">
+<p>Value in year 5: 20,000 ÷ (0.07 − 0.02) = 400,000. Today: 400,000 ÷ 1.07⁵ = <b>285,194.47</b>. Using 1.07⁶ is the classic mistake.</p>
+</div></details>
+</div>
+
+<div class="panel quiz" data-quiz="s5">
+  <div class="bar"><span class="pill g">QUICK TEST</span> Annuities and perpetuities<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="readout qscore"></div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">1</span>The annuity PV formula gives the value</div>
+    <div class="opts"><button>on the date of the last payment</button><button>always today</button><button>one period before the first payment</button><button>on the date of the first payment</button></div>
+    <div class="why">That is today only if the first payment is one period away.</div>
+  </div>
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">2</span>A perpetuity of 50 at 5% is worth</div>
+    <div class="opts"><button>500</button><button>250</button><button>1,000</button><button>1,050</button></div>
+    <div class="why">50 ÷ 0.05.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">3</span>Same perpetuity, but the first 50 is paid today</div>
+    <div class="opts"><button>1,000</button><button>1,050</button><button>1,000 ÷ 1.05</button><button>950</button></div>
+    <div class="why">50 now + a normal perpetuity.</div>
+  </div>
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">4</span>A growing perpetuity formula is valid only if</div>
+    <div class="opts"><button>g &lt; r</button><button>g > r</button><button>g > 0</button><button>N is large</button></div>
+    <div class="why">Otherwise the sum is infinite.</div>
+  </div>
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">5</span>First payment in year 4, annuity formula, then you must divide by</div>
+    <div class="opts"><button>(1+r)⁴</button><button>(1+r)³</button><button>(1+r)⁵</button><button>nothing</button></div>
+    <div class="why">The formula lands in year 3.</div>
+  </div>
+  </div>
+</div>
+
+</section>
