@@ -1,4 +1,4 @@
-// Interactive figures and quick tests for Financial Econometrics (L. Mancini).
+// Interactive figures and quick tests for Financial Econometrics.
 // Same conventions as the other courses: vanilla SVG, colours read from CSS
 // variables so the theme switch ('themechange') repaints correctly, and every
 // figure silently does nothing when its markup is absent.

@@ -1,4 +1,4 @@
-// Interactive figures for MSc Statistics (S. Peluso).
+// Interactive figures for MSc Statistics.
 // Same conventions as the other courses: vanilla SVG drawing, colours read from
 // CSS variables so the theme switch (course.js dispatches 'themechange')
 // repaints correctly. Every figure is keyed by an id prefix and silently does

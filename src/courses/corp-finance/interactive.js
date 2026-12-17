@@ -1,4 +1,4 @@
-// Corporate Finance (L. Frésard): calculators, figures and quick tests.
+// Corporate Finance: calculators, figures and quick tests.
 // Same conventions as the other courses: vanilla SVG, colours from CSS variables,
 // 'themechange' repaints, and every block does nothing when its markup is absent.
 //   annuity tv_* (05) · loan ln_* (06) · NPV profile np_* (10) · HomeNet hn_* (15)

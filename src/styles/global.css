@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PrepUSI — Editorial Study Guide Design System
+   PrepUni — Editorial Study Guide Design System
    Three crafted themes: Light (Paper, default), Sepia (.solar), Dark (.dark).
    All semantic palette variables stay hex so interactive SVG scripts can call
    rgba(getComputedStyle(body).getPropertyValue('--amber'), alpha) cleanly.

@@ -1,12 +1,12 @@
 {
   "id": "fin-econometrics",
   "brand": "FINANCIAL ECONOMETRICS",
-  "title": "Financial Econometrics · L. Mancini · USI",
-  "tag": "MSc Finance · USI",
+  "title": "Financial Econometrics",
+  "tag": "MSc Finance",
   "stats": "40 modules · 38 figures · 113 exercises · 183 quiz questions",
   "home": "/",
   "homeLabel": "courses",
-  "footer": "Financial Econometrics, Master in Finance, USI, fall 2026 · Prof. Loriano Mancini, TA Dardan Gashi · built from lectures 1–8, the time-series and GARCH decks, Exercise Set 1, the W3, W6, W8, W10 and ES_Testing sheets and Homework 2 · figures use simulated data; numbers attributed to the slides are the slides' own · mock exams and quick tests are written for practice and are not past exams · interactive figures need JavaScript; the print button produces a light-theme PDF.",
+  "footer": "Financial Econometrics, Master in Finance, fall 2026 · built from lectures 1–8, the time-series and GARCH decks, Exercise Set 1, the W3, W6, W8, W10 and ES_Testing sheets and Homework 2 · figures use simulated data; numbers attributed to the slides are the slides' own · mock exams and quick tests are written for practice and are not past exams · interactive figures need JavaScript; the print button produces a light-theme PDF.",
   "modules": [
     { "anchor": "s1", "num": "01", "title": "Course map & notation", "part": "Start here" },
     { "anchor": "s2", "num": "02", "title": "Vectors, independence, span", "part": "Toolbox" },

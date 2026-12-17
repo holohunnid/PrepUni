@@ -1,12 +1,12 @@
 {
   "id": "stats-msc",
   "brand": "STATISTICS · MSc",
-  "title": "Statistics (MSc) · S. Peluso · USI",
-  "tag": "MSc · USI",
+  "title": "Statistics (MSc)",
+  "tag": "MSc",
   "stats": "39 modules · 30 interactive figures · every example solved",
   "home": "/statistics",
   "homeLabel": "statistics",
-  "footer": "MSc Statistics, USI, 2026–27 · S. Peluso · built from the handwritten notes of lectures 1–8 and the lecturer's notes of lectures 4–9, with the PDF decks (Axioms of Probability; Conditional Probability and Independence; Distribution Functions and Discrete Random Variables; Special Discrete Distributions; Continuous Random Variables; Special Continuous Random Variables; Point Estimation; Confidence Intervals) and the exercise and R question sheets as support · the R corners use standard R and are a study aid, not lecture material · interactive figures need JavaScript; the print button produces a light-theme PDF.",
+  "footer": "MSc Statistics, 2026–27 · built from the handwritten notes of lectures 1–8 and the lecturer's notes of lectures 4–9, with the PDF decks (Axioms of Probability; Conditional Probability and Independence; Distribution Functions and Discrete Random Variables; Special Discrete Distributions; Continuous Random Variables; Special Continuous Random Variables; Point Estimation; Confidence Intervals) and the exercise and R question sheets as support · the R corners use standard R and are a study aid, not lecture material · interactive figures need JavaScript; the print button produces a light-theme PDF.",
   "modules": [
     { "anchor": "s1", "num": "01", "title": "Sample spaces & events", "part": "Lecture 1 · axioms & conditioning" },
     { "anchor": "s2", "num": "02", "title": "Set operations" },

@@ -1,7 +1,7 @@
 # Calculus course — plan and status
 
-Built 2026-08-31 to cover **blocks 1 and 3** of the official USI refresher syllabus
-(`Syllabus2026.pdf`, Claudia Ravanelli, 7–10 September 2026):
+Built 2026-08-31 to cover **blocks 1 and 3** of the official refresher syllabus
+(`Syllabus2026.pdf`, 7–10 September 2026):
 
 - **Block 1 — Fundamentals:** elementary algebra, basic set theory, functions, limits, continuous functions.
 - **Block 3 — Calculus:** one-variable differentiation and integration (definition of the derivative,

@@ -1,7 +1,7 @@
 # Optimization course — plan and status
 
-Built 2026-08-31 to cover **block 4** of the official USI refresher syllabus
-(`Syllabus2026.pdf`, Claudia Ravanelli, 7–10 September 2026):
+Built 2026-08-31 to cover **block 4** of the official refresher syllabus
+(`Syllabus2026.pdf`, 7–10 September 2026):
 
 - Unconstrained optimisation: one dimension and several dimensions. Terminology. Necessary and
   sufficient conditions for optimality and their geometric interpretations. Concave and convex
