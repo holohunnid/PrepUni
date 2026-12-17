@@ -1,6 +1,6 @@
 # Probability · Course Plan
 
-Prep course for the MSc Finance assessment (PrepUSI Study Hub). Same format as the
+Prep course for the MSc Finance assessment (PrepUni Study Hub). Same format as the
 Linear Algebra course: a dense cheat-sheet page with numbered modules, panel-based
 layout (DEF / THM / EX / TRAP pills), KaTeX formulas, inline SVG figures, a quick
 reference, and a bank of worked examples at exam level.

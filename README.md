@@ -1,4 +1,4 @@
-# PrepUSI · Study Hub
+# PrepUni · Study Hub
 
 Study site for the MSc Finance assessment. Astro static site, one course per folder, deployable to Vercel.
 
@@ -71,7 +71,7 @@ Topics come from the `"part"` field in `meta.json`: a module with `"part"` start
 
 1. Create an empty repo on GitHub, then:
    ```
-   git remote add origin https://github.com/<you>/prepusi.git
+   git remote add origin https://github.com/<you>/PrepUni.git
    git push -u origin main
    ```
 2. On vercel.com: **Add New → Project**, import the repo. Vercel auto-detects Astro; accept the defaults and deploy.

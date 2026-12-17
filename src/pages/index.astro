@@ -20,12 +20,12 @@ const prob = getCourse('probability');
 const calc = getCourse('calculus');
 const opt = getCourse('optimization');
 ---
-<Base title="PrepUSI · MSc Finance Study Hub">
+<Base title="PrepUni · MSc Finance Study Hub">
   <Topbar />
 
   <main class="hub-page">
     <section class="hub-hero">
-      <div class="hub-eyebrow">USI · MSc Finance · Study Library</div>
+      <div class="hub-eyebrow">MSc Finance · Study Library</div>
       <h1>Clear, interactive study guides built for exams.</h1>
       <p class="hub-hero-lead">
         Lecture-by-lecture notes, step-by-step derivations, interactive simulations, and exam traps — organized by course so you can jump straight to any theorem, formula, or worked problem.
@@ -63,7 +63,7 @@ const opt = getCourse('optimization');
       <div class="card-grid">
         <CourseCard
           href="/corporate-finance/"
-          title="Corporate Finance — L. Frésard"
+          title="Corporate Finance"
           badge="NEW · 51 MODULES"
           accent="green"
           meta={corp.stats}
@@ -74,7 +74,7 @@ const opt = getCourse('optimization');
         />
         <CourseCard
           href="/financial-accounting/"
-          title="Financial Accounting — B. Seistrajkova"
+          title="Financial Accounting"
           badge="NEW · 40 MODULES"
           accent="green"
           meta={acct.stats}
@@ -85,7 +85,7 @@ const opt = getCourse('optimization');
         />
         <CourseCard
           href="/financial-econometrics/"
-          title="Financial Econometrics — L. Mancini"
+          title="Financial Econometrics"
           badge="NEW · 40 MODULES"
           accent="green"
           meta={econ.stats}
@@ -96,7 +96,7 @@ const opt = getCourse('optimization');
         />
         <CourseCard
           href="/statistics/msc/"
-          title="MSc Statistics — S. Peluso"
+          title="MSc Statistics"
           badge="LIVE · L1–L9"
           accent="green"
           meta={statsMsc.stats}
@@ -119,7 +119,7 @@ const opt = getCourse('optimization');
 
     <section class="hub-section">
       <div class="hub-section-head">
-        <h2>USI Refresher Course</h2>
+        <h2>Refresher Course</h2>
         <p><a href="/refresher">All 3 refresher parts →</a></p>
       </div>
       <div class="card-grid cols-3">
@@ -137,7 +137,7 @@ const opt = getCourse('optimization');
           badge="LIVE · 5 LECTURES"
           accent="blue"
           meta={refLinalg.stats}
-          description="Follows Claudia Ravanelli's slides in order: matrices, dot products, vector spaces, bases, rank, determinants, inverses, and linear systems."
+          description="Follows the lecture slides in order: matrices, dot products, vector spaces, bases, rank, determinants, inverses, and linear systems."
           tags={['Matrices', 'Vector Spaces', 'Rank & Det', '30 Exercises']}
           courseId={refLinalg.id}
           totalModules={refLinalg.modules.length}

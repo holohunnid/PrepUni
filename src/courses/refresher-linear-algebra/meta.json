@@ -1,12 +1,12 @@
 {
   "id": "refresher-linear-algebra",
   "brand": "REFRESHER · PART 2",
-  "title": "Refresher Course · Linear Algebra · USI",
-  "tag": "Refresher Course · USI",
+  "title": "Refresher Course · Linear Algebra",
+  "tag": "Refresher Course",
   "stats": "14 modules · every lecture slide explained · all 30 slide exercises solved",
   "home": "/refresher",
   "homeLabel": "refresher",
-  "footer": "Refresher Course in Mathematics and Probability, USI · Linear Algebra part · built from the five lectures by Claudia Ravanelli (matrix terminology and algebra, vector spaces, geometry of matrices, systems of linear equations) plus the exercise sheet · interactive figures need JavaScript; the print button produces a light-theme PDF.",
+  "footer": "Refresher Course in Mathematics and Probability · Linear Algebra part · built from the five lectures (matrix terminology and algebra, vector spaces, geometry of matrices, systems of linear equations) plus the exercise sheet · interactive figures need JavaScript; the print button produces a light-theme PDF.",
   "modules": [
     { "anchor": "s1",  "num": "01", "title": "Matrix terminology", "part": "Lecture 1 · matrix algebra" },
     { "anchor": "s2",  "num": "02", "title": "Transpose & addition" },

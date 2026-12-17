@@ -4,7 +4,7 @@
   "title": "Optimization · Full Course · MSc Finance Assessment",
   "tag": "MSc Finance · Assessment",
   "stats": "13 modules · full explanations · 30 worked examples · interactive figures",
-  "footer": "Optimization course · built for the USI refresher syllabus block 4 (unconstrained and constrained optimisation, optimality conditions, the Lagrange method) · modules 01–13 · interactive figures need JavaScript; the print button produces a light-theme PDF.",
+  "footer": "Optimization course · built for the refresher syllabus block 4 (unconstrained and constrained optimisation, optimality conditions, the Lagrange method) · modules 01–13 · interactive figures need JavaScript; the print button produces a light-theme PDF.",
   "modules": [
     { "anchor": "s1",  "num": "01", "title": "The problem", "part": "Setting up · one variable & convexity" },
     { "anchor": "s2",  "num": "02", "title": "One variable" },

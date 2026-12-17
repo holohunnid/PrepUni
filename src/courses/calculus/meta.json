@@ -4,7 +4,7 @@
   "title": "Calculus · Full Course · MSc Finance Assessment",
   "tag": "MSc Finance · Assessment",
   "stats": "13 modules · full explanations · 32 worked examples · interactive figures",
-  "footer": "Calculus course · built for the USI refresher syllabus blocks 1 & 3 (fundamentals, differentiation, integration, several variables) · modules 01–13 · interactive figures need JavaScript; the print button produces a light-theme PDF.",
+  "footer": "Calculus course · built for the refresher syllabus blocks 1 & 3 (fundamentals, differentiation, integration, several variables) · modules 01–13 · interactive figures need JavaScript; the print button produces a light-theme PDF.",
   "modules": [
     { "anchor": "s1",  "num": "01", "title": "Functions & foundations", "part": "Foundations · functions, limits, continuity" },
     { "anchor": "s2",  "num": "02", "title": "Limits" },

@@ -1,13 +1,13 @@
 {
   "id": "corp-finance",
   "brand": "CORPORATE FINANCE",
-  "title": "Corporate Finance · L. Frésard · USI",
-  "tag": "MSc Finance · USI",
+  "title": "Corporate Finance",
+  "tag": "MSc Finance",
   "math": "paren",
   "stats": "51 modules · 269 solved exercises · 184 quiz questions · 12 calculators",
   "home": "/",
   "homeLabel": "courses",
-  "footer": "Corporate Finance, Master in Finance, USI · Prof. Laurent Frésard · built from the chapter decks (time value of money, investment rules, forecasting cash flows, cost of capital, bonds, stocks, capital structure, valuation with debt, raising equity), Exercise Sets 1–10 with their solutions, and the Alpine Industries, Nike and Sampa Video cases · textbook: Berk & DeMarzo, Corporate Finance (exercise statements are shortened, numbers unchanged) · drills, quick tests and the mock exam are written for practice and are not past exams · the print button produces a light-theme PDF.",
+  "footer": "Corporate Finance, Master in Finance · built from the chapter decks (time value of money, investment rules, forecasting cash flows, cost of capital, bonds, stocks, capital structure, valuation with debt, raising equity), Exercise Sets 1–10 with their solutions, and the Alpine Industries, Nike and Sampa Video cases · textbook: Berk & DeMarzo, Corporate Finance (exercise statements are shortened, numbers unchanged) · drills, quick tests and the mock exam are written for practice and are not past exams · the print button produces a light-theme PDF.",
   "modules": [
     {
       "anchor": "s1",
