@@ -1,0 +1,204 @@
+<!-- ============ 45 ARMA, ARIMA AND UNIT ROOTS ============ -->
+<section id="s45">
+<div class="sec-head"><span class="num">45</span><h2>ARMA, ARIMA &amp; unit roots</h2><span class="sub">lecture 12, pp.5–9 · mock exam, open question (e) and R question 5</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Put AR and MA together, then difference what is not stationary<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>An <b>ARMA($p,q$)</b> combines an AR part (dependence on past values) and an MA part (dependence on past shocks). A few parameters can then mimic an AR with many lags: that is the parsimony argument of module 44.</p>
+  <p>ARMA models are for <b>stationary</b> series. A series that is not stationary, like a price (module 42), is first <b>differenced</b> $d$ times until it is; the differenced series is then modelled as ARMA. That is an <b>ARIMA($p,d,q$)</b>. Whether differencing is needed is decided by a <b>unit-root test</b>, and stationarity itself is read from the roots of the AR polynomial: they must lie <b>outside the unit circle</b>.</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>The backshift operator and the ARMA equation in operator form; the unconditional mean of an ARMA written with an intercept (mock exam (e)); $\gamma(0)$, $\gamma(1)$ and the recursion for ARMA(1,1); $\Delta$, $\Delta^2$, ARIMA and I($d$); the root condition; reading an <code>arima</code> output (coefficients, s.e., AIC, Ljung–Box), as in mock R question 5.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> The backshift operator and ARMA($p,q$) (pp.5–6)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p><b>Backshift operator</b> $B$ (or lag operator $L$):</p>
+  $$BY_t=Y_{t-1},\qquad B^hY_t=Y_{t-h},\qquad Bc=c\ \text{for a constant }c.$$
+  <p>An <b>ARMA($p,q$)</b> model is</p>
+  $$Y_t-\mu=\underbrace{\phi_1(Y_{t-1}-\mu)}_{\phi_1B(Y_t-\mu)}+\dots+\underbrace{\phi_p(Y_{t-p}-\mu)}_{\phi_pB^p(Y_t-\mu)}+\varepsilon_t+\underbrace{\theta_1\varepsilon_{t-1}}_{\theta_1B\varepsilon_t}+\dots+\underbrace{\theta_q\varepsilon_{t-q}}_{\theta_qB^q\varepsilon_t}$$
+  <p>that can be rewritten as</p>
+  $$\boxed{\;(1-\phi_1B-\dots-\phi_pB^p)(Y_t-\mu)=(1+\theta_1B+\dots+\theta_qB^q)\,\varepsilon_t\;}$$
+  </div>
+  <div>
+  <p>Special cases:</p>
+  <ul>
+    <li>ARMA($p$,0) = AR($p$); ARMA(0,$q$) = MA($q$);</li>
+    <li>ARMA(0,0): $Y_t-\mu=\varepsilon_t$, the <b>WN process</b>.</li>
+  </ul>
+  <p><b>Unconditional mean with an intercept</b> (mock exam (e)). If the model is written</p>
+  $$X_t=c+\phi X_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1},$$
+  <p>take expectations and use stationarity ($\mathbb E X_t=\mathbb E X_{t-1}$, $\mathbb E\varepsilon=0$):</p>
+  $$\mathbb E(X_t)=c+\phi\,\mathbb E(X_t)\ \Rightarrow\ \mathbb E(X_t)=\frac{c}{1-\phi}.$$
+  <p>The MA part does not affect the mean. In general $\mathbb E(Y_t)=\frac{c}{1-\phi_1-\dots-\phi_p}$.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="bar">MOCK EXAM · open question (e) · waiting times as an ARMA(1,1)</div>
+  <div class="body">
+  <p>On the evidence of a time dependence between waiting times, $X$ is now modelled as an ARMA(1,1) process with $\mu=2$, whose estimation returns $\hat\phi=0.6$ and $\hat\theta=0.1$. What is the unconditional mean of $X$?</p>
+  <ol class="steps">
+    <li>$|\hat\phi|=0.6&lt;1$: the process is weakly stationary and has a constant, finite unconditional mean.</li>
+    <li>The solution writes the model as $X_t=\mu+\phi X_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$, so <b>here $\mu$ is the intercept</b>, not the mean.</li>
+    <li>$\mathbb E(X_t)=\mu+\phi\,\mathbb E(X_t)\Rightarrow\mathbb E(X_t)=\dfrac{\mu}{1-\hat\phi}=\dfrac2{0.4}=\mathbf{5}$.</li>
+  </ol>
+  <div class="note warn"><div class="t">Notation trap</div>In the lecture's form $X_t-\mu=\phi(X_{t-1}-\mu)+\dots$ the answer would simply be $\mu=2$. The mock solution uses the intercept form and gets 5. On the exam, write down which equation you use before computing; if the question gives "$X_t=\mu+\phi X_{t-1}+\dots$", the mean is $\mu/(1-\phi)$.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> More details on ARMA(1,1) (pp.6–7)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>To simplify, assume $\mu=0$: $\ Y_t=\phi Y_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$.</p>
+  <p><b>Preliminary step.</b> $Y_t\varepsilon_t=\phi Y_{t-1}\varepsilon_t+\theta\varepsilon_{t-1}\varepsilon_t+\varepsilon_t^2$, so</p>
+  $$\text{Cov}(Y_t,\varepsilon_t)=\mathbb E(Y_t\varepsilon_t)-\mathbb E(Y_t)\underbrace{\mathbb E(\varepsilon_t)}_{0}=0+0+\mathbb E(\varepsilon_t^2)=\sigma_\varepsilon^2.$$
+  <p>The same holds one period earlier: $\text{Cov}(Y_{t-1},\varepsilon_{t-1})=\sigma_\varepsilon^2$.</p>
+  <p><b>Variance.</b></p>
+  $$\begin{aligned}\gamma(0)&amp;=\mathbb V(\phi Y_{t-1}+\theta\varepsilon_{t-1}+\varepsilon_t)\\&amp;=\phi^2\mathbb V(Y_{t-1})+\theta^2\mathbb V(\varepsilon_{t-1})+\mathbb V(\varepsilon_t)+2\,\text{Cov}(\phi Y_{t-1},\theta\varepsilon_{t-1})\\&amp;=\phi^2\gamma(0)+\theta^2\sigma_\varepsilon^2+\sigma_\varepsilon^2+2\phi\theta\sigma_\varepsilon^2\end{aligned}$$
+  $$\Rightarrow\ \boxed{\;\gamma(0)=\frac{1+\theta^2+2\phi\theta}{1-\phi^2}\,\sigma_\varepsilon^2\;}$$
+  </div>
+  <div>
+  <p><b>Lag 1</b>, by similar calculations ($\gamma(1)=\phi\gamma(0)+\theta\sigma_\varepsilon^2$):</p>
+  $$\gamma(1)=\frac{(1+\phi\theta)(\phi+\theta)}{1-\phi^2}\,\sigma_\varepsilon^2.$$
+  <p><b>Higher lags.</b> $Y_tY_{t-h}=\phi Y_{t-1}Y_{t-h}+\theta\varepsilon_{t-1}Y_{t-h}+\varepsilon_tY_{t-h}$, and with zero mean</p>
+  $$\gamma(h)=\mathbb E(Y_tY_{t-h})=\phi\,\mathbb E(Y_{t-1}Y_{t-h})+\theta\underbrace{\mathbb E(\varepsilon_{t-1}Y_{t-h})}_{=0\text{ for }h\ge2}+\underbrace{\mathbb E(\varepsilon_tY_{t-h})}_{=0}$$
+  $$\Rightarrow\ \gamma(h)=\phi\,\gamma(h-1),\quad h\ge2:\ \text{a recursive formula for }\gamma.$$
+  $$\rho(1)=\frac{\gamma(1)}{\gamma(0)}=\frac{(1+\phi\theta)(\phi+\theta)}{1+\theta^2+2\phi\theta},\qquad\rho(h)=\phi\,\rho(h-1)\ \ \forall h&gt;1.$$
+  <p>The MA part sets the first autocorrelation; from lag 2 on, the ACF decays like an AR(1). Checks: $\theta=0$ gives $\rho(1)=\phi$ (AR(1)); $\phi=0$ gives $\frac\theta{1+\theta^2}$ (MA(1)).</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> Differencing and ARIMA (pp.7–8)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p><b>Differencing operator</b> $\Delta=1-B$:</p>
+  $$\Delta Y_t=Y_t-BY_t=Y_t-Y_{t-1},$$
+  $$\begin{aligned}\Delta^2Y_t&amp;=\Delta(\Delta Y_t)=\Delta(Y_t-Y_{t-1})\\&amp;=(Y_t-Y_{t-1})-(Y_{t-1}-Y_{t-2})\\&amp;=Y_t-2Y_{t-1}+Y_{t-2}.\end{aligned}$$
+  <p>(Equivalently $(1-B)^2=1-2B+B^2$.)</p>
+  <p><b>ARIMA process</b> (autoregressive integrated moving average): $Y_t$ is <b>ARIMA($p,d,q$)</b> if $\Delta^dY_t$ is ARMA($p,q$).</p>
+  <p>A process is said to be <b>I($d$)</b>, "integrated of order $d$", if it is weakly stationary after $\Delta^d$. A random walk is I(1): $\Delta Y_t=\varepsilon_t$ (module 42), so it is ARIMA(0,1,0).</p>
+  </div>
+  <div>
+  <p>To understand whether it is needed or not to difference $Y_t$, we need <b>tests on stationarity</b>, and $\Delta$ is applied to $Y_t$ up to when stationarity is not rejected ⇒ <b>unit root tests</b>.</p>
+  <div class="note fin"><div class="t">R corner</div>
+  <code>diff(y)</code>, <code>diff(y, differences = 2)</code> — $\Delta y$, $\Delta^2y$<br>
+  <code>arima(y, order = c(p, d, q))</code> — fits ARIMA; with $d\ge1$ no mean is included<br>
+  <code>forecast::auto.arima(y)</code> — chooses $p,d,q$ (prints "ARIMA(2,0,1) with non-zero mean", as in the mock)<br>
+  <code>tseries::adf.test(y)</code> — augmented Dickey–Fuller unit-root test: $H_0$: unit root (difference!), $H_1$: stationary<br>
+  <code>Mod(polyroot(c(1, -phi1, -phi2)))</code> — moduli of the AR roots</div>
+  <p class="muted">The lecture names unit-root tests without specifying one; ADF is the standard example and the R function above is a study aid.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> Conditions for weak stationarity: roots outside the unit circle (pp.8–9)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>An ARMA($p,q$) is weakly stationary if the AR polynomial</p>
+  $$1-\phi_1x-\phi_2x^2-\dots-\phi_px^p$$
+  <p>has <b>roots in absolute value higher than 1</b>. (The MA part never matters for stationarity.)</p>
+  <p><b>For instance</b>, in ARMA(1,1) or AR(1): $1-\phi x=0\Rightarrow x=1/\phi$. Recall $|\phi|&lt;1$; now $|1/\phi|&gt;1$. Same condition.</p>
+  <ul>
+    <li>if one root $=1$ ⇒ <b>random walk</b> behaviour (a <b>unit root</b>);</li>
+    <li>if one $|\text{root}|&lt;1$ ⇒ <b>explosive</b>.</li>
+  </ul>
+  <p style="text-align:center"><b>"We want roots outside the unit circle."</b></p>
+  </div>
+  <div>
+  <p>For AR(2) the root condition is equivalent to the <b>stationarity triangle</b></p>
+  $$\phi_1+\phi_2&lt;1,\qquad\phi_2-\phi_1&lt;1,\qquad|\phi_2|&lt;1.$$
+  <p>Below the parabola $\phi_1^2+4\phi_2=0$ the roots are complex (a conjugate pair with modulus $1/\sqrt{-\phi_2}$) and the ACF oscillates.</p>
+  <p><b>Example</b> (the AR part of the mock R output): $\phi_1=0.72$, $\phi_2=-0.18$. $1-0.72x+0.18x^2=0$ has discriminant $0.72^2-4(0.18)=-0.2016&lt;0$: complex roots with modulus $\sqrt{1/0.18}=2.36&gt;1$ ⇒ stationary. Triangle check: $0.54&lt;1$, $-0.90&lt;1$, $0.18&lt;1$ ✓.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">INTERACTIVE</span> The AR(2) stationarity triangle<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="ctrl">
+    <label>$\phi_1$ <input type="range" id="ur_a" min="-2.2" max="2.2" step="0.01" value="0.72"> <span class="val" id="ur_a_v">0.72</span></label>
+    <label>$\phi_2$ <input type="range" id="ur_b" min="-1.2" max="1.2" step="0.01" value="-0.18"> <span class="val" id="ur_b_v">-0.18</span></label>
+  </div>
+  <div class="ctrl"><span class="btns">
+    <button onclick="urSet(0.72, -0.18)">mock: 0.72, −0.18</button>
+    <button onclick="urSet(0.5, 0.5)">0.5, 0.5: unit root</button>
+    <button onclick="urSet(1.2, -0.7)">1.2, −0.7: cycles</button>
+    <button onclick="urSet(0.6, 0.5)">0.6, 0.5: explosive</button>
+    <button onclick="urNew()">new path</button>
+  </span></div>
+  <div class="grid2" style="align-items:start">
+  <figure style="margin:0"><svg id="ursvg" viewBox="0 0 360 230"></svg><figcaption>Left: the $(\phi_1,\phi_2)$ plane. Inside the triangle the AR(2) is stationary; below the dashed parabola its roots are complex. Right: a simulated path with these coefficients.</figcaption></figure>
+  <div>
+  <div class="readout" id="urread"></div>
+  <p style="margin-top:10px"><b>Try this.</b> Start from the mock's (0.72, −0.18): well inside, roots of modulus 2.36. Slide $\phi_2$ up until $\phi_1+\phi_2=1$: one root hits exactly 1 and the path starts to wander like a random walk. Push further and a root falls inside the unit circle: explosive. Go below the parabola (try 1.2, −0.7) and the path shows pseudo-cycles; the ACF in module 44 is the damped wave.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">MOCK EXAM</span> R question 5 · reading an ARIMA output<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+<pre style="font-size:11px;line-height:1.35;overflow-x:auto">Series: y
+ARIMA(2,0,1) with non-zero mean
+
+Coefficients:
+         ar1      ar2      ma1    mean
+      0.7200  -0.1800  -0.4500  0.0150
+s.e.  0.0450   0.0440   0.0510  0.0080
+
+sigma^2 = 1.21: log likelihood = -1250.45
+AIC=2508.9   AICc=2509.02   BIC=2529.34
+
+Ljung-Box test
+data: Residuals from ARIMA(2,0,1) with non-zero mean
+Q* = 0.05, df = 1, p-value = 0.82</pre>
+  <p>Which statement is <b>FALSE</b>?<br>(A) The second lag coefficient is significant at 5%: the series depends negatively on values two periods ago. (B) Ljung–Box suggests no significant autocorrelation remains in the residuals. (C) The mean (constant) is significant at 5%. (D) The model is $y_t=0.015+0.72(y_{t-1}-0.015)-0.18(y_{t-2}-0.015)+\varepsilon_t-0.45\varepsilon_{t-1}$. (E) An ARIMA(1,0,1) with AIC $=2515.30$ would not be preferred.</p>
+  </div>
+  <div>
+  <ol class="steps">
+    <li><b>t-ratios</b> = estimate / s.e., compared with 1.96: ar1 $=16.0$, ar2 $=-0.18/0.044=-4.09$, ma1 $=-8.8$, mean $=0.015/0.008=1.875$.</li>
+    <li><b>(A)</b> $|-4.09|&gt;1.96$ and negative: true.</li>
+    <li><b>(B)</b> p-value $0.82&gt;0.05$: do not reject "no residual autocorrelation": true.</li>
+    <li><b>(C)</b> $1.875&lt;1.96$: the mean is <b>not</b> significant at 5% ⇒ <b>(C) is FALSE</b>.</li>
+    <li><b>(D)</b> R's "mean" is $\mu$ in $Y_t-\mu=\phi_1(Y_{t-1}-\mu)+\phi_2(Y_{t-2}-\mu)+\varepsilon_t+\theta\varepsilon_{t-1}$, and $\hat\theta=-0.45$: true.</li>
+    <li><b>(E)</b> <b>AIC</b> $=-2\log L+2k$ trades fit against the number of parameters; <b>lower is better</b>. $2515.30&gt;2508.9$ ⇒ ARIMA(1,0,1) not preferred: true.</li>
+  </ol>
+  <div class="note"><div class="t">Also from the R question sheets</div><b>RQ4 Q5.</b> After <code>fit &lt;- arima(x, order = c(1, 0, 1))</code>, the Ljung–Box test on the residuals needs <code>fitdf = p + q = 2</code>: two coefficients were estimated (module 43).</div>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="ex">
+  <div class="bar">EXAMPLE · ARMA(1,1) moments</div>
+  <div class="body">
+  <p>$Y_t=0.6Y_{t-1}+\varepsilon_t+0.1\varepsilon_{t-1}$, $\sigma_\varepsilon^2=1$. Find $\gamma(0)$, $\rho(1)$, $\rho(2)$.</p>
+  <ol class="steps">
+    <li>$\gamma(0)=\frac{1+0.01+2(0.06)}{1-0.36}=\frac{1.13}{0.64}=1.766$.</li>
+    <li>$\rho(1)=\frac{(1+0.06)(0.6+0.1)}{1.13}=\frac{0.742}{1.13}=0.657$ (higher than $\phi=0.6$, because $\theta&gt;0$ adds lag-1 correlation).</li>
+    <li>$\rho(2)=\phi\rho(1)=0.6\cdot0.657=0.394$; then $\rho(h)=0.6^{h-1}\cdot0.657$.</li>
+    <li>Check in R: <code>ARMAacf(ar = 0.6, ma = 0.1, lag.max = 3)</code>.</li>
+  </ol>
+  </div>
+</div>
+</section>

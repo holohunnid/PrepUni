@@ -2036,6 +2036,360 @@ document.getElementById('ci_lv')?.addEventListener('change', ciControl);
 document.getElementById('ci_t')?.addEventListener('change', ciControl);
 bindS('ci_n', 0, ciControl);
 
+// =====================================================================
+// 39–45 · time series: shared helpers
+// =====================================================================
+// seeded generator, so that moving a slider redraws the SAME shocks and the
+// change on screen is the effect of the parameter, not of a new sample
+function tsRng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function tsNormGen(seed) { const r = tsRng(seed); return () => { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }; }
+function tsSeed() { return (Math.random() * 4294967296) >>> 0; }
+// ARMA(p,q) around mean mu, shocks sd sig, after a burn-in from the mean
+function tsArma(n, phi, theta, mu, sig, seed, burn = 200) {
+  const z = tsNormGen(seed), p = phi.length, q = theta.length, N = n + burn;
+  const x = new Array(N).fill(0), e = new Array(N).fill(0);
+  for (let t = 0; t < N; t++) {
+    e[t] = sig * z();
+    let v = e[t];
+    for (let i = 1; i <= p; i++) if (t - i >= 0) v += phi[i - 1] * x[t - i];
+    for (let j = 1; j <= q; j++) if (t - j >= 0) v += theta[j - 1] * e[t - j];
+    x[t] = v;
+  }
+  return x.slice(burn).map((v) => v + mu);
+}
+function tsMean(y) { let s = 0; for (const v of y) s += v; return s / y.length; }
+function tsAcf(y, K) {
+  const n = y.length, m = tsMean(y);
+  let c0 = 0; for (const v of y) c0 += (v - m) * (v - m);
+  const r = [];
+  for (let h = 1; h <= K; h++) { let c = 0; for (let t = 0; t < n - h; t++) c += (y[t] - m) * (y[t + h] - m); r.push(c0 > 0 ? c / c0 : 0); }
+  return r;
+}
+function tsLB(r, n, K) { let q = 0; for (let h = 1; h <= K; h++) q += (r[h - 1] * r[h - 1]) / (n - h); return n * (n + 2) * q; }
+function tsChiQ(p, k) { return invCdf((x) => chi2Cdf(x, k), p, 0, 400); }
+// theoretical ACF of an ARMA(p,q), lags 1..K, from the MA(∞) weights
+function tsTheoAcf(phi, theta, K) {
+  const M = 600, psi = [1];
+  for (let j = 1; j < M; j++) {
+    let v = j <= theta.length ? theta[j - 1] : 0;
+    for (let i = 1; i <= phi.length; i++) if (j - i >= 0) v += phi[i - 1] * psi[j - i];
+    psi.push(v);
+  }
+  let g0 = 0; for (const v of psi) g0 += v * v;
+  const r = [];
+  for (let h = 1; h <= K; h++) { let g = 0; for (let j = 0; j + h < M; j++) g += psi[j] * psi[j + h]; r.push(g / g0); }
+  return r;
+}
+// a time-series path in the box {x0,x1,yt,yb}; opt.lines = [{v, col, dash}]
+function tsPath(svg, y, B, opt = {}) {
+  let lo = opt.lo, hi = opt.hi;
+  if (lo === undefined) { lo = Math.min(...y); hi = Math.max(...y); for (const L of opt.lines || []) { lo = Math.min(lo, L.v); hi = Math.max(hi, L.v); } const pad = 0.08 * (hi - lo || 1); lo -= pad; hi += pad; }
+  const X = (t) => B.x0 + ((B.x1 - B.x0) * t) / Math.max(1, y.length - 1);
+  const Y = (v) => B.yb - ((B.yb - B.yt) * (Math.min(hi, Math.max(lo, v)) - lo)) / (hi - lo);
+  el('line', { x1: B.x0, y1: B.yb, x2: B.x1, y2: B.yb, stroke: cv_('--border2') }, svg);
+  el('line', { x1: B.x0, y1: B.yt, x2: B.x0, y2: B.yb, stroke: cv_('--border2') }, svg);
+  for (const L of opt.lines || []) if (L.v > lo && L.v < hi) el('line', { x1: B.x0, y1: Y(L.v), x2: B.x1, y2: Y(L.v), stroke: L.col, 'stroke-dasharray': L.dash || '', 'stroke-width': 0.9 }, svg);
+  let d = '';
+  y.forEach((v, t) => { d += (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(v).toFixed(1) + ' '; });
+  el('path', { d, fill: 'none', stroke: opt.col || cv_('--blue'), 'stroke-width': opt.w || 0.9 }, svg);
+  txt(B.x0 - 3, B.yt + 8, tickLabel(+hi.toPrecision(2)), cv_('--dim'), svg, 'end', 8);
+  txt(B.x0 - 3, B.yb, tickLabel(+lo.toPrecision(2)), cv_('--dim'), svg, 'end', 8);
+  if (opt.label) txt(B.x1, B.yt + 8, opt.label, cv_('--dim'), svg, 'end', 8.5);
+  return { X, Y };
+}
+// ACF bars for lags 1..K; opt.n draws ±1.96/√n, opt.theo draws dots, opt.hollow = sample dots over theoretical bars
+function tsAcfPlot(svg, r, B, opt = {}) {
+  const K = r.length, lo = -1, hi = 1;
+  const X = (h) => B.x0 + ((B.x1 - B.x0) * (h - 0.5)) / K;
+  const Y = (v) => B.yb - ((B.yb - B.yt) * (v - lo)) / (hi - lo);
+  el('line', { x1: B.x0, y1: B.yt, x2: B.x0, y2: B.yb, stroke: cv_('--border2') }, svg);
+  el('line', { x1: B.x0, y1: Y(0), x2: B.x1, y2: Y(0), stroke: cv_('--border2') }, svg);
+  const bd = opt.n ? 1.96 / Math.sqrt(opt.n) : null;
+  if (bd) for (const s of [1, -1]) el('line', { x1: B.x0, y1: Y(s * bd), x2: B.x1, y2: Y(s * bd), stroke: cv_('--amber'), 'stroke-dasharray': '3 3' }, svg);
+  const bw = Math.max(2, ((B.x1 - B.x0) / K) * 0.5);
+  r.forEach((v, i) => {
+    const h = i + 1, out = bd && Math.abs(v) > bd && !opt.noRed;
+    const col = opt.barCol || (out ? cv_('--red') : cv_('--blue'));
+    el('rect', { x: X(h) - bw / 2, y: Math.min(Y(v), Y(0)), width: bw, height: Math.max(0.5, Math.abs(Y(v) - Y(0))), fill: rgba(col, 0.75) }, svg);
+  });
+  if (opt.theo) opt.theo.forEach((v, i) => el('circle', { cx: X(i + 1), cy: Y(v), r: 2.3, fill: opt.hollow ? 'none' : cv_('--green'), stroke: cv_('--green'), 'stroke-width': 1.1 }, svg));
+  txt(B.x0 - 3, Y(1) + 3, '1', cv_('--dim'), svg, 'end', 8);
+  txt(B.x0 - 3, Y(0) + 3, '0', cv_('--dim'), svg, 'end', 8);
+  txt(B.x0 - 3, Y(-1) + 3, '−1', cv_('--dim'), svg, 'end', 8);
+  [1, 5, 10, 15, 20, 25, 30].filter((h) => h <= K).forEach((h) => txt(X(h), B.yb + 9, String(h), cv_('--dim'), svg, 'middle', 8));
+  if (opt.label) txt(B.x1, B.yt + 8, opt.label, cv_('--dim'), svg, 'end', 8.5);
+  return bd ? r.filter((v) => Math.abs(v) > bd).length : 0;
+}
+
+// =====================================================================
+// 40 · is it white noise? sample ACF, bounds, Ljung–Box, multiple testing
+// =====================================================================
+let twSeed = 12345, twSq = false, twTally = null;
+function twGen(kind, n, seed) {
+  if (kind === 'ar') return tsArma(n, [0.2], [], 0, 1, seed);
+  const z = tsNormGen(seed);
+  if (kind === 'weak') { let prev = z(); const y = []; for (let t = 0; t < n; t++) { const c = z(); y.push(c * prev); prev = c; } return y; }
+  const y = []; for (let t = 0; t < n; t++) y.push(z()); return y;
+}
+function twKind() { const e = document.getElementById('tw_p'); return (e && e.value) || 'iid'; }
+function twDraw() {
+  const svg = document.getElementById('twsvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const n = Math.round(val('tw_n')), K = Math.round(val('tw_K')), kind = twKind();
+  let y = twGen(kind, n, twSeed);
+  tsPath(svg, y, { x0: 26, x1: 352, yt: 8, yb: 92 }, { lines: [{ v: 0, col: cv_('--dim') }], label: 'Yₜ, t = 1…' + n });
+  const ys = twSq ? y.map((v) => v * v) : y;
+  const r = tsAcf(ys, K);
+  const out = tsAcfPlot(svg, r, { x0: 26, x1: 352, yt: 112, yb: 246 }, { n, label: twSq ? 'sample ACF of Yₜ²' : 'sample ACF of Yₜ' });
+  const Q = tsLB(r, n, K), cut = tsChiQ(0.95, K), pv = 1 - chi2Cdf(Q, K);
+  const rd = document.getElementById('twread');
+  if (!rd) return;
+  let h = `<span>bars outside ±1.96/√n = ±${fmt(1.96 / Math.sqrt(n), 3)}: <b>${out} of ${K}</b></span>` +
+    `<span>Ljung–Box Q = <b>${fmt(Q, 2)}</b>, cut-off qchisq(0.95, ${K}) = <b>${fmt(cut, 2)}</b></span>` +
+    `<span>p-value = <b>${fmtP(pv, 4)}</b> ⇒ <b style="color:${pv < 0.05 ? cv_('--red') : cv_('--green')}">${pv < 0.05 ? 'reject H₀: not white noise' : 'do not reject H₀'}</b>${twSq ? ' (test on the squares)' : ''}</span>`;
+  if (twTally) h += `<span>over ${thou(twTally.N)} samples (n = ${twTally.n}, K = ${twTally.K}): ≥ 1 bar outside in <b>${fmt((100 * twTally.any) / twTally.N, 1)}%</b>; Ljung–Box rejects in <b>${fmt((100 * twTally.lb) / twTally.N, 1)}%</b></span>`;
+  rd.innerHTML = h;
+}
+function twNew() { twSeed = tsSeed(); twSq = false; twDraw(); }
+function twSquares() { twSq = !twSq; twDraw(); }
+function twMany() {
+  const n = Math.round(val('tw_n')), K = Math.round(val('tw_K')), kind = twKind(), bd = 1.96 / Math.sqrt(n), cut = tsChiQ(0.95, K);
+  let any = 0, lb = 0;
+  for (let i = 0; i < 1000; i++) {
+    const r = tsAcf(twGen(kind, n, tsSeed()), K);
+    if (r.some((v) => Math.abs(v) > bd)) any++;
+    if (tsLB(r, n, K) > cut) lb++;
+  }
+  twTally = { N: 1000, any, lb, n, K };
+  twDraw();
+}
+window.twNew = twNew; window.twMany = twMany; window.twSquares = twSquares;
+
+// =====================================================================
+// 41 · the AR(1) simulator: path, band, sample vs theoretical ACF
+// =====================================================================
+let t1Seed = 2024;
+function t1Draw() {
+  const svg = document.getElementById('t1svg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const phi = val('t1_phi'), s = val('t1_s'), n = Math.round(val('t1_n')), K = 20;
+  const y = tsArma(n, [phi], [], 0, s, t1Seed, 400);
+  const sdY = s / Math.sqrt(1 - phi * phi);
+  const lim = Math.max(3 * sdY, ...y.map(Math.abs)) * 1.05;
+  tsPath(svg, y, { x0: 26, x1: 352, yt: 8, yb: 100 }, { lo: -lim, hi: lim, lines: [{ v: 0, col: cv_('--dim') }, { v: 2 * sdY, col: cv_('--amber'), dash: '3 3' }, { v: -2 * sdY, col: cv_('--amber'), dash: '3 3' }], label: 'μ ± 2·sd(Y)' });
+  const r = tsAcf(y, K), th = []; for (let h = 1; h <= K; h++) th.push(Math.pow(phi, h));
+  tsAcfPlot(svg, r, { x0: 26, x1: 352, yt: 118, yb: 246 }, { n, theo: th, noRed: true, label: 'bars: sample ACF · dots: φ^h' });
+  const m = tsMean(y); let v = 0; for (const x of y) v += (x - m) * (x - m); v /= n - 1;
+  const rd = document.getElementById('t1read');
+  if (rd) rd.innerHTML = `<span>σ_Y² = σ_ε²/(1−φ²) = ${fmt(s * s, 3)}/${fmt(1 - phi * phi, 3)} = <b>${fmt(sdY * sdY, 3)}</b>; this path: S² = <b>${fmt(v, 3)}</b></span>` +
+    `<span>ρ(1) = φ = <b>${fmt(phi, 2)}</b>; this path: ρ̂(1) = <b>${fmt(r[0], 3)}</b></span>` +
+    `<span>ρ(5) = φ⁵ = <b>${fmt(Math.pow(phi, 5), 3)}</b>; MA(∞) weight φ¹⁰ = <b>${fmtP(Math.pow(phi, 10), 4)}</b></span>` +
+    `<span>conditional variance σ_ε² = <b>${fmt(s * s, 3)}</b> vs unconditional <b>${fmt(sdY * sdY, 3)}</b></span>`;
+}
+function t1New() { t1Seed = tsSeed(); t1Draw(); }
+function t1Set(phi) { setS([['t1_phi', phi, 2]]); t1Draw(); }
+window.t1New = t1New; window.t1Set = t1Set;
+
+// =====================================================================
+// 42 · twenty paths: stationary, random walk, explosive
+// =====================================================================
+let rwSeed = 777;
+function rwPaths(phi, T, M, seed) {
+  const z = tsNormGen(seed), P = [];
+  for (let i = 0; i < M; i++) { const y = [0]; for (let t = 1; t <= T; t++) y.push(phi * y[t - 1] + z()); P.push(y); }
+  return P;
+}
+function rwDraw() {
+  const svg = document.getElementById('rwsvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const phi = val('rw_phi'), T = Math.round(val('rw_T'));
+  const P = rwPaths(phi, T, 20, rwSeed);
+  // Var(Y_t | Y_0) = Σ_{k<t} φ^{2k}
+  const vt = [0]; for (let t = 1; t <= T; t++) vt.push(vt[t - 1] * phi * phi + 1);
+  const env = vt.map((v) => 1.96 * Math.sqrt(v));
+  let lim = Math.max(env[T], 4); P.forEach((y) => y.forEach((v) => { if (Math.abs(v) > lim && Math.abs(v) < 1e6) lim = Math.abs(v); }));
+  lim = Math.min(lim * 1.05, 1e6);
+  const B = { x0: 34, x1: 352, yt: 10, yb: 220 };
+  const X = (t) => B.x0 + ((B.x1 - B.x0) * t) / T, Y = (v) => B.yb - ((B.yb - B.yt) * (Math.max(-lim, Math.min(lim, v)) + lim)) / (2 * lim);
+  el('line', { x1: B.x0, y1: B.yb, x2: B.x1, y2: B.yb, stroke: cv_('--border2') }, svg);
+  el('line', { x1: B.x0, y1: B.yt, x2: B.x0, y2: B.yb, stroke: cv_('--border2') }, svg);
+  el('line', { x1: B.x0, y1: Y(0), x2: B.x1, y2: Y(0), stroke: cv_('--dim'), 'stroke-width': 0.7 }, svg);
+  P.forEach((y, i) => { let d = ''; y.forEach((v, t) => { d += (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(v).toFixed(1); }); el('path', { d, fill: 'none', stroke: rgba(i % 2 ? cv_('--blue') : cv_('--green'), 0.65), 'stroke-width': 0.8 }, svg); });
+  for (const s of [1, -1]) { let d = ''; env.forEach((v, t) => { d += (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(s * v).toFixed(1); }); el('path', { d, fill: 'none', stroke: cv_('--amber'), 'stroke-dasharray': '4 3', 'stroke-width': 1.3 }, svg); }
+  txt(B.x0 - 3, B.yt + 8, tickLabel(+lim.toPrecision(2)), cv_('--dim'), svg, 'end', 8);
+  txt(B.x0 - 3, B.yb, tickLabel(-(+lim.toPrecision(2))), cv_('--dim'), svg, 'end', 8);
+  txt(B.x1, B.yb + 11, 't = ' + T, cv_('--dim'), svg, 'end', 8.5);
+  txt(B.x0, B.yb + 11, 't = 0', cv_('--dim'), svg, 'start', 8.5);
+  // many paths for the empirical variance at T
+  const Q = rwPaths(phi, T, 2000, rwSeed + 1);
+  let s2 = 0; Q.forEach((y) => { s2 += y[T] * y[T]; }); s2 /= Q.length;
+  const kind = Math.abs(phi - 1) < 1e-9 ? 'random walk (unit root)' : phi < 1 ? 'stationary AR(1)' : 'explosive';
+  const rd = document.getElementById('rwread');
+  if (rd) rd.innerHTML = `<span>φ = <b>${fmt(phi, 3)}</b>: <b>${kind}</b></span>` +
+    `<span>V(Y_T | Y₀) = ${Math.abs(phi - 1) < 1e-9 ? 'T·σ² = ' : 'Σ φ²ᵏ = '}<b>${fmtP(vt[T], 2)}</b>; over 2,000 paths: <b>${fmtP(s2, 2)}</b></span>` +
+    (phi < 1 ? `<span>stationary limit σ²/(1−φ²) = <b>${fmt(1 / (1 - phi * phi), 2)}</b>, reached when φ²ᵗ ≈ 0</span>` : `<span>no stationary limit: the variance grows ${phi > 1 ? 'exponentially' : 'linearly'} with t</span>`);
+}
+function rwNew() { rwSeed = tsSeed(); rwDraw(); }
+function rwSet(phi) { setS([['rw_phi', phi, 3]]); rwDraw(); }
+window.rwNew = rwNew; window.rwSet = rwSet;
+
+// =====================================================================
+// 43 · fit an AR(1) by least squares, then check the residuals
+// =====================================================================
+let fitSeed = 99;
+function fitModel() { const e = document.getElementById('fit_m'); return (e && e.value) || 'ar1'; }
+function fitDraw() {
+  const svg = document.getElementById('fitsvg'), sa = document.getElementById('fitacf');
+  if (!svg || !sa) return;
+  svg.innerHTML = ''; sa.innerHTML = '';
+  const m = fitModel(), a = val('fit_a'), b = val('fit_b'), n = Math.round(val('fit_n')), mu = 2;
+  const phi = m === 'ar1' ? [a] : [a, b];
+  const stat = m === 'ar1' ? Math.abs(a) < 1 : a + b < 1 && b - a < 1 && Math.abs(b) < 1;
+  if (!stat) { txt(180, 100, 'not stationary: lower φ₁ + φ₂ below 1', cv_('--red'), svg, 'middle', 11); const rd = document.getElementById('fitread'); if (rd) rd.innerHTML = '<span>choose a stationary AR(2): φ₁ + φ₂ &lt; 1, φ₂ − φ₁ &lt; 1, |φ₂| &lt; 1</span>'; return; }
+  const y = tsArma(n, phi, [], mu, 1, fitSeed, 300);
+  // regress y_t on y_{t-1} with intercept
+  const xs = y.slice(0, -1), ys = y.slice(1), N = xs.length, mx = tsMean(xs), my = tsMean(ys);
+  let sxy = 0, sxx = 0; for (let i = 0; i < N; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }
+  const ph = sxy / sxx, b0 = my - ph * mx, muh = b0 / (1 - ph);
+  const res = ys.map((v, i) => v - b0 - ph * xs[i]);
+  let s2 = 0; for (const e of res) s2 += e * e; s2 /= N;
+  // scatter
+  const lo = Math.min(...y), hi = Math.max(...y), pad = 0.05 * (hi - lo);
+  const B = { x0: 30, x1: 352, yt: 8, yb: 180 };
+  const X = (v) => B.x0 + ((B.x1 - B.x0) * (v - lo + pad)) / (hi - lo + 2 * pad), Y = (v) => B.yb - ((B.yb - B.yt) * (v - lo + pad)) / (hi - lo + 2 * pad);
+  el('line', { x1: B.x0, y1: B.yb, x2: B.x1, y2: B.yb, stroke: cv_('--border2') }, svg);
+  el('line', { x1: B.x0, y1: B.yt, x2: B.x0, y2: B.yb, stroke: cv_('--border2') }, svg);
+  for (let i = 0; i < N; i++) el('circle', { cx: X(xs[i]), cy: Y(ys[i]), r: 1.4, fill: rgba(cv_('--blue'), 0.45) }, svg);
+  el('line', { x1: X(lo - pad), y1: Y(b0 + ph * (lo - pad)), x2: X(hi + pad), y2: Y(b0 + ph * (hi + pad)), stroke: cv_('--red'), 'stroke-width': 1.5 }, svg);
+  txt(B.x1, B.yb + 13, 'yₜ₋₁ →', cv_('--dim'), svg, 'end', 8.5);
+  txt(B.x0 + 4, B.yt + 8, 'yₜ', cv_('--dim'), svg, 'start', 8.5);
+  txt(B.x1, B.yt + 8, `ŷₜ = ${fmt(b0, 2)} + ${fmt(ph, 3)}·yₜ₋₁`, cv_('--red'), svg, 'end', 9);
+  // residual ACF + Ljung–Box with K−1 df
+  const K = 10, r = tsAcf(res, K);
+  tsAcfPlot(sa, r, { x0: 26, x1: 352, yt: 8, yb: 182 }, { n: N, label: 'sample ACF of the residuals' });
+  const Q = tsLB(r, N, K), df = K - 1, cut = tsChiQ(0.95, df), pv = 1 - chi2Cdf(Q, df);
+  const rho1 = m === 'ar1' ? a : a / (1 - b);
+  const rd = document.getElementById('fitread');
+  if (rd) rd.innerHTML = `<span>φ̂ = <b>${fmt(ph, 3)}</b> (true ${m === 'ar1' ? 'φ' : 'ρ(1) = φ₁/(1−φ₂)'} = ${fmt(rho1, 3)})</span>` +
+    `<span>intercept β̂₀ = <b>${fmt(b0, 3)}</b>, mean μ̂ = β̂₀/(1−φ̂) = <b>${fmt(muh, 3)}</b> (true 2)</span><span>σ̂² = <b>${fmt(s2, 3)}</b> (true 1)</span>` +
+    `<span>Ljung–Box on residuals, K = 10: Q = <b>${fmt(Q, 2)}</b>, df = K − 1 = 9, cut-off <b>${fmt(cut, 2)}</b>, p-value <b>${fmtP(pv, 4)}</b> ⇒ <b style="color:${pv < 0.05 ? cv_('--red') : cv_('--green')}">${pv < 0.05 ? 'reject: AR(1) is not adequate' : 'residuals look like white noise'}</b></span>`;
+}
+function fitNew() { fitSeed = tsSeed(); fitDraw(); }
+function fitSet(m, a, b) { const e = document.getElementById('fit_m'); if (e) e.value = m; setS([['fit_a', a, 2], ['fit_b', b, 2]]); fitDraw(); }
+window.fitNew = fitNew; window.fitSet = fitSet;
+
+// =====================================================================
+// 44 · theoretical ACF explorer: AR decays, MA cuts off
+// =====================================================================
+let acSeed = 31;
+const AC_M = {
+  ar1: { la: 'φ', lb: '—', ra: [-0.95, 0.95], rb: null, f: (a) => [[a], []] },
+  ar2: { la: 'φ₁', lb: 'φ₂', ra: [-1.9, 1.9], rb: [-0.95, 0.95], f: (a, b) => [[a, b], []] },
+  ma1: { la: 'θ', lb: '—', ra: [-1.5, 1.5], rb: null, f: (a) => [[], [a]] },
+  ma2: { la: 'θ₁', lb: 'θ₂', ra: [-1.5, 1.5], rb: [-1, 1], f: (a, b) => [[], [a, b]] },
+  arma: { la: 'φ', lb: 'θ', ra: [-0.95, 0.95], rb: [-1, 1], f: (a, b) => [[a], [b]] },
+};
+function acModel() { const e = document.getElementById('ac_m'); return (e && e.value) || 'ma1'; }
+function acConfigure() {
+  const M = AC_M[acModel()];
+  setRange('ac_a', M.ra[0], M.ra[1]);
+  const sb = document.getElementById('ac_b'); if (sb) { if (M.rb) { setRange('ac_b', M.rb[0], M.rb[1]); sb.disabled = false; } else sb.disabled = true; }
+  const la = document.getElementById('ac_a_l'), lb = document.getElementById('ac_b_l');
+  if (la) la.textContent = M.la; if (lb) lb.textContent = M.lb;
+}
+function acDraw() {
+  const svg = document.getElementById('acsvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const k = acModel(), M = AC_M[k], a = val('ac_a'), b = M.rb ? val('ac_b') : 0, K = 15;
+  const [phi, theta] = M.f(a, b);
+  const stat = phi.length === 2 ? a + b < 1 && b - a < 1 && Math.abs(b) < 1 : phi.length === 1 ? Math.abs(phi[0]) < 1 : true;
+  if (!stat) { txt(180, 110, 'not stationary: no ACF (see the triangle in module 45)', cv_('--red'), svg, 'middle', 10.5); }
+  else {
+    const th = tsTheoAcf(phi, theta, K);
+    let sample = null;
+    if (chk('ac_s')) sample = tsAcf(tsArma(300, phi, theta, 0, 1, acSeed), K);
+    tsAcfPlot(svg, th, { x0: 26, x1: 352, yt: 10, yb: 200 }, { n: sample ? 300 : null, theo: sample, hollow: true, noRed: true, barCol: cv_('--blue'), label: 'bars: ρ(h) · hollow dots: sample ACF' });
+  }
+  let rows = '';
+  if (k === 'ma1') rows = `<span>ρ(1) = θ/(1+θ²) = <b>${fmt(a / (1 + a * a), 3)}</b>; ρ(h) = 0 for h ≥ 2</span><span>|ρ(1)| ≤ 1/2 always; invertible iff |θ| &lt; 1: <b>${Math.abs(a) < 1 ? 'yes' : 'no'}</b>${Math.abs(a) > 1e-9 ? ` (θ and 1/θ = ${fmt(1 / a, 2)} give the same ρ(1))` : ''}</span>`;
+  else if (k === 'ma2') { const d = 1 + a * a + b * b; rows = `<span>ρ(1) = (θ₁ + θ₁θ₂)/(1+θ₁²+θ₂²) = <b>${fmt((a + a * b) / d, 3)}</b></span><span>ρ(2) = θ₂/(1+θ₁²+θ₂²) = <b>${fmt(b / d, 3)}</b>; ρ(h) = 0 for h ≥ 3</span>`; }
+  else if (k === 'ar1') rows = `<span>ρ(h) = φ^h: ρ(1) = <b>${fmt(a, 3)}</b>, ρ(2) = <b>${fmt(a * a, 3)}</b>, … never exactly 0</span>`;
+  else if (k === 'ar2') rows = stat ? `<span>ρ(1) = φ₁/(1−φ₂) = <b>${fmt(a / (1 - b), 3)}</b>; ρ(h) = φ₁ρ(h−1) + φ₂ρ(h−2)</span><span>roots ${a * a + 4 * b < 0 ? '<b>complex</b>: damped oscillation' : '<b>real</b>: monotone or alternating decay'}</span>` : '<span>outside the stationarity triangle</span>';
+  else rows = stat ? `<span>ρ(1) = (1+φθ)(φ+θ)/(1+θ²+2φθ) = <b>${fmt(((1 + a * b) * (a + b)) / (1 + b * b + 2 * a * b), 3)}</b></span><span>then ρ(h) = φ·ρ(h−1): decays like an AR(1) from lag 2</span>` : '<span>|φ| ≥ 1: not stationary</span>';
+  const rd = document.getElementById('acread');
+  if (rd) rd.innerHTML = rows;
+}
+function acSet(m, a, b) { const e = document.getElementById('ac_m'); if (e) e.value = m; acConfigure(); setS([['ac_a', a, 2], ['ac_b', b, 2]]); acDraw(); }
+function acNew() { acSeed = tsSeed(); acDraw(); }
+window.acSet = acSet; window.acNew = acNew;
+
+// =====================================================================
+// 45 · the AR(2) stationarity triangle and the roots
+// =====================================================================
+let urSeed = 4242;
+function urRoots(a, b) {
+  // roots of 1 − a x − b x² = 0
+  if (Math.abs(b) < 1e-12) return Math.abs(a) < 1e-12 ? { txt: 'none (white noise)', mods: [Infinity] } : { txt: `x = 1/φ₁ = ${fmt(1 / a, 3)}`, mods: [Math.abs(1 / a)] };
+  const disc = a * a + 4 * b;
+  if (disc >= 0) { const r1 = (-a + Math.sqrt(disc)) / (2 * b), r2 = (-a - Math.sqrt(disc)) / (2 * b); return { txt: `x₁ = ${fmt(r1, 3)}, x₂ = ${fmt(r2, 3)} (real)`, mods: [Math.abs(r1), Math.abs(r2)] }; }
+  const re = -a / (2 * b), im = Math.sqrt(-disc) / (2 * Math.abs(b)), mod = Math.sqrt(re * re + im * im);
+  return { txt: `x = ${fmt(re, 3)} ± ${fmt(im, 3)}i (complex), |x| = ${fmt(mod, 3)}`, mods: [mod, mod] };
+}
+function urDraw() {
+  const svg = document.getElementById('ursvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  const a = val('ur_a'), b = val('ur_b');
+  // left: (φ1, φ2) plane, φ1 ∈ [−2.2, 2.2], φ2 ∈ [−1.2, 1.2]
+  const L = { x0: 14, x1: 166, yt: 14, yb: 206 };
+  const PX = (p) => L.x0 + ((L.x1 - L.x0) * (p + 2.2)) / 4.4, PY = (p) => L.yb - ((L.yb - L.yt) * (p + 1.2)) / 2.4;
+  el('rect', { x: L.x0, y: L.yt, width: L.x1 - L.x0, height: L.yb - L.yt, fill: 'none', stroke: cv_('--border2') }, svg);
+  el('line', { x1: PX(0), y1: L.yt, x2: PX(0), y2: L.yb, stroke: cv_('--border'), 'stroke-width': 0.7 }, svg);
+  el('line', { x1: L.x0, y1: PY(0), x2: L.x1, y2: PY(0), stroke: cv_('--border'), 'stroke-width': 0.7 }, svg);
+  el('path', { d: `M ${PX(-2)} ${PY(-1)} L ${PX(2)} ${PY(-1)} L ${PX(0)} ${PY(1)} Z`, fill: rgba(cv_('--green'), 0.18), stroke: cv_('--green'), 'stroke-width': 1.2 }, svg);
+  let d = ''; for (let i = 0; i <= 60; i++) { const p1 = -2 + (4 * i) / 60; d += (i ? 'L' : 'M') + PX(p1).toFixed(1) + ' ' + PY(-(p1 * p1) / 4).toFixed(1); }
+  el('path', { d, fill: 'none', stroke: cv_('--amber'), 'stroke-dasharray': '3 3' }, svg);
+  txt(PX(0), L.yt + 9, 'φ₂', cv_('--dim'), svg, 'middle', 8.5);
+  txt(L.x1 - 2, PY(0) - 3, 'φ₁', cv_('--dim'), svg, 'end', 8.5);
+  txt(PX(0), PY(-0.45), 'complex', cv_('--amber'), svg, 'middle', 8);
+  txt(PX(0), PY(0.25), 'stationary', cv_('--green'), svg, 'middle', 8.5);
+  txt(L.x0, L.yb + 12, '−2.2', cv_('--dim'), svg, 'start', 8); txt(L.x1, L.yb + 12, '2.2', cv_('--dim'), svg, 'end', 8);
+  const R = urRoots(a, b), minMod = Math.min(...R.mods);
+  const stat = a + b < 1 && b - a < 1 && Math.abs(b) < 1;
+  const unit = !stat && Math.abs(minMod - 1) < 0.015;
+  el('circle', { cx: PX(a), cy: PY(b), r: 4.5, fill: stat ? cv_('--green') : unit ? cv_('--amber') : cv_('--red'), stroke: cv_('--bg'), 'stroke-width': 1 }, svg);
+  // right: a path
+  const T = 150, z = tsNormGen(urSeed), y = [0, 0];
+  for (let t = 2; t < T; t++) y.push(a * y[t - 1] + b * y[t - 2] + z());
+  const lim = Math.max(4, Math.min(1e4, Math.max(...y.map((v) => (isFinite(v) ? Math.abs(v) : 1e4))))) * 1.05;
+  tsPath(svg, y.map((v) => (isFinite(v) ? v : Math.sign(v) * 1e4)), { x0: 196, x1: 352, yt: 14, yb: 206 }, { lo: -lim, hi: lim, lines: [{ v: 0, col: cv_('--dim') }], col: stat ? cv_('--blue') : cv_('--red'), label: 'Yₜ, 150 steps' });
+  const verdict = stat ? 'stationary: all roots outside the unit circle' : unit ? 'a unit root: random-walk behaviour' : minMod < 1 ? 'explosive: a root inside the unit circle' : 'not stationary';
+  const rd = document.getElementById('urread');
+  if (rd) rd.innerHTML = `<span>1 − ${fmt(a, 2)}x − (${fmt(b, 2)})x² = 0: <b>${R.txt}</b></span>` +
+    `<span>smallest |root| = <b>${isFinite(minMod) ? fmt(minMod, 3) : '∞'}</b></span>` +
+    `<span>triangle: φ₁+φ₂ = ${fmt(a + b, 2)} &lt; 1 ${a + b < 1 ? '✓' : '✗'} · φ₂−φ₁ = ${fmt(b - a, 2)} &lt; 1 ${b - a < 1 ? '✓' : '✗'} · |φ₂| = ${fmt(Math.abs(b), 2)} &lt; 1 ${Math.abs(b) < 1 ? '✓' : '✗'}</span>` +
+    `<span>⇒ <b style="color:${stat ? cv_('--green') : unit ? cv_('--amber') : cv_('--red')}">${verdict}</b></span>`;
+}
+function urSet(a, b) { setS([['ur_a', a, 2], ['ur_b', b, 2]]); urDraw(); }
+function urNew() { urSeed = tsSeed(); urDraw(); }
+window.urSet = urSet; window.urNew = urNew;
+
+// modules 39–45
+document.getElementById('tw_p')?.addEventListener('change', () => { twTally = null; twSq = false; twDraw(); });
+bindS('tw_n', 0, () => { twTally = null; twDraw(); }); bindS('tw_K', 0, () => { twTally = null; twDraw(); });
+bindS('t1_phi', 2, t1Draw); bindS('t1_s', 2, t1Draw); bindS('t1_n', 0, t1Draw);
+bindS('rw_phi', 3, rwDraw); bindS('rw_T', 0, rwDraw);
+document.getElementById('fit_m')?.addEventListener('change', fitDraw);
+bindS('fit_a', 2, fitDraw); bindS('fit_b', 2, fitDraw); bindS('fit_n', 0, fitDraw);
+document.getElementById('ac_m')?.addEventListener('change', () => { acConfigure(); const M = AC_M[acModel()]; setS([['ac_a', Math.max(M.ra[0], Math.min(M.ra[1], val('ac_a'))), 2]]); acDraw(); });
+bindS('ac_a', 2, acDraw); bindS('ac_b', 2, acDraw);
+document.getElementById('ac_s')?.addEventListener('change', acDraw);
+bindS('ur_a', 2, urDraw); bindS('ur_b', 2, urDraw);
+
 // A full-width panel would blow a 360-unit figure up to ~2.5x, text included.
 // Cap every figure at ~1.45x its viewBox width (figures in half-width columns
 // are narrower than that anyway) and centre it.
@@ -2051,6 +2405,7 @@ function drawAll() {
   soDraw(); ieDraw(); unDraw(); clDraw(); trDraw(); coDraw(); maDraw(); dzDraw(); byDraw(); mhDraw(); mhSimDraw(); cdDraw(); lnDraw(); geDraw();
   evDraw(); vrDraw(); ddDraw(); paDraw(); pcDraw(); ccDraw(); mlDraw(); nzDraw(); tqDraw(); stDraw(); arDraw();
   ssDraw(); sdDraw(); mmDraw(); lkDraw(); msDraw(); ciDraw();
+  twDraw(); t1Draw(); rwDraw(); fitDraw(); acDraw(); urDraw();
 }
 if (document.getElementById('stsvg')) stReset();
 if (document.getElementById('arsvg')) arReset();
@@ -2067,6 +2422,7 @@ if (document.getElementById('sdsvg')) sdPreset('bern', 5);
 if (document.getElementById('mmsvg')) mmRun();
 if (document.getElementById('lk_mod')) lkSet('bern', '1, 0, 1', 0.5);
 if (document.getElementById('cisvg')) ciReset();
+if (document.getElementById('ac_m')) acConfigure();
 mcqInit();
 drawAll();
 window.addEventListener('themechange', drawAll);

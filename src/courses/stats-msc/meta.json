@@ -3,10 +3,10 @@
   "brand": "STATISTICS · MSc",
   "title": "Statistics (MSc)",
   "tag": "MSc",
-  "stats": "39 modules · 30 interactive figures · every example solved",
+  "stats": "46 modules · 36 interactive figures · every example solved",
   "home": "/statistics",
   "homeLabel": "statistics",
-  "footer": "MSc Statistics, 2026–27 · built from the handwritten notes of lectures 1–8 and the lecturer's notes of lectures 4–9, with the PDF decks (Axioms of Probability; Conditional Probability and Independence; Distribution Functions and Discrete Random Variables; Special Discrete Distributions; Continuous Random Variables; Special Continuous Random Variables; Point Estimation; Confidence Intervals) and the exercise and R question sheets as support · the R corners use standard R and are a study aid, not lecture material · interactive figures need JavaScript; the print button produces a light-theme PDF.",
+  "footer": "MSc Statistics, 2026–27 · built from the handwritten notes of lectures 1–12 and the lecturer's notes of lectures 4–9, with the PDF decks (Axioms of Probability; Conditional Probability and Independence; Distribution Functions and Discrete Random Variables; Special Discrete Distributions; Continuous Random Variables; Special Continuous Random Variables; Point Estimation; Confidence Intervals), the exercise sheets (including time series), the R question sheets 1–4 and the mock exam as support · the R corners use standard R and are a study aid, not lecture material · interactive figures need JavaScript; the print button produces a light-theme PDF.",
   "modules": [
     { "anchor": "s1", "num": "01", "title": "Sample spaces & events", "part": "Lecture 1 · axioms & conditioning" },
     { "anchor": "s2", "num": "02", "title": "Set operations" },
@@ -46,6 +46,13 @@
     { "anchor": "s36", "num": "36", "title": "Consistency & MLE asymptotics" },
     { "anchor": "s37", "num": "37", "title": "Confidence intervals: σ known", "part": "Lectures 8–9 · confidence intervals" },
     { "anchor": "s38", "num": "38", "title": "CIs: σ unknown, large n, proportions" },
-    { "anchor": "s39", "num": "39", "title": "Exam practice & index", "part": "Practice" }
+    { "anchor": "s39", "num": "39", "title": "Time series & stationarity", "part": "Lectures 10–12 · time series" },
+    { "anchor": "s40", "num": "40", "title": "White noise, ACF & Ljung–Box" },
+    { "anchor": "s41", "num": "41", "title": "The AR(1) model" },
+    { "anchor": "s42", "num": "42", "title": "Random walk & explosive AR(1)" },
+    { "anchor": "s43", "num": "43", "title": "Estimating AR(1)" },
+    { "anchor": "s44", "num": "44", "title": "AR(p) and MA(q)" },
+    { "anchor": "s45", "num": "45", "title": "ARMA, ARIMA & unit roots" },
+    { "anchor": "s46", "num": "46", "title": "Exam practice & index", "part": "Practice" }
   ]
 }

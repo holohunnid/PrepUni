@@ -1,0 +1,123 @@
+<!-- ============ 43 ESTIMATING AR(1): MLE AND RESIDUAL CHECKS ============ -->
+<section id="s43">
+<div class="sec-head"><span class="num">43</span><h2>Estimating AR(1): MLE &amp; residual checks</h2><span class="sub">lecture 11, pp.9–11 · lecture 12, p.1 · time series exercises, Q1(e)</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> The same MLE as before, with dependent data<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Modules 33–34 wrote the likelihood as a <b>product of densities</b> because the data were independent. Here they are not, so the joint density must be built differently: as a chain of <b>conditional densities</b>, $f(y_1)\,f(y_2\mid y_1)\,f(y_3\mid y_2)\cdots$. For an AR(1) with Gaussian shocks each conditional density is normal, and maximising the likelihood (conditionally on the first observation) turns into <b>least squares</b>: regress $Y_t$ on $Y_{t-1}$.</p>
+  <p>After fitting, the <b>residuals</b> $\hat\varepsilon_t$ estimate the shocks. If the model is right they should be white noise, which we check with the sample ACF or the Ljung–Box test of module 40, now with one degree of freedom less.</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>The conditional likelihood and the derivation of $\hat\phi=\frac{\sum r_tr_{t-1}}{\sum r_{t-1}^2}$ and $\hat\sigma^2$ (exercise sheet Q1(e), a full open question); the full likelihood; residuals; Ljung–Box on residuals with $K-1$ df and <code>fitdf</code>; <code>arima()</code> output.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Estimation in R and residuals (p.9)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>The function to be used in R is <code>arima</code>, for fitting AR(1). It computes the <b>MLE</b>, using as a starting point the "<b>conditional MLE</b>" (conditioning on the 1st observation).</p>
+  <p>Once $\mu$ and $\phi$ have been estimated, we can then estimate the WN process $\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n$:</p>
+  $$\varepsilon_t=(Y_t-\mu)-\phi(Y_{t-1}-\mu)\quad\Rightarrow\quad\hat\varepsilon_t=(Y_t-\hat\mu)-\hat\phi(Y_{t-1}-\hat\mu):\ \text{the }\textbf{residuals}.$$
+  <p>$\hat\varepsilon_t$ estimation is useful to understand if the AR(1) model is correct or not. <b>Any ACF in the residuals is evidence against the AR(1) choice.</b></p>
+  </div>
+  <div>
+  <p><b>Why.</b> Suppose we use AR(1), but the truth is that the data are AR(2):</p>
+  $$Y_t-\mu=\phi_1(Y_{t-1}-\mu)+\phi_2(Y_{t-2}-\mu)+\varepsilon_t.$$
+  <p>In a large sample $\hat\mu\approx\mu$ and $\hat\phi\approx\mathbb E(\hat\phi)=:\phi^*$, so</p>
+  $$\begin{aligned}\hat\varepsilon_t&amp;\approx(Y_t-\mu)-\phi^*(Y_{t-1}-\mu)\\&amp;=(\phi_1-\phi^*)(Y_{t-1}-\mu)+\boxed{\phi_2(Y_{t-2}-\mu)}+\varepsilon_t.\end{aligned}$$
+  <p>Even if the first term were 0, the boxed term is an <b>additional piece not expected from the AR(1) model</b>, and it is correlated over time: it causes <b>residual autocorrelation</b>.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Checking the residuals (p.10)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>To check residual autocorrelation we can use the test bounds of the ACF function ($\pm1.96/\sqrt n$), or better (no multiple-testing problem) the <b>Ljung–Box test</b>.</p>
+  <p><b>Slight modification:</b> the asymptotic null distribution of the LB test statistic is now</p>
+  $$Q\ \big|_{H_0}\ \sim\ \chi^2_{K-1},$$
+  <p>one lost degree of freedom because $\phi$ is estimated. In general, for a fitted ARMA($p,q$), $\text{df}=K-p-q$.</p>
+  </div>
+  <div class="note fin"><div class="t">R corner</div>
+  <code>fit &lt;- arima(y, order = c(1, 0, 0))</code><br>
+  <code>fit</code> — prints <code>ar1</code> ($\hat\phi$), <code>intercept</code> and <code>sigma^2</code><br>
+  <code>res &lt;- residuals(fit)</code><br>
+  <code>acf(res)</code><br>
+  <code>Box.test(res, lag = 10, type = "Ljung-Box", fitdf = 1)</code> — df $=10-1=9$<br>
+  For ARMA($p,q$): <code>fitdf = p + q</code>.<br><br>
+  <b>Careful:</b> what <code>arima()</code> labels <code>intercept</code> is the <b>mean</b> $\hat\mu$, not the regression intercept $\beta_0=(1-\phi)\mu$ of module 41.</div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11–12</span> The likelihood behind <code>arima</code> (L11 pp.10–11, L12 p.1)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>To find the joint density of $Y_1,Y_2,\dots,Y_n$: AR(1) is a <b>Markov process</b>, the past matters only through the last value,</p>
+  $$f_{Y_t\mid Y_{t-1},\dots,Y_1}(y_t\mid y_{t-1},\dots,y_1)=f_{Y_t\mid Y_{t-1}}(y_t\mid y_{t-1}).$$
+  <p>Then the whole likelihood is</p>
+  $$f_{Y_1,\dots,Y_n}(y_1,\dots,y_n)=f_{Y_1}(y_1)\cdot\prod_{t=2}^nf_{Y_t\mid Y_{t-1}}(y_t\mid y_{t-1}).$$
+  <p>Assume (as in <code>arima</code>) that $\varepsilon_t$ is Gaussian, $N(0,\sigma_\varepsilon^2)$. Conditionally on $Y_{t-1}$, the term $\mu+\phi(Y_{t-1}-\mu)$ is a constant, so</p>
+  $$Y_t\mid Y_{t-1}\ \sim\ N\big(\mu+\phi(Y_{t-1}-\mu),\ \sigma_\varepsilon^2\big),$$
+  <p>and the first observation has the stationary distribution $Y_1\sim N\big(\mu,\frac{\sigma_\varepsilon^2}{1-\phi^2}\big)$.</p>
+  </div>
+  <div>
+  <p><b>The whole likelihood</b>, to be maximised:</p>
+  $$\Big(\tfrac1{\sqrt{2\pi\sigma_\varepsilon^2}}\Big)^{n}\sqrt{1-\phi^2}\,\exp\Big\{-\tfrac{(y_1-\mu)^2}{2\sigma_\varepsilon^2/(1-\phi^2)}\Big\}\cdot\prod_{t=2}^n\exp\Big\{-\tfrac{\big(y_t-\mu-\phi(y_{t-1}-\mu)\big)^2}{2\sigma_\varepsilon^2}\Big\}$$
+  <p><b>The conditional MLE</b> (lecture 12, p.1): the starting point of <code>arima</code>. Treat $y_1$ as fixed (not random) and maximise only</p>
+  $$f(y_2,\dots,y_n\mid y_1)=\Big(\tfrac1{\sqrt{2\pi\sigma_\varepsilon^2}}\Big)^{n-1}\exp\Big\{-\tfrac1{2\sigma_\varepsilon^2}\sum_{t=2}^n\big(y_t-\mu-\phi(y_{t-1}-\mu)\big)^2\Big\}.$$
+  <p>In other words, the initial values $\hat\mu$, $\hat\phi$ are those <b>minimising</b></p>
+  $$\sum_{t=2}^n\big[y_t-\mu-\phi(y_{t-1}-\mu)\big]^2,$$
+  <p>a sort of <b>least-squares estimators</b>. For large $n$ the first observation hardly matters, and the two estimates are very close.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="wx">
+  <div class="bar"><span class="n">Q1(e)</span><span class="pill r">●●●</span><span class="tag">time series exercises · an open question</span>Conditional MLE of an AR(1) step by step</div>
+  <div class="prob">$r_t=\phi r_{t-1}+\varepsilon_t$ with $\varepsilon_t$ i.i.d. $N(0,\sigma^2)$. Derive step by step the MLEs of $\phi$ and $\sigma^2$ from a sample $r_1,\dots,r_n$, conditional on the starting point $r_1$.</div>
+  <details open><summary>Solution</summary><div class="sol">
+  <ol class="steps">
+    <li><b>Conditional densities.</b> Conditioning on $r_1$, $r_t\mid r_{t-1}\sim N(\phi r_{t-1},\sigma^2)$ for $t=2,\dots,n$, and the joint density is their product (Markov property).</li>
+    <li><b>Log-likelihood</b> ($n-1$ terms):
+    $$\ell(\phi,\sigma^2)=-\frac{n-1}2\log(2\pi)-\frac{n-1}2\log\sigma^2-\frac1{2\sigma^2}\sum_{t=2}^n(r_t-\phi r_{t-1})^2.$$</li>
+    <li><b>FOC in $\phi$</b> (for fixed $\sigma^2$):
+    $$\frac{\partial\ell}{\partial\phi}=-\frac1{2\sigma^2}\sum_{t=2}^n2(r_t-\phi r_{t-1})(-r_{t-1})=0\ \Rightarrow\ \sum r_tr_{t-1}=\phi\sum r_{t-1}^2\ \Rightarrow\ \boxed{\hat\phi=\frac{\sum_{t=2}^nr_tr_{t-1}}{\sum_{t=2}^nr_{t-1}^2}}$$
+    This is the OLS slope of $r_t$ on $r_{t-1}$ without intercept. SOC: $\partial^2\ell/\partial\phi^2=-\sum r_{t-1}^2/\sigma^2&lt;0$ ✓.</li>
+    <li><b>FOC in $\sigma^2$</b>, plugging in $\hat\phi$:
+    $$\frac{\partial\ell}{\partial\sigma^2}=-\frac{n-1}{2\sigma^2}+\frac1{2\sigma^4}\sum_{t=2}^n(r_t-\hat\phi r_{t-1})^2=0\ \Rightarrow\ \boxed{\hat\sigma^2=\frac1{n-1}\sum_{t=2}^n(r_t-\hat\phi r_{t-1})^2}$$
+    the average squared residual, exactly like $\hat\sigma^2$ for $N(\mu,\sigma^2)$ in module 34, with $n-1$ observations.</li>
+  </ol>
+  </div></details>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">INTERACTIVE</span> Fit an AR(1), then look at what it left behind<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="ctrl">
+    <label>true model <select id="fit_m"><option value="ar1" selected>AR(1)</option><option value="ar2">AR(2)</option></select></label>
+    <label>$\phi_1$ <input type="range" id="fit_a" min="-0.9" max="0.95" step="0.01" value="0.6"> <span class="val" id="fit_a_v">0.60</span></label>
+    <label>$\phi_2$ (AR(2) only) <input type="range" id="fit_b" min="-0.6" max="0.6" step="0.01" value="0.3"> <span class="val" id="fit_b_v">0.30</span></label>
+    <label>$n$ <input type="range" id="fit_n" min="60" max="1000" step="10" value="300"> <span class="val" id="fit_n_v">300</span></label>
+  </div>
+  <div class="ctrl"><span class="btns">
+    <button onclick="fitNew()">new sample</button>
+    <button onclick="fitSet('ar1', 0.6, 0.3)">AR(1), φ = 0.6: model right</button>
+    <button onclick="fitSet('ar2', 0.4, 0.4)">AR(2), φ₁ = φ₂ = 0.4: model wrong</button>
+  </span></div>
+  <div class="grid2" style="align-items:start">
+  <figure style="margin:0"><svg id="fitsvg" viewBox="0 0 360 200"></svg><figcaption>Each dot is a pair $(y_{t-1},y_t)$, true $\mu=2$. The line is the least-squares fit $\hat\beta_0+\hat\phi\,y_{t-1}$, the conditional MLE.</figcaption></figure>
+  <figure style="margin:0"><svg id="fitacf" viewBox="0 0 360 200"></svg><figcaption>Sample ACF of the residuals $\hat\varepsilon_t$ with $\pm1.96/\sqrt n$; Ljung–Box with $K=10$ and $K-1=9$ df.</figcaption></figure>
+  </div>
+  <div class="readout" id="fitread" style="margin-top:8px"></div>
+  <p style="margin-top:10px"><b>Try this.</b> With the true AR(1), $\hat\phi$ lands near 0.6, the residual ACF is flat and Ljung–Box does not reject. Switch to "AR(2), model wrong": the AR(1) fit still gives a nice-looking line (with $\hat\phi$ near $\rho(1)=\phi_1/(1-\phi_2)$, not near $\phi_1$), but the residuals keep autocorrelation at lags 1–2 and Ljung–Box rejects. The scatter plot cannot tell you the model is wrong; the residuals can.</p>
+  </div>
+</div>
+</section>

@@ -1,0 +1,111 @@
+<!-- ============ 39 TIME SERIES AND STATIONARITY ============ -->
+<section id="s39">
+<div class="sec-head"><span class="num">39</span><h2>Time series &amp; stationarity</h2><span class="sub">lecture 10, p.14 · lecture 11, p.1 · Ruppert &amp; Matteson, ch. 12</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Observations that remember the past<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Up to module 38 every sample was <b>i.i.d.</b>: $X_1,\dots,X_n$ drawn independently from the same population, so the order of the data did not matter. Financial data are not like that. Today's return, volatility or inflation rate is related to yesterday's, so the <b>order matters</b> and the observations are <b>dependent</b>. The last block of the course (lectures 10–12) builds models for this dependence.</p>
+  <p>The problem is that we only see <b>one path</b> of the process. There is one history of the S&amp;P 500, not a thousand. To learn anything from one path we need the process to "repeat itself over time" in a statistical sense. That assumption is <b>stationarity</b>, and it is the starting point of everything that follows.</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>The definitions of strict and weak stationarity, the autocovariance $\gamma(h)$ and the autocorrelation $\rho(h)=\gamma(h)/\gamma(0)$. Being able to check the three conditions of weak stationarity for a given model, which is how modules 41–45 decide whether AR, MA and ARMA processes are stationary.</div>
+  <p class="muted">Book: Ruppert and Matteson, <i>Statistics and Data Analysis for Financial Engineering</i>, chapter 12 (the lecture's reference; available online).</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 10</span> Time series and stochastic process (p.14)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>A <b>time series</b> is a sequence of observations with a <b>time order</b>: $y_1,y_2,\dots,y_n$.</p>
+  <p>It is the sample counterpart of a <b>stochastic process</b>, a sequence of random variables $Y_1,Y_2,\dots$ (one random variable per date). The observed series is <b>one realisation</b> of the process, just as an observed number $x$ is one realisation of a random variable $X$.</p>
+  <table class="formula-table">
+    <tr><th></th><th>i.i.d. sample (modules 27–38)</th><th>time series</th></tr>
+    <tr><td>random object</td><td>$X_1,\dots,X_n$ independent</td><td>$Y_1,Y_2,\dots$ dependent</td></tr>
+    <tr><td>order of the data</td><td>irrelevant</td><td>essential</td></tr>
+    <tr><td>repetition comes from</td><td>many independent draws</td><td>the same process over time</td></tr>
+    <tr><td>needed assumption</td><td>identically distributed</td><td><b>stationarity</b></td></tr>
+  </table>
+  </div>
+  <div>
+  <p>We usually give the process a <b>distributional invariance property</b>: <b>stationarity</b>.</p>
+  <p><b>Strict stationarity.</b> A process is strictly stationary if, for every $m$ and every shift $h$, the distributions of</p>
+  $$(Y_1,Y_2,\dots,Y_m)\quad\text{and}\quad(Y_{1+h},Y_{2+h},\dots,Y_{m+h})$$
+  <p>are the same. In other words, the distribution is <b>invariant to the time origin</b>: any window of the process looks the same, wherever you put it.</p>
+  <p>This is a strong requirement (it concerns the entire joint distribution). In practice we use a weaker one, which only involves the first two moments.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 10–11</span> Weak stationarity, autocovariance and autocorrelation (L10 p.14, L11 p.1)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>A process is <b>weakly stationary</b> if</p>
+  <ul>
+    <li>$\mathbb E(Y_t)=\mu$, constant for all $t$;</li>
+    <li>$\mathbb V(Y_t)=\sigma^2$, constant for all $t$;</li>
+    <li>$\text{Cov}(Y_t,Y_s)=\gamma(|t-s|)$: the covariance depends <b>only on the lag</b> (the distance) $h=|t-s|$, not on the dates themselves.</li>
+  </ul>
+  <p>$\gamma$ is the <b>autocovariance function</b>: $\gamma(h)=\text{Cov}(Y_t,Y_{t+h})$.</p>
+  <p>$\rho$ is the <b>autocorrelation function</b> (ACF):</p>
+  $$\boxed{\;\rho(h)=\frac{\gamma(h)}{\sigma^2}=\frac{\gamma(h)}{\gamma(0)}\;}$$
+  <p>since $\gamma(0)=\text{Cov}(Y_t,Y_t)=\mathbb V(Y_t)=\sigma^2$.</p>
+  </div>
+  <div>
+  <p><b>Properties</b> that follow directly:</p>
+  <ul>
+    <li>$\rho(0)=1$, and $|\rho(h)|\le1$ (it is a correlation);</li>
+    <li>$\gamma(h)=\gamma(-h)$: only $|t-s|$ matters, so the ACF is symmetric and we plot it for $h=1,2,\dots$;</li>
+    <li>$\rho(h)$ does not depend on the units of $Y$, $\gamma(h)$ does.</li>
+  </ul>
+  <div class="note"><div class="t">Strict vs weak</div>Strictly stationary with finite variance ⇒ weakly stationary. The converse is false in general (two moments do not pin down a whole distribution), but it holds for <b>Gaussian</b> processes, whose distribution is fixed by means and covariances.</div>
+  <div class="note warn"><div class="t">Typical trap</div>"Weakly stationary" does <b>not</b> mean "independent" or "constant". A stationary series moves up and down all the time; what stays fixed over time is the <i>distribution</i> of those movements (level, spread, dependence at each lag).</div>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="grid2">
+<div class="ex">
+  <div class="bar">EXAMPLE · prices versus returns</div>
+  <div class="body">
+  <p>Is the daily price $P_t$ of a stock weakly stationary? And the daily log return $r_t=\ln P_t-\ln P_{t-1}$?</p>
+  <ol class="steps">
+    <li><b>Prices.</b> Prices wander and do not come back to a fixed level: their mean and variance change over time (module 42 shows that a random walk has $\mathbb V(Y_t)=\mathbb V(Y_0)+t\sigma^2$). Not stationary.</li>
+    <li><b>Returns.</b> They fluctuate around a roughly constant level with a roughly constant spread, and their autocorrelations are small and stable. Weak stationarity is a reasonable working assumption.</li>
+    <li>This is why time-series models in finance are usually fitted to <b>returns</b> (or to differences, module 45), not to prices.</li>
+  </ol>
+  </div>
+</div>
+<div class="ex">
+  <div class="bar">EXAMPLE · checking the three conditions</div>
+  <div class="body">
+  <p>Let $\varepsilon_t$ be i.i.d. with mean 0 and variance 1. Which of these processes is weakly stationary? (a) $Y_t=\varepsilon_t$. (b) $Y_t=t+\varepsilon_t$. (c) $Y_t=\sqrt t\,\varepsilon_t$. (d) $Y_t=\varepsilon_t+0.5\varepsilon_{t-1}$.</p>
+  <ol class="steps">
+    <li><b>(a)</b> $\mathbb E=0$, $\mathbb V=1$, $\text{Cov}(Y_t,Y_s)=0$ for $t\ne s$: <b>stationary</b> (white noise, module 40).</li>
+    <li><b>(b)</b> $\mathbb E(Y_t)=t$ depends on $t$: <b>not</b> stationary (trend).</li>
+    <li><b>(c)</b> $\mathbb E=0$ but $\mathbb V(Y_t)=t$ grows: <b>not</b> stationary.</li>
+    <li><b>(d)</b> $\mathbb E=0$, $\mathbb V=1+0.25=1.25$, $\gamma(1)=0.5$, $\gamma(h)=0$ for $h\ge2$; nothing depends on $t$: <b>stationary</b> (an MA(1), module 44).</li>
+  </ol>
+  </div>
+</div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill g">MAP</span> Where the time-series block goes<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <table class="formula-table">
+    <tr><th>module</th><th>model</th><th>key fact</th></tr>
+    <tr><td>40</td><td>white noise; sample ACF; Ljung–Box</td><td>$\rho(h)=0$ for all $h\neq0$; how to test it</td></tr>
+    <tr><td>41</td><td>AR(1): $Y_t-\mu=\phi(Y_{t-1}-\mu)+\varepsilon_t$</td><td>stationary iff $|\phi|&lt;1$; $\rho(h)=\phi^h$</td></tr>
+    <tr><td>42</td><td>random walk, explosive AR(1)</td><td>$\mathbb V(Y_t)$ grows with $t$</td></tr>
+    <tr><td>43</td><td>estimating AR(1)</td><td>conditional MLE = least squares; residual check</td></tr>
+    <tr><td>44</td><td>AR($p$), MA(1), MA($q$)</td><td>MA($q$): $\rho(h)=0$ for $h&gt;q$</td></tr>
+    <tr><td>45</td><td>ARMA, ARIMA, unit roots</td><td>roots outside the unit circle; difference until stationary</td></tr>
+  </table>
+  </div>
+</div>
+</section>

@@ -1,0 +1,110 @@
+<!-- ============ 42 RANDOM WALK AND EXPLOSIVE AR(1) ============ -->
+<section id="s42">
+<div class="sec-head"><span class="num">42</span><h2>Random walk &amp; explosive AR(1)</h2><span class="sub">lecture 11, pp.8–9</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> What happens when $|\phi|\ge1$<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>Module 41 needed $|\phi|&lt;1$. Here we see what goes wrong otherwise. At $\phi=1$ the AR(1) becomes a <b>random walk</b>: every shock stays in the process forever, the variance grows linearly with time, and the process never comes back to a fixed level. This is the classic model for <b>(log) prices</b>. For $|\phi|&gt;1$ the process <b>explodes</b>.</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>Write the random walk as $Y_t=Y_0+\sum_{k=1}^t\varepsilon_k$; compute $\mathbb E(Y_t)$, $\mathbb V(Y_t)$, $\gamma$; explain why each violates weak stationarity; and know that differencing a random walk gives back white noise (module 45).</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> $\phi=1$: the random walk (pp.8–9)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>If $|\phi|\ge1$ the process is non-stationary. With $\phi=1$ in $Y_t-\mu=\phi(Y_{t-1}-\mu)+\varepsilon_t$ the $\mu$'s cancel:</p>
+  $$\boxed{\;Y_t=Y_{t-1}+\varepsilon_t\;}\quad\text{(random walk)}$$
+  <p>By repeated substitution:</p>
+  $$\begin{aligned}Y_t&amp;=(Y_{t-2}+\varepsilon_{t-1})+\varepsilon_t=Y_{t-3}+\varepsilon_{t-2}+\varepsilon_{t-1}+\varepsilon_t\\&amp;=\dots=Y_0+\varepsilon_1+\varepsilon_2+\dots+\varepsilon_t=Y_0+\sum_{k=1}^t\varepsilon_k.\end{aligned}$$
+  <p>Compare with the MA(∞) form of AR(1): there the old shocks were damped by $\phi^h$; here every shock has weight 1, <b>forever</b>.</p>
+  </div>
+  <div>
+  <p><b>Mean.</b></p>
+  $$\mathbb E(Y_t)=\mathbb E\Big(Y_0+\sum_{k=1}^t\varepsilon_k\Big)=\mathbb E(Y_0)+0=\mathbb E(Y_0).$$
+  <p>Constant, but we <b>never forget the starting point</b>.</p>
+  <p><b>Variance.</b></p>
+  $$\mathbb V(Y_t)=\mathbb V(Y_0)+\sum_{k=1}^t\mathbb V(\varepsilon_k)=\mathbb V(Y_0)+t\,\sigma_\varepsilon^2\ \xrightarrow{t\to\infty}\ +\infty.$$
+  <p><b>Depends on $t$</b>, against weak stationarity. ⇒ the random walk wanders, with excursions that could never come back. Given the start, $\mathbb V(Y_t\mid Y_0)=t\,\sigma_\varepsilon^2$: the spread grows like $\sqrt t$.</p>
+  <p><b>Autocovariance.</b> The shocks $\varepsilon_{t+1},\dots,\varepsilon_{t+h}$ are not present in $Y_t$, so they drop out:</p>
+  $$\gamma(t,t+h)=\text{Cov}\Big(Y_0+\sum_{k=1}^t\varepsilon_k,\ Y_0+\sum_{k=1}^{t+h}\varepsilon_k\Big)=\mathbb V(Y_0)+t\,\sigma_\varepsilon^2.$$
+  <p>Again dependent on $t$, not only on the lag $h$.</p>
+  </div>
+  </div>
+  <div class="note"><div class="t">Why the sample ACF of a random walk decays so slowly</div>Given $Y_0$, $\text{Corr}(Y_t,Y_{t+h})=\dfrac{t\sigma_\varepsilon^2}{\sqrt{t\sigma_\varepsilon^2\,(t+h)\sigma_\varepsilon^2}}=\sqrt{\dfrac t{t+h}}$, which is close to 1 for $t$ large. In R, <code>acf()</code> of a price series shows bars near 1 that decline almost linearly: the signature of a unit root, and a hint to difference the series (module 45).</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> $|\phi|&gt;1$: exploding behaviour (p.9)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>With $|\phi|&gt;1$, repeated substitution gives</p>
+  $$Y_t-\mu=\phi^t(Y_0-\mu)+\sum_{k=0}^{t-1}\phi^k\varepsilon_{t-k},$$
+  <p>and now $|\phi|^t\to\infty$: the influence of the starting point and of old shocks is <b>amplified</b>, not damped. The process explodes (oscillating in sign if $\phi&lt;-1$).</p>
+  </div>
+  <div>
+  <table class="formula-table">
+    <tr><th>$\phi$</th><th>behaviour</th><th>old shocks</th></tr>
+    <tr><td>$|\phi|&lt;1$</td><td>stationary, mean-reverting</td><td>fade like $\phi^h$</td></tr>
+    <tr><td>$\phi=1$</td><td>random walk (unit root)</td><td>stay forever</td></tr>
+    <tr><td>$|\phi|&gt;1$</td><td>explosive</td><td>grow like $\phi^h$</td></tr>
+  </table>
+  <p class="muted">Explosive models are rarely useful for financial data; the practical question is whether $\phi&lt;1$ or $\phi=1$, which is what unit-root tests decide (module 45).</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">INTERACTIVE</span> Twenty paths from the same start: stationary, random walk, explosive<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="ctrl">
+    <label>$\phi$ <input type="range" id="rw_phi" min="0.5" max="1.03" step="0.005" value="1"> <span class="val" id="rw_phi_v">1.000</span></label>
+    <label>steps $T$ <input type="range" id="rw_T" min="50" max="400" step="10" value="200"> <span class="val" id="rw_T_v">200</span></label>
+  </div>
+  <div class="ctrl"><span class="btns">
+    <button onclick="rwNew()">new paths</button>
+    <button onclick="rwSet(0.8)">φ = 0.8</button>
+    <button onclick="rwSet(0.98)">φ = 0.98</button>
+    <button onclick="rwSet(1)">φ = 1 (random walk)</button>
+    <button onclick="rwSet(1.02)">φ = 1.02 (explosive)</button>
+  </span></div>
+  <div class="grid2" style="align-items:start">
+  <figure style="margin:0"><svg id="rwsvg" viewBox="0 0 360 240"></svg><figcaption>Twenty paths, all starting at $Y_0=0$ with $\mu=0$, $\sigma_\varepsilon=1$. Dashed: $\pm1.96\sqrt{\mathbb V(Y_t\mid Y_0)}$, the band that should hold 95% of paths at each date.</figcaption></figure>
+  <div>
+  <div class="readout" id="rwread"></div>
+  <p style="margin-top:10px"><b>Try this.</b> At $\phi=0.8$ the band quickly flattens at $\pm1.96\sigma_Y$: the process has reached its stationary distribution. At $\phi=1$ the band keeps opening like $\sqrt t$; it never settles. $\phi=0.98$ is the tricky one: it is stationary, but over 200 steps it looks almost like a random walk, which is why unit-root tests have low power. At $\phi=1.02$ the paths take off.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="grid2">
+<div class="ex">
+  <div class="bar">EXAMPLE · random-walk variance</div>
+  <div class="body">
+  <p>A log price follows $Y_t=Y_{t-1}+\varepsilon_t$ with $\sigma_\varepsilon=1\%$ per day and $Y_0$ known. Find the standard deviation of $Y_{250}$ given $Y_0$, and $\text{Corr}(Y_{100},Y_{200}\mid Y_0)$.</p>
+  <ol class="steps">
+    <li>$\mathbb V(Y_{250}\mid Y_0)=250\cdot(0.01)^2=0.025$, so the s.d. is $\sqrt{0.025}=15.8\%$: the "square root of time" rule.</li>
+    <li>$\text{Cov}(Y_{100},Y_{200}\mid Y_0)=100\,\sigma_\varepsilon^2$, so $\text{Corr}=\frac{100}{\sqrt{100\cdot200}}=\sqrt{0.5}=0.71$.</li>
+  </ol>
+  </div>
+</div>
+<div class="ex">
+  <div class="bar">EXAMPLE · differencing a random walk</div>
+  <div class="body">
+  <p>Show that $\Delta Y_t=Y_t-Y_{t-1}$ is stationary when $Y_t$ is a random walk.</p>
+  <ol class="steps">
+    <li>$\Delta Y_t=Y_t-Y_{t-1}=\varepsilon_t$.</li>
+    <li>$\varepsilon_t$ is $\text{WN}(0,\sigma_\varepsilon^2)$: constant mean, constant variance, no autocorrelation. Stationary.</li>
+    <li>So prices (random walk) are not stationary but returns (their differences) are. A random walk is "integrated of order 1", I(1): see ARIMA in module 45.</li>
+  </ol>
+  <div class="note fin"><div class="t">R corner</div><code>y &lt;- cumsum(rnorm(500))</code> — a random walk<br><code>acf(y)</code> — bars near 1, slowly decaying<br><code>acf(diff(y))</code> — white noise again</div>
+  </div>
+</div>
+</div>
+</section>

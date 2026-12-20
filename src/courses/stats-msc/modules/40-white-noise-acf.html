@@ -1,0 +1,147 @@
+<!-- ============ 40 WHITE NOISE, SAMPLE ACF, LJUNG-BOX ============ -->
+<section id="s40">
+<div class="sec-head"><span class="num">40</span><h2>White noise, sample ACF &amp; Ljung–Box</h2><span class="sub">lecture 11, pp.1–3</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> The process with nothing to predict<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p><b>White noise</b> is the simplest stationary process: constant mean, constant variance and <b>no correlation at any lag</b>. It is the building block of every model in this block (AR, MA and ARMA are all built by combining white-noise shocks $\varepsilon_t$), and it is also what the <b>residuals</b> of a good model should look like.</p>
+  <p>So we need a way to check, from data, whether a series looks like white noise. We estimate the autocorrelations with the <b>sample ACF</b> $\hat\rho(h)$ and test whether they are zero. Testing one lag at a time runs into the multiple-testing problem; the <b>Ljung–Box test</b> tests all lags $1,\dots,K$ at once.</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>The definition of weak and i.i.d. white noise and the implication between them; the formulas for $\hat\gamma(h)$ and $\hat\rho(h)$; the Ljung–Box statistic, its $\chi^2_K$ null distribution and the rejection rule; <code>acf()</code> and <code>Box.test()</code> in R.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> White noise (p.1)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>$Y_1,Y_2,\dots$ is a <b>weak white noise</b> with mean $\mu$ and variance $\sigma^2$, written $\text{WN}(\mu,\sigma^2)$, if</p>
+  <ul>
+    <li>$\mathbb E(Y_t)=\mu$;</li>
+    <li>$\mathbb V(Y_t)=\sigma^2$;</li>
+    <li>$\text{Cov}(Y_t,Y_s)=0$ for all $t\neq s$.</li>
+  </ul>
+  <p>Hence</p>
+  $$\gamma(0)=\sigma^2,\quad\gamma(h)=0\ \ \forall h\neq0;\qquad\rho(0)=1,\quad\rho(h)=0\ \ \forall h\neq0.$$
+  <p>If $Y_1,Y_2,\dots$ is an <b>i.i.d.</b> process, we call it <b>i.i.d. white noise</b>.</p>
+  $$\text{i.i.d. WN}\ \Rightarrow\ \text{weak WN},\qquad\text{weak WN}\ \not\Rightarrow\ \text{i.i.d. WN}.$$
+  </div>
+  <div>
+  <p><b>Why the arrow goes only one way.</b> Zero correlation only rules out <i>linear</i> dependence. A counterexample: with $Z_t$ i.i.d. $N(0,1)$, let $Y_t=Z_tZ_{t-1}$. Then $\mathbb E(Y_t)=0$, $\mathbb V(Y_t)=\mathbb E(Z_t^2)\mathbb E(Z_{t-1}^2)=1$ and</p>
+  $$\text{Cov}(Y_t,Y_{t-1})=\mathbb E(Z_tZ_{t-1}^2Z_{t-2})=\mathbb E(Z_t)\,\mathbb E(Z_{t-1}^2)\,\mathbb E(Z_{t-2})=0,$$
+  <p>so it is a weak WN. But $Y_t$ and $Y_{t-1}$ share $Z_{t-1}$: a large $|Y_{t-1}|$ makes a large $|Y_t|$ more likely. Not independent. (Returns behave like this: uncorrelated, but volatility clusters.) Try it in the figure below.</p>
+  <p><b>Prediction.</b> Because of the lack of dependence, past values of a WN provide no information on the future. If $Y_t$ is i.i.d. $\text{WN}(\mu,\sigma^2)$,</p>
+  $$\mathbb E\big[Y_{t+h}\mid Y_1,\dots,Y_t\big]=\mathbb E[Y_{t+h}]=\mu\qquad\forall h\ge1.$$
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Estimating the parameters of a stationary process (p.2)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>Stationarity lets us average <b>over time</b> instead of over repeated samples:</p>
+  <ul>
+    <li>$\mu$ is estimated by $\bar Y=\frac1n\sum_{t=1}^nY_t$;</li>
+    <li>$\sigma^2$ is estimated by $S^2=\frac1{n-1}\sum_{t=1}^n(Y_t-\bar Y)^2$;</li>
+    <li>$\gamma(h)$ is estimated by the <b>sample autocovariance function</b></li>
+  </ul>
+  $$\hat\gamma(h)=\frac1n\sum_{t=1}^{n-h}(Y_t-\bar Y)(Y_{t+h}-\bar Y)=\frac1n\sum_{t=h+1}^{n}(Y_t-\bar Y)(Y_{t-h}-\bar Y)$$
+  <p class="muted">(variants divide by $n-h$, the number of products, instead of $n$; R's <code>acf()</code> divides by $n$).</p>
+  <p>⇒ the <b>sample autocorrelation function</b> (sample ACF):</p>
+  $$\boxed{\;\hat\rho(h)=\frac{\hat\gamma(h)}{\hat\gamma(0)}\;}$$
+  </div>
+  <div>
+  <p><b>Is the ACF zero?</b> We check for "big" values of $\hat\rho(h)$ at a given $h$, at level $\alpha=0.05$ (the probability of a type I error, $P(\text{reject }H_0\mid H_0\text{ true})$). Under white noise, $\hat\rho(h)\approx N(0,1/n)$ for large $n$, so the test bounds are</p>
+  $$\pm\frac{1.96}{\sqrt n},$$
+  <p>the dashed lines R draws on an <code>acf()</code> plot.</p>
+  <p><b>Multiple testing.</b> With many lags we have a problem: each test has a 5% chance of a false alarm, so over 20 lags we expect one bar outside the bounds <i>even for pure white noise</i>. If the lags were independent tests, $P(\text{at least one false alarm})=1-0.95^{20}\approx0.64$.</p>
+  <p>⇒ <b>simultaneous test</b>, for a maximum lag $K$:</p>
+  $$H_0:\rho(1)=\rho(2)=\dots=\rho(K)=0\qquad H_1:\rho(h)\neq0\text{ at some }h=1,\dots,K.$$
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> The Ljung–Box test (pp.2–3)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>Test statistic:</p>
+  $$\boxed{\;Q=n(n+2)\sum_{h=1}^{K}\frac{\hat\rho(h)^2}{n-h}\;}$$
+  <p>When $n\to\infty$, under $H_0$,</p>
+  $$Q\ \big|_{H_0}\ \sim\ \chi^2_K\quad\text{(approximately)}.$$
+  <p><b>Reject $H_0$</b> if the realised value of $Q$ is larger than the cut-off <code>qchisq(1-α, K)</code>; equivalently if the p-value <code>1 - pchisq(Q, K)</code> is below $\alpha$.</p>
+  <p>Squaring the $\hat\rho(h)$ means positive and negative autocorrelations both push $Q$ up. Large $Q$ = evidence of some autocorrelation somewhere in lags $1,\dots,K$.</p>
+  </div>
+  <div>
+  <figure style="margin:0"><svg viewBox="0 0 300 150">
+    <path d="M 20 130 L 290 130" stroke="var(--border2)"/>
+    <path d="M 20 130 C 50 130 60 30 95 30 C 130 30 160 110 200 122 C 240 128 270 129 290 130" fill="none" stroke="var(--blue)" stroke-width="1.6"/>
+    <path d="M 200 122 C 240 128 270 129 290 130 L 290 130 L 200 130 Z" fill="var(--redbg)" stroke="none"/>
+    <line x1="200" y1="20" x2="200" y2="138" stroke="var(--red)" stroke-dasharray="3 3"/>
+    <text x="110" y="70" class="svgtxt b">χ²_K</text>
+    <text x="242" y="115" class="svgtxt r">α</text>
+    <text x="100" y="146" class="svgtxt" text-anchor="middle">accept H₀</text>
+    <text x="250" y="146" class="svgtxt r" text-anchor="middle">reject H₀</text>
+    <text x="204" y="28" class="svgtxt r">cut-off = qchisq(1−α, K)</text>
+  </svg><figcaption>Lecture 11, p.3: the null distribution of $Q$ and the rejection region.</figcaption></figure>
+  <p>Even with weak stationarity we would have to estimate $\rho(1),\rho(2),\dots$, potentially an <b>infinite number of parameters</b>. ⇒ we need a more <b>parsimonious model</b>, one in which a few parameters generate the whole ACF. ⇒ the ARIMA family, starting with AR(1) in module 41.</p>
+  </div>
+  </div>
+  <div class="note fin"><div class="t">R corner</div><code>y &lt;- rnorm(200)</code> — i.i.d. Gaussian white noise<br><code>acf(y)</code> — sample ACF with the ±1.96/√n bounds; <code>acf(y, plot = FALSE)$acf</code> for the numbers<br><code>Box.test(y, lag = 10, type = "Ljung-Box")</code> — prints <code>X-squared</code> ($Q$), <code>df</code> ($K$) and the p-value<br>For residuals of a fitted model, add <code>fitdf</code> = number of estimated AR+MA coefficients (module 43).</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">INTERACTIVE</span> Is it white noise? Sample ACF, test bounds and Ljung–Box<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="ctrl">
+    <label>process <select id="tw_p"><option value="iid" selected>i.i.d. N(0,1) white noise</option><option value="weak">weak WN, not i.i.d.: Z_t·Z_{t−1}</option><option value="ar">hidden dependence: AR(1), φ = 0.2</option></select></label>
+    <label>$n$ <input type="range" id="tw_n" min="50" max="1000" step="10" value="200"> <span class="val" id="tw_n_v">200</span></label>
+    <label>max lag $K$ <input type="range" id="tw_K" min="5" max="30" step="1" value="20"> <span class="val" id="tw_K_v">20</span></label>
+  </div>
+  <div class="ctrl"><span class="btns">
+    <button onclick="twNew()">new sample</button>
+    <button onclick="twMany()">repeat 1,000 times</button>
+    <button onclick="twSquares()">ACF of the squares</button>
+  </span></div>
+  <div class="grid2" style="align-items:start">
+  <figure style="margin:0"><svg id="twsvg" viewBox="0 0 360 260"></svg><figcaption>Top: the simulated series. Bottom: the sample ACF $\hat\rho(1),\dots,\hat\rho(K)$; dashed lines are $\pm1.96/\sqrt n$, red bars fall outside them.</figcaption></figure>
+  <div>
+  <div class="readout" id="twread"></div>
+  <p style="margin-top:10px"><b>Try this.</b> With i.i.d. noise and $K=20$, press "repeat 1,000 times": in roughly 6 samples out of 10 at least one bar escapes the bounds, while Ljung–Box rejects only about 5% of the time. That is the multiple-testing problem, and why the lecture moves to a simultaneous test. Then switch to the AR(1) with $\phi=0.2$: at $n=50$ the dependence is hard to see, at $n=1000$ Ljung–Box catches it almost always. Finally pick "weak WN, not i.i.d.": the ACF of $Y_t$ looks like white noise, but "ACF of the squares" shows a clear spike at lag 1. Uncorrelated is not independent.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="grid2">
+<div class="ex">
+  <div class="bar">EXAMPLE · Ljung–Box by hand</div>
+  <div class="body">
+  <p>A series of $n=100$ returns has $\hat\rho(1)=0.15$, $\hat\rho(2)=-0.10$, $\hat\rho(3)=0.05$. Test $H_0:\rho(1)=\rho(2)=\rho(3)=0$ at 5%.</p>
+  <ol class="steps">
+    <li>$Q=100\cdot102\left(\frac{0.15^2}{99}+\frac{0.10^2}{98}+\frac{0.05^2}{97}\right)=10200\,(0.000227+0.000102+0.0000258)=3.62$.</li>
+    <li>Cut-off: <code>qchisq(0.95, 3)</code> $=7.81$. $3.62&lt;7.81$ ⇒ do <b>not</b> reject: no evidence of autocorrelation up to lag 3.</li>
+    <li>For comparison, the single-lag bound is $1.96/\sqrt{100}=0.196$, and all three $|\hat\rho(h)|$ are inside it. Both approaches agree here.</li>
+  </ol>
+  </div>
+</div>
+<div class="ex">
+  <div class="bar">EXAMPLE · reading Box.test output</div>
+  <div class="body">
+  <p><code>Box.test(r, lag = 10, type = "Ljung-Box")</code> prints <code>X-squared = 25.3, df = 10, p-value = 0.0048</code>. Interpret.</p>
+  <ol class="steps">
+    <li>$Q=25.3$ compared with $\chi^2_{10}$; cut-off at 5% is <code>qchisq(0.95, 10)</code> $=18.31$.</li>
+    <li>$25.3&gt;18.31$, equivalently p-value $0.0048&lt;0.05$ ⇒ <b>reject</b> $H_0$.</li>
+    <li>The series is <b>not</b> white noise: at least one of $\rho(1),\dots,\rho(10)$ is non-zero. Past values carry information: a candidate for an AR or MA model.</li>
+  </ol>
+  </div>
+</div>
+</div>
+</section>
