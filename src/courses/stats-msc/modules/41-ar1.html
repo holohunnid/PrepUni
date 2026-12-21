@@ -1,0 +1,189 @@
+<!-- ============ 41 THE AR(1) MODEL ============ -->
+<section id="s41">
+<div class="sec-head"><span class="num">41</span><h2>The AR(1) model</h2><span class="sub">lecture 11, pp.3–7 · time series exercises, Q1(a)–(d)</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Today = a fraction of yesterday + a new shock<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>The <b>autoregressive model of order 1</b> says that today's deviation from the mean is a fraction $\phi$ of yesterday's deviation, plus a fresh white-noise shock. One parameter, $\phi$, generates the whole autocorrelation function: $\rho(h)=\phi^h$. That is the parsimony module 40 asked for.</p>
+  <p>Everything in this module comes from two tricks: <b>take expectations / variances of both sides and use stationarity</b> (the same value appears on the left and on the right), and <b>repeated substitution</b> (replace $Y_{t-1}$ with its own equation again and again).</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>The definition; why $|\phi|&lt;1$ is needed; derive $\mathbb E(Y_t)=\mu$, $\mathbb V(Y_t)=\frac{\sigma_\varepsilon^2}{1-\phi^2}$, $\gamma(h)=\phi^h\frac{\sigma_\varepsilon^2}{1-\phi^2}$, $\rho(h)=\phi^h$; the conditional mean and variance; the MA(∞) form; and the difference between the mean $\mu$ and the regression intercept $\beta_0=(1-\phi)\mu$. The mock exam asks exactly these.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Definition (pp.3–4)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p><b>Intuition.</b> $Y_t$ is a weighted average of past values of $Y_t$, plus white noise (error, noise, disturbance).</p>
+  <p>Let $\varepsilon_1,\varepsilon_2,\dots$ be weak $\text{WN}(0,\sigma_\varepsilon^2)$. Then $Y_1,Y_2,\dots$ is an <b>AR(1) process</b> if, for some $\mu$, $\phi$,</p>
+  $$\boxed{\;Y_t-\mu=\phi\,(Y_{t-1}-\mu)+\varepsilon_t\qquad\forall t\;}$$
+  <p>$\mu$ is the <b>unconditional mean</b> (shown below). $\phi(Y_{t-1}-\mu)$ is the <b>memory from the past</b>: $\phi$ controls the strength of the dependence between $Y_t$ and $Y_{t-1}$. $|\phi|$ higher ⇒ higher dependence.</p>
+  <p><b>Extreme case $\phi=0$:</b> $Y_t-\mu=\varepsilon_t$, i.e. $Y_t=\mu+\varepsilon_t$, a $\text{WN}(\mu,\sigma_\varepsilon^2)$. So AR(1) with $\phi=0$ is white noise.</p>
+  </div>
+  <div>
+  <p><b>As a regression.</b> We can re-write the AR(1) model:</p>
+  $$Y_t=\underbrace{(1-\phi)\mu}_{\beta_0}+\underbrace{\phi}_{\beta_1}\,Y_{t-1}+\varepsilon_t$$
+  <p>⇒ an <b>auto-regression</b>: $Y_t$ regressed on its own lag, with regression intercept $\beta_0$ and slope $\beta_1=\phi$.</p>
+  <div class="note warn"><div class="t">Typical trap: intercept ≠ mean</div>If a model is written $Y_t=c+\phi Y_{t-1}+\varepsilon_t$, the mean is <b>not</b> $c$ but
+  $$\mathbb E(Y_t)=\frac{c}{1-\phi}.$$
+  With $c=2$, $\phi=0.6$: $\mathbb E(Y_t)=2/0.4=5$, not 2. The mock exam's open question (e) is built on this (module 45). Always check which form the question uses.</div>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Weak stationarity needs $|\phi|&lt;1$ (p.4)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>Take the variance of both sides, using that $\varepsilon_t$ is uncorrelated with the past ($Y_{t-1}$ depends only on $\varepsilon_{t-1},\varepsilon_{t-2},\dots$):</p>
+  $$\begin{aligned}\mathbb V(Y_t-\mu)&amp;=\mathbb V\big(\phi(Y_{t-1}-\mu)+\varepsilon_t\big)\\&amp;=\mathbb V\big(\phi(Y_{t-1}-\mu)\big)+\mathbb V(\varepsilon_t)\\&amp;=\phi^2\,\mathbb V(Y_{t-1})+\sigma_\varepsilon^2.\end{aligned}$$
+  <p>Under stationarity $\mathbb V(Y_t)=\mathbb V(Y_{t-1})=:\sigma_Y^2$, so</p>
+  $$\sigma_Y^2=\phi^2\sigma_Y^2+\sigma_\varepsilon^2\ \Rightarrow\ \boxed{\;\sigma_Y^2=\frac{\sigma_\varepsilon^2}{1-\phi^2}\;}$$
+  </div>
+  <div>
+  <p>⇒ we need $\phi^2&lt;1$, i.e. $|\phi|&lt;1$, to have a reasonable (positive, finite) unconditional variance. If $|\phi|\ge1$ the formula gives a negative or infinite variance: the process is not stationary (module 42).</p>
+  <p>Note how the variance of $Y$ is <b>larger</b> than the variance of the shocks: $\sigma_Y^2\ge\sigma_\varepsilon^2$, and it explodes as $|\phi|\to1$. With $\phi=0.9$, $\sigma_Y^2=\sigma_\varepsilon^2/0.19\approx5.3\,\sigma_\varepsilon^2$: shocks accumulate.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> The MA(∞) representation (p.5)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>Say we have $|\phi|&lt;1$. By <b>repeated substitution</b> of $Y_{t-1}-\mu=\phi(Y_{t-2}-\mu)+\varepsilon_{t-1}$:</p>
+  $$\begin{aligned}Y_t&amp;=\mu+\phi(Y_{t-1}-\mu)+\varepsilon_t\\
+  &amp;=\mu+\phi\big[\phi(Y_{t-2}-\mu)+\varepsilon_{t-1}\big]+\varepsilon_t\\
+  &amp;=\mu+\phi^2(Y_{t-2}-\mu)+\phi\varepsilon_{t-1}+\varepsilon_t\\
+  &amp;=\mu+\phi^3(Y_{t-3}-\mu)+\phi^2\varepsilon_{t-2}+\phi\varepsilon_{t-1}+\varepsilon_t\\
+  &amp;=\dots=\mu+\sum_{h=0}^{\infty}\phi^h\varepsilon_{t-h}.\end{aligned}$$
+  </div>
+  <div>
+  <p>This is the <b>infinite moving average representation</b> of AR(1), MA(∞): $Y_t$ is a weighted average of <b>all past white-noise errors</b>, with weights $1,\phi,\phi^2,\dots$ that die out geometrically.</p>
+  <p>Note: with $|\phi|&lt;1$, $\phi^h\to0$ as $h\to\infty$. For instance, if $\phi=0.5$, $\phi^{10}=0.00098$, a negligible effect on $Y_t$. ⇒ we can truncate to a finite number of terms.</p>
+  <p>From it, the moments come out directly:</p>
+  $$\mathbb E(Y_t)=\mu+\sum_{h=0}^\infty\phi^h\underbrace{\mathbb E(\varepsilon_{t-h})}_{=0}=\mu,$$
+  $$\mathbb V(Y_t)=\sum_{h=0}^\infty\phi^{2h}\,\mathbb V(\varepsilon_{t-h})=\sigma_\varepsilon^2\sum_{h=0}^\infty(\phi^2)^h=\frac{\sigma_\varepsilon^2}{1-\phi^2},$$
+  <p>a geometric series. Same answer as before.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Properties of the stationary AR(1) (pp.5–7)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p><b>Mean.</b> $\mathbb E(Y_t)=(1-\phi)\mu+\phi\,\mathbb E(Y_{t-1})+\mathbb E(\varepsilon_t)$. By weak stationarity $\mathbb E(Y_{t-1})=\mathbb E(Y_t)$:</p>
+  $$\mathbb E(Y_t)-\phi\,\mathbb E(Y_t)=(1-\phi)\mu\ \Rightarrow\ \mathbb E(Y_t)=\mu\quad\forall t.$$
+  <p><b>Variance.</b> $\mathbb V(Y_t)=\dfrac{\sigma_\varepsilon^2}{1-\phi^2}$ (above).</p>
+  <p><b>Autocovariance.</b> By repeated substitution up to $t-h$,</p>
+  $$Y_t=\mu+\phi^h(Y_{t-h}-\mu)+\underbrace{\textstyle\sum_{j=0}^{h-1}\phi^j\varepsilon_{t-j}}_{\text{WN after }t-h\text{: zero cov with }Y_{t-h}}$$
+  $$\gamma(h)=\text{Cov}(Y_t,Y_{t-h})=\text{Cov}(\phi^hY_{t-h},Y_{t-h})=\phi^h\,\mathbb V(Y_t)=\phi^h\frac{\sigma_\varepsilon^2}{1-\phi^2}.$$
+  </div>
+  <div>
+  <p><b>Autocorrelation.</b></p>
+  $$\rho(h)=\frac{\gamma(h)}{\gamma(0)}=\frac{\phi^h\,\sigma_\varepsilon^2/(1-\phi^2)}{\sigma_\varepsilon^2/(1-\phi^2)}\ \Rightarrow\ \boxed{\;\rho(h)=\phi^h\;}$$
+  <p>With $\phi$ we control the dependence from the past. But $\rho(h)$ in AR(1) <b>only depends on $\phi$</b>, so AR(1) allows only a limited range of possible dependences: the ACF must decay geometrically,</p>
+  <ul>
+    <li>smoothly towards 0 when $\phi&gt;0$;</li>
+    <li>alternating in sign when $\phi&lt;0$.</li>
+  </ul>
+  <p>Other ACF shapes need AR($p$), MA($q$) or ARMA (modules 44–45).</p>
+  <table class="formula-table">
+    <tr><th>AR(1), $|\phi|&lt;1$</th><th>value</th></tr>
+    <tr><td>$\mathbb E(Y_t)$</td><td>$\mu$</td></tr>
+    <tr><td>$\mathbb V(Y_t)=\gamma(0)$</td><td>$\sigma_\varepsilon^2/(1-\phi^2)$</td></tr>
+    <tr><td>$\gamma(h)$</td><td>$\phi^{|h|}\,\sigma_\varepsilon^2/(1-\phi^2)$</td></tr>
+    <tr><td>$\rho(h)$</td><td>$\phi^{|h|}$</td></tr>
+    <tr><td>$\mathbb E(Y_t\mid\mathcal F_{t-1})$</td><td>$\mu+\phi(Y_{t-1}-\mu)$</td></tr>
+    <tr><td>$\mathbb V(Y_t\mid\mathcal F_{t-1})$</td><td>$\sigma_\varepsilon^2$</td></tr>
+  </table>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 11</span> Convergence to stationarity (p.7) and forecasting<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>$Y_0$ can be an arbitrary starting point, not chosen from the stationary distribution. Still, as $n\to\infty$ we converge to the stationary distribution. Take expectations of $Y_t-\mu=\phi(Y_{t-1}-\mu)+\varepsilon_t$:</p>
+  $$\begin{aligned}t=1:&amp;\quad\mathbb E(Y_1)=\mu+\phi\big(\mathbb E(Y_0)-\mu\big)\\
+  t=2:&amp;\quad\mathbb E(Y_2)=\mu+\phi\big(\mathbb E(Y_1)-\mu\big)=\mu+\phi^2\big(\mathbb E(Y_0)-\mu\big)\\
+  t:&amp;\quad\mathbb E(Y_t)=\mu+\underbrace{\phi^t}_{\to0}\big(\mathbb E(Y_0)-\mu\big)\ \xrightarrow{t\to\infty}\ \mu.\end{aligned}$$
+  <p>The same reasoning can be done for $\mathbb V(Y_t)$ and $\gamma(h)$. The process <b>forgets its starting point</b> at speed $\phi^t$.</p>
+  </div>
+  <div>
+  <p><b>Conditional moments</b> (exercise sheet, Q1(b)). Store all past values in $\mathcal F_{t-1}=\{Y_{t-1},Y_{t-2},\dots\}$. Given $\mathcal F_{t-1}$, $Y_{t-1}$ is known and $\varepsilon_t$ is the only random part:</p>
+  $$\mathbb E(Y_t\mid\mathcal F_{t-1})=\mu+\phi(Y_{t-1}-\mu),\qquad\mathbb V(Y_t\mid\mathcal F_{t-1})=\sigma_\varepsilon^2.$$
+  <p>The conditional variance $\sigma_\varepsilon^2$ is <b>smaller</b> than the unconditional $\sigma_\varepsilon^2/(1-\phi^2)$: knowing the past reduces uncertainty. For white noise ($\phi=0$) the two coincide, as module 40 said.</p>
+  <p><b>Forecasting $h$ steps ahead</b> uses the same calculation as convergence:</p>
+  $$\mathbb E(Y_{t+h}\mid\mathcal F_t)=\mu+\phi^h(Y_t-\mu)\ \xrightarrow{h\to\infty}\ \mu.$$
+  <p>Long-horizon forecasts revert to the mean.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">INTERACTIVE</span> One parameter, a whole ACF: the AR(1) simulator<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="ctrl">
+    <label>$\phi$ <input type="range" id="t1_phi" min="-0.95" max="0.98" step="0.01" value="0.6"> <span class="val" id="t1_phi_v">0.60</span></label>
+    <label>$\sigma_\varepsilon$ <input type="range" id="t1_s" min="0.2" max="2" step="0.05" value="1"> <span class="val" id="t1_s_v">1.00</span></label>
+    <label>$n$ <input type="range" id="t1_n" min="50" max="1000" step="10" value="300"> <span class="val" id="t1_n_v">300</span></label>
+  </div>
+  <div class="ctrl"><span class="btns">
+    <button onclick="t1New()">new path</button>
+    <button onclick="t1Set(0)">φ = 0 (white noise)</button>
+    <button onclick="t1Set(0.6)">φ = 0.6 (mock exam)</button>
+    <button onclick="t1Set(0.95)">φ = 0.95 (persistent)</button>
+    <button onclick="t1Set(-0.7)">φ = −0.7 (bid–ask bounce)</button>
+  </span></div>
+  <div class="grid2" style="align-items:start">
+  <figure style="margin:0"><svg id="t1svg" viewBox="0 0 360 260"></svg><figcaption>Top: a simulated path with $\mu=0$ (solid) and the band $\mu\pm2\sigma_Y$ (dashed). Bottom: the sample ACF (bars) against the theoretical $\rho(h)=\phi^h$ (dots).</figcaption></figure>
+  <div>
+  <div class="readout" id="t1read"></div>
+  <p style="margin-top:10px"><b>Try this.</b> Move $\phi$ from 0 to 0.95: the path goes from jagged noise to long slow swings, and the band widens because $\sigma_Y^2=\sigma_\varepsilon^2/(1-\phi^2)$ explodes. The dots decay as $\phi^h$, slowly for $\phi$ near 1. Set $\phi=-0.7$: the path zig-zags and the ACF alternates in sign, the pattern of the bid–ask bounce. With $n=50$ the bars scatter around the dots; with $n=1000$ they sit on them: the sample ACF is a consistent estimator.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="grid2">
+<div class="ex">
+  <div class="bar">MOCK EXAM · theory MC Q5 · covariance at lag 3</div>
+  <div class="body">
+  <p>An AR(1) model has estimated parameters $\hat\phi=0.6$ and $\hat\sigma_\varepsilon^2=0.1$. The estimated covariance between $Y_{100}$ and $Y_{103}$ is approximately (A) 0.2160 (B) 0.0338 (C) 0.1276 (D) 0.1563 (E) 0.</p>
+  <ol class="steps">
+    <li>Only the lag matters: $h=103-100=3$.</li>
+    <li>$\gamma(0)=\dfrac{0.1}{1-0.36}=0.15625$.</li>
+    <li>$\gamma(3)=\phi^3\gamma(0)=0.216\cdot0.15625=\mathbf{0.03375}$ ⇒ <b>(B)</b>.</li>
+    <li>(A) 0.2160 is $\phi^3$ alone, the <i>correlation</i>. (D) 0.1563 is the variance $\gamma(0)$. Read whether the question asks for a covariance or a correlation.</li>
+  </ol>
+  </div>
+</div>
+<div class="ex">
+  <div class="bar">TIME SERIES EXERCISES · Q1(a)–(d) · long–short strategy</div>
+  <div class="body">
+  <p>Excess return $r_t=\phi r_{t-1}+\varepsilon_t$, $\varepsilon_t$ i.i.d. $(0,\sigma^2)$, $|\phi|&lt;1$. (a) Unconditional mean and variance. (b) Conditional mean and variance. (c) ACF. (d) Interpret $\phi&gt;0$ and $\phi&lt;0$.</p>
+  <ol class="steps">
+    <li><b>(a)</b> $\mu=\mathbb E(r_t)=\phi\,\mathbb E(r_{t-1})+0$; with stationarity $\mu=\phi\mu\Rightarrow\mathbb E(r_t)=0$ (here $\mu=0$ because there is no constant). $\gamma(0)=\phi^2\gamma(0)+\sigma^2\Rightarrow\gamma(0)=\frac{\sigma^2}{1-\phi^2}$.</li>
+    <li><b>(b)</b> $\mathbb E(r_t\mid\mathcal F_{t-1})=\phi r_{t-1}$; $\mathbb V(r_t\mid\mathcal F_{t-1})=\mathbb V(\varepsilon_t)=\sigma^2$.</li>
+    <li><b>(c)</b> Multiply by $r_{t-k}$ and take expectations: $\gamma(k)=\phi\gamma(k-1)+\mathbb E(\varepsilon_tr_{t-k})$. For $k\ge1$, $r_{t-k}$ depends only on $\varepsilon_{t-k},\varepsilon_{t-k-1},\dots$, so $\mathbb E(\varepsilon_tr_{t-k})=0$ and $\gamma(k)=\phi\gamma(k-1)=\phi^k\gamma(0)$. Hence $\rho(k)=\phi^k$.</li>
+    <li><b>(d)</b> $\phi&gt;0$: positive persistence, positive returns tend to be followed by positive returns (momentum, predictability). $\phi&lt;0$: alternating signs (mean reversion, or microstructure effects such as the bid–ask bounce).</li>
+  </ol>
+  <div class="note fin"><div class="t">R corner</div><code>y &lt;- arima.sim(model = list(ar = 0.6), n = 500)</code> — simulate AR(1), $\mu=0$, $\sigma_\varepsilon=1$<br><code>acf(y)</code> vs <code>0.6^(0:20)</code> — sample vs theoretical ACF<br><code>ARMAacf(ar = 0.6, lag.max = 10)</code> — theoretical ACF directly</div>
+  </div>
+</div>
+</div>
+</section>

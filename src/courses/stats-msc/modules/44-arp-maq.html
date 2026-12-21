@@ -1,0 +1,159 @@
+<!-- ============ 44 AR(p) AND MA(q) ============ -->
+<section id="s44">
+<div class="sec-head"><span class="num">44</span><h2>AR($p$) and MA($q$)</h2><span class="sub">lecture 12, pp.1–5 · time series exercises, Q2</span></div>
+
+<div class="panel">
+  <div class="bar"><span class="pill a">READ FIRST</span> Two ways to build dependence<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <p>AR(1) has only one possible ACF shape: geometric decay. Two generalisations give more flexibility:</p>
+  <ul>
+    <li><b>AR($p$)</b>: $Y_t$ depends on its last $p$ <b>values</b>. Past data affect current data, so there is autocorrelation at <b>all lags</b>, fading until it is negligible.</li>
+    <li><b>MA($q$)</b>: $Y_t$ is a weighted average of the last $q$ <b>shocks</b> $\varepsilon_t$. Shocks older than $q$ periods are gone, so the autocorrelation is <b>exactly zero beyond lag $q$</b>.</li>
+  </ul>
+  <p>The shape of the sample ACF is therefore a clue: a <b>sharp cut-off</b> after lag $q$ points to MA($q$), a <b>gradual decay</b> to AR.</p>
+  <div class="note tip"><div class="t">What you need for the exam</div>The AR($p$) equation and its regression form; MA(1): mean, variance, $\gamma(1)=\theta\sigma_\varepsilon^2$, $\rho(1)=\frac\theta{1+\theta^2}$, $\rho(h)=0$ for $h\ge2$; the general MA($q$) formulas; $|\rho(1)|\le\frac12$; invertibility; <code>fitdf = p</code>.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> AR($p$) models (pp.1–2)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p>The ACF of a stationary AR(1) process decays geometrically when $\phi&gt;0$, alternating in sign when $\phi&lt;0$. For other kinds of ACF we need a more flexible model: in AR($p$), $Y_t$ depends on $Y_{t-1},Y_{t-2},\dots,Y_{t-p}$. $Y_t$ is an <b>AR($p$) process</b> if</p>
+  $$\boxed{\;Y_t-\mu=\phi_1(Y_{t-1}-\mu)+\phi_2(Y_{t-2}-\mu)+\dots+\phi_p(Y_{t-p}-\mu)+\varepsilon_t\;}$$
+  <p>where $\varepsilon_t$ is weak $\text{WN}(0,\sigma_\varepsilon^2)$. We can re-write AR($p$) as a regression:</p>
+  $$Y_t=\beta_0+\phi_1Y_{t-1}+\phi_2Y_{t-2}+\dots+\phi_pY_{t-p}+\varepsilon_t,$$
+  $$\beta_0=\big[1-(\phi_1+\phi_2+\dots+\phi_p)\big]\mu.$$
+  </div>
+  <div>
+  <p><b>Estimation.</b> Again we estimate AR($p$) with the <code>arima</code> function (MLE), and after estimating $\mu,\phi_1,\dots,\phi_p$ we can also estimate $\varepsilon_t$ with</p>
+  $$\hat\varepsilon_t=Y_t-\big\{\hat\beta_0+\hat\phi_1Y_{t-1}+\dots+\hat\phi_pY_{t-p}\big\}.$$
+  <p>$\hat\varepsilon_t$ should have no ACF, otherwise the model is wrong: to be checked with the LB test, but with option <code>fitdf = p</code>.</p>
+  <p><b>Often a large $p$ is needed</b> to estimate an AR (like in the lecture's inflation-rate example, with $p=7$). ⇒ this can be avoided by introducing an <b>ARMA</b> process, with an AR part and a <b>moving average</b> (MA) part (module 45).</p>
+  <div class="note"><div class="t">AR(2) at a glance</div>Stationary iff $\phi_1+\phi_2&lt;1$, $\phi_2-\phi_1&lt;1$ and $|\phi_2|&lt;1$ (a triangle, module 45). Its ACF follows $\rho(h)=\phi_1\rho(h-1)+\phi_2\rho(h-2)$ with $\rho(0)=1$, $\rho(1)=\frac{\phi_1}{1-\phi_2}$; with complex roots it oscillates like a damped wave.</div>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> The MA(1) process (pp.2–4)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  <p><b>Idea.</b> In AR, past data affect current data ⇒ autocorrelation at all lags, up to negligibility. In MA we want on the contrary to introduce correlation <b>only at specific lags</b> ⇒ an MA process, where $Y_t$ is a weighted average of past errors $\varepsilon_t$.</p>
+  <p><b>MA(1)</b> (moving average of order $q=1$):</p>
+  $$\boxed{\;Y_t-\mu=\varepsilon_t+\theta\,\varepsilon_{t-1}\;}\qquad\varepsilon_t\sim\text{weak WN}(0,\sigma_\varepsilon^2).$$
+  <p><b>Mean.</b> $\mathbb E(Y_t)=\mu+\underbrace{\mathbb E(\varepsilon_t)}_{0}+\theta\underbrace{\mathbb E(\varepsilon_{t-1})}_{0}=\mu$.</p>
+  <p><b>Variance.</b> The two shocks are uncorrelated:</p>
+  $$\mathbb V(Y_t)=\mathbb V(\varepsilon_t)+\theta^2\,\mathbb V(\varepsilon_{t-1})=(1+\theta^2)\,\sigma_\varepsilon^2.$$
+  </div>
+  <div>
+  <p><b>Lag 1.</b> Only the common shock $\varepsilon_{t-1}$ contributes:</p>
+  $$\begin{aligned}\gamma(1)&amp;=\text{Cov}(\mu+\varepsilon_t+\theta\varepsilon_{t-1},\ \mu+\varepsilon_{t-1}+\theta\varepsilon_{t-2})\\&amp;=\text{Cov}(\theta\varepsilon_{t-1},\varepsilon_{t-1})=\theta\,\mathbb V(\varepsilon_{t-1})=\theta\,\sigma_\varepsilon^2,\end{aligned}$$
+  $$\rho(1)=\frac{\gamma(1)}{\mathbb V(Y_t)}=\frac{\theta\,\sigma_\varepsilon^2}{(1+\theta^2)\,\sigma_\varepsilon^2}=\boxed{\frac{\theta}{1+\theta^2}}$$
+  <p><b>Lag 2 and beyond.</b> $\gamma(2)=\text{Cov}(\mu+\varepsilon_t+\theta\varepsilon_{t-1},\ \mu+\varepsilon_{t-2}+\theta\varepsilon_{t-3})=0$: <b>no common $\varepsilon$ terms</b>. Similarly</p>
+  $$\gamma(h)=0,\quad\rho(h)=0\qquad\forall h\ge2.$$
+  <p>Mean, variance and covariances never depend on $t$: an MA(1) is stationary for <b>every</b> $\theta$.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill r">LECTURE 12</span> The MA($q$) process (pp.4–5)<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="grid2" style="align-items:start">
+  <div>
+  $$\boxed{\;Y_t-\mu=\varepsilon_t+\theta_1\varepsilon_{t-1}+\theta_2\varepsilon_{t-2}+\dots+\theta_q\varepsilon_{t-q}\;}$$
+  <p>$\mathbb E(Y_t)=\mu$, and</p>
+  $$\begin{aligned}\mathbb V(Y_t)&amp;=\mathbb V(\varepsilon_t)+\theta_1^2\mathbb V(\varepsilon_{t-1})+\dots+\theta_q^2\mathbb V(\varepsilon_{t-q})\\&amp;=\Big(1+\sum_{j=1}^q\theta_j^2\Big)\sigma_\varepsilon^2.\end{aligned}$$
+  <p><b>Lag 1.</b> The common terms of $Y_t$ and $Y_{t-1}$ are $\varepsilon_{t-1},\dots,\varepsilon_{t-q}$:</p>
+  $$\begin{aligned}\gamma(1)&amp;=\theta_1\mathbb V(\varepsilon_{t-1})+\theta_1\theta_2\mathbb V(\varepsilon_{t-2})+\dots+\theta_{q-1}\theta_q\mathbb V(\varepsilon_{t-q})\\&amp;=\sigma_\varepsilon^2\sum_{j=1}^q\theta_{j-1}\theta_j,\qquad\theta_0=1.\end{aligned}$$
+  </div>
+  <div>
+  <p>Similarly $\gamma(2)=\sigma_\varepsilon^2\sum_{j=2}^q\theta_{j-2}\theta_j$, and in general</p>
+  $$\gamma(h)=\sigma_\varepsilon^2\sum_{j=h}^q\theta_{j-h}\theta_j\quad\forall h\le q,\qquad\gamma(h)=0\quad\forall h&gt;q.$$
+  $$\rho(h)=\frac{\sum_{j=h}^q\theta_{j-h}\theta_j}{1+\sum_{j=1}^q\theta_j^2},\ \ h\le q;\qquad\rho(h)=0,\ \ h&gt;q.$$
+  <table class="formula-table">
+    <tr><th></th><th>AR($p$)</th><th>MA($q$)</th></tr>
+    <tr><td>$Y_t$ depends on</td><td>past <b>values</b> $Y_{t-1},\dots,Y_{t-p}$</td><td>past <b>shocks</b> $\varepsilon_{t-1},\dots,\varepsilon_{t-q}$</td></tr>
+    <tr><td>ACF</td><td>decays gradually, never exactly 0</td><td><b>cuts off</b>: 0 after lag $q$</td></tr>
+    <tr><td>stationary</td><td>only for some $\phi$'s</td><td>always</td></tr>
+  </table>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bar"><span class="pill b">INTERACTIVE</span> ACF explorer: decay or cut-off?<span class="ctl">— ⊡ ✕</span></div>
+  <div class="body">
+  <div class="ctrl">
+    <label>model <select id="ac_m"><option value="ar1">AR(1)</option><option value="ar2">AR(2)</option><option value="ma1" selected>MA(1)</option><option value="ma2">MA(2)</option><option value="arma">ARMA(1,1)</option></select></label>
+    <label><span id="ac_a_l">θ</span> <input type="range" id="ac_a" min="-1.5" max="1.5" step="0.01" value="0.5"> <span class="val" id="ac_a_v">0.50</span></label>
+    <label><span id="ac_b_l">—</span> <input type="range" id="ac_b" min="-1" max="1" step="0.01" value="0.3"> <span class="val" id="ac_b_v">0.30</span></label>
+    <label><input type="checkbox" id="ac_s" checked> overlay the sample ACF of a simulated path, $n=300$</label>
+  </div>
+  <div class="ctrl"><span class="btns">
+    <button onclick="acSet('ma1', -0.5, 0)">MA(1), θ = −0.5 (bid–ask)</button>
+    <button onclick="acSet('ma2', 0.6, 0.4)">MA(2)</button>
+    <button onclick="acSet('ar2', 0.5, 0.3)">AR(2), real roots</button>
+    <button onclick="acSet('ar2', 1.2, -0.7)">AR(2), damped wave</button>
+    <button onclick="acSet('arma', 0.6, 0.1)">ARMA(1,1) of the mock</button>
+    <button onclick="acNew()">new sample</button>
+  </span></div>
+  <div class="grid2" style="align-items:start">
+  <figure style="margin:0"><svg id="acsvg" viewBox="0 0 360 220"></svg><figcaption>Bars: the theoretical $\rho(h)$, $h=1,\dots,15$. Hollow dots: the sample ACF of one simulated path; dashed: $\pm1.96/\sqrt{300}$.</figcaption></figure>
+  <div>
+  <div class="readout" id="acread"></div>
+  <p style="margin-top:10px"><b>Try this.</b> MA(1): one bar, then nothing. Push $\theta$ to $\pm1.5$: $\rho(1)$ never exceeds $\frac12$ in absolute value, and $\theta$ and $1/\theta$ give the same bar (see exercise Q2(d) below). MA(2): two bars, then nothing. AR(2) with $\phi_1=1.2$, $\phi_2=-0.7$: the ACF swings like a damped wave, a shape AR(1) can never produce. Compare the hollow dots with the bars: even when $\rho(h)=0$ the sample ACF wiggles inside the bounds.</p>
+  </div>
+  </div>
+  </div>
+</div>
+
+<div class="wx">
+  <div class="bar"><span class="n">Q2</span><span class="pill r">●●●</span><span class="tag">time series exercises</span>High-frequency returns as an MA(1)</div>
+  <div class="prob">$r_t=\varepsilon_t+\theta\varepsilon_{t-1}$, $\varepsilon_t$ i.i.d. $(0,\sigma^2)$. (a) Unconditional mean and variance. (b) Conditional mean and variance given $r_{t-1},r_{t-2},\dots$ (c) The ACF. (d) The range of possible values of $\rho(1)$. (e) Bid–ask bounce induces negative first-lag autocorrelation: which sign of $\theta$? Interpret.</div>
+  <details><summary>Solution</summary><div class="sol">
+  <ol class="steps">
+    <li><b>(a)</b> $\mathbb E(r_t)=\mathbb E(\varepsilon_t)+\theta\mathbb E(\varepsilon_{t-1})=0$; $\mathbb V(r_t)=(1+\theta^2)\sigma^2$, since $\varepsilon_t$ and $\varepsilon_{t-1}$ are uncorrelated.</li>
+    <li><b>(b)</b> With the lag operator $B$ ($Bx_t=x_{t-1}$), $r_t=(1+\theta B)\varepsilon_t$. If $|\theta|&lt;1$, $(1+\theta B)^{-1}=\frac1{1-(-\theta B)}=\sum_{j\ge0}(-\theta B)^j$ (geometric series), so
+    $$\varepsilon_t=\sum_{j=0}^\infty(-\theta)^jr_{t-j}.$$
+    This needs $|\theta|&lt;1$ (the powers of $\theta$ must go to zero): the model is then <b>invertible</b>. So $\varepsilon_{t-1}=\sum_{j\ge0}(-\theta)^jr_{t-1-j}$ is not observed directly but is a function of past observables, and
+    $$\mathbb E(r_t\mid\mathcal F_{t-1})=0+\theta\varepsilon_{t-1}=\theta\sum_{j=0}^\infty(-\theta)^jr_{t-1-j},\qquad\mathbb V(r_t\mid\mathcal F_{t-1})=\mathbb V(\varepsilon_t)=\sigma^2.$$</li>
+    <li><b>(c)</b> $\gamma(1)=\text{Cov}(\varepsilon_t+\theta\varepsilon_{t-1},\varepsilon_{t-1}+\theta\varepsilon_{t-2})$: of the four covariances only $\theta\,\text{Cov}(\varepsilon_{t-1},\varepsilon_{t-1})=\theta\sigma^2$ survives. For $k\ge2$ all indices differ by at least two, so $\gamma(k)=0$. Hence $\rho(0)=1$, $\rho(1)=\frac{\theta}{1+\theta^2}$, $\rho(k)=0$ for $k\ge2$. The sign of $\rho(1)$ is the sign of $\theta$.</li>
+    <li><b>(d)</b> $\frac{d}{d\theta}\frac{\theta}{1+\theta^2}=\frac{(1+\theta^2)-2\theta^2}{(1+\theta^2)^2}=\frac{1-\theta^2}{(1+\theta^2)^2}=0\Rightarrow\theta=\pm1$. Increasing on $(-1,1)$, with $\rho(1)=\frac12$ at $\theta=1$ (global max) and $-\frac12$ at $\theta=-1$ (global min). So $|\rho(1)|\le\frac12$ for any MA(1), strictly in the invertible case $|\theta|&lt;1$. In R: <code>curve(x / (1 + x^2), -1, 1)</code>.</li>
+    <li><b>(e)</b> $\rho(1)&lt;0$ requires $\theta&lt;0$. Trade prices bounce between the bid and the ask, so observed returns alternate in sign: a short-lived reversal that a negative $\theta$ captures, at lag 1 only.</li>
+  </ol>
+  </div></details>
+</div>
+
+<div class="grid2">
+<div class="ex">
+  <div class="bar">EXAMPLE · an MA(2) by the formulas</div>
+  <div class="body">
+  <p>$Y_t-5=\varepsilon_t+0.6\varepsilon_{t-1}+0.4\varepsilon_{t-2}$, $\sigma_\varepsilon^2=1$. Find $\mathbb V(Y_t)$ and $\rho(1),\rho(2),\rho(3)$.</p>
+  <ol class="steps">
+    <li>$\mathbb V(Y_t)=1+0.36+0.16=1.52$.</li>
+    <li>$\gamma(1)=\theta_0\theta_1+\theta_1\theta_2=0.6+0.24=0.84$ ⇒ $\rho(1)=0.84/1.52=0.553$.</li>
+    <li>$\gamma(2)=\theta_0\theta_2=0.4$ ⇒ $\rho(2)=0.4/1.52=0.263$.</li>
+    <li>$\rho(3)=0$: lag $3&gt;q=2$. In R: <code>ARMAacf(ma = c(0.6, 0.4), lag.max = 4)</code>.</li>
+  </ol>
+  </div>
+</div>
+<div class="ex">
+  <div class="bar">EXAMPLE · which model from the ACF?</div>
+  <div class="body">
+  <p>Sample ACF of $n=400$ observations (bounds $\pm0.098$): $\hat\rho(1)=-0.42$, then $0.03,-0.05,0.02,0.04,\dots$, all inside the bounds. AR(1) or MA(1)?</p>
+  <ol class="steps">
+    <li>One significant spike, then a sharp cut-off: the MA(1) signature. An AR(1) with $\phi=-0.42$ would also give $\rho(2)=0.18$, $\rho(3)=-0.07$, clearly visible at lag 2.</li>
+    <li>Moment estimate: $\frac{\theta}{1+\theta^2}=-0.42\Rightarrow0.42\theta^2+\theta+0.42=0\Rightarrow\theta=\frac{-1\pm\sqrt{1-0.7056}}{0.84}$, i.e. $\theta=-0.545$ or $-1.836$. Keep the invertible root, $\hat\theta\approx-0.55$.</li>
+    <li>Fit it properly with <code>arima(y, order = c(0, 0, 1))</code>, then <code>Box.test(residuals(fit), lag = 10, type = "Ljung-Box", fitdf = 1)</code>.</li>
+  </ol>
+  </div>
+</div>
+</div>
+</section>

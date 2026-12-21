@@ -1,12 +1,12 @@
-<!-- ============ 39 EXAM PRACTICE AND INDEX ============ -->
-<section id="s39">
-<div class="sec-head"><span class="num">39</span><h2>Exam practice & index</h2><span class="sub">multiple choice on theory and on R · open questions · every example with its answer</span></div>
+<!-- ============ 46 EXAM PRACTICE AND INDEX ============ -->
+<section id="s46">
+<div class="sec-head"><span class="num">46</span><h2>Exam practice & index</h2><span class="sub">multiple choice on theory and on R · open questions · every example with its answer</span></div>
 
 <div class="panel">
   <div class="bar"><span class="pill a">HOW TO USE</span> Practise in the exam's own format<span class="ctl"><span class="btns"><button onclick="toggleAll(true)">expand all</button><button onclick="toggleAll(false)">collapse all</button></span></span></div>
   <div class="body">
-  <p>The exam is 1.5 hours, closed book: <b>one open question</b> (5 points), <b>five multiple-choice questions on theory</b> (5 points) and <b>five multiple-choice questions on R</b> (5 points). This module mirrors that: click an option — the first click counts — and the explanation appears. Part A and Part B now cover the whole course so far, probability <b>and</b> estimation and confidence intervals (A17–A30, R13–R24). Part C adds an MLE question in the format of the exam's open question (O4). The last panel indexes every example of modules 01–38 with its answer and where it is solved.</p>
-  <p class="muted">These questions are written for practice from the course material; they are not past exam questions. The R questions use standard R functions (the R corners in modules 15–38 introduce them). R13–R20 are taken from the three R question sheets.</p>
+  <p>The exam is 1.5 hours, closed book: <b>one open question</b> (5 points), <b>five multiple-choice questions on theory</b> (5 points) and <b>five multiple-choice questions on R</b> (5 points). This module mirrors that: click an option — the first click counts — and the explanation appears. Part A and Part B now cover the whole course: probability, estimation and confidence intervals (A17–A30, R13–R24), the <b>mock exam</b> (A31–A35, R25–R28, R33, open question O7), R Questions 4 (R29–R32) and <b>time series</b> (A35–A42, R32–R37, O8–O9). Part C has open questions in the exam's format; O4 and O7 are the MLE question the exam always asks. The last panel indexes every example of modules 01–45 with its answer and where it is solved.</p>
+  <p class="muted">These questions are written for practice from the course material; they are not past exam questions. The R questions use standard R functions (the R corners in modules 15–45 introduce them). R13–R20 and R29–R32 are taken from the R question sheets; A31–A35, R25–R28, R33 and O7 are the questions of the mock exam, with worked answers.</p>
   <div class="readout" id="mcqscore" style="margin-top:8px"></div>
   <div class="ctrl" style="margin-top:8px"><span class="btns"><button id="mcqreset">reset all answers</button></span></div>
   </div>
@@ -197,6 +197,82 @@
     <div class="opts"><button>$\max\{X_i\}$</button><button>$2\bar X$</button><button>$\bar X$</button><button>the root of $\ell'(\theta)=0$</button></div>
     <div class="why">$L(\theta)=\theta^{-n}$ for $\theta\ge\max x_i$ and 0 below, so it is maximised at the jump. $2\bar X$ is the MME. $\ell'=-n/\theta$ never vanishes (module 34).</div>
   </div>
+
+  <h3 style="margin-top:14px">From the mock exam (modules 15–36)</h3>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">A31</span>$X_i$ i.i.d. $N(0,1)$, $i=1,\dots,10$. The distribution of $Z=\sum_{i=1}^{10}X_i^2$ is <span class="muted">(mock, theory Q1)</span></div>
+    <div class="opts"><button>$N(0,10)$</button><button>$N(10,1)$</button><button>$\chi^2$ with 10 degrees of freedom</button><button>Student-t with 10 degrees of freedom</button></div>
+    <div class="why">A sum of $k$ squared independent standard normals is $\chi^2_k$ by definition (module 26). $N(0,10)$ would be the distribution of $\sum X_i$, not of the squares.</div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">A32</span>Joint pmf: $P(0,0)=P(0,2)=P(1,1)=\tfrac13$, all other $(x,y)$ have probability 0. $\text{Cov}(X,Y)$ equals <span class="muted">(mock, theory Q2)</span></div>
+    <div class="opts"><button>$-2/3$</button><button>0</button><button>1/3</button><button>2/3</button></div>
+    <div class="why">$\mathbb E(X)=\tfrac13$, $\mathbb E(Y)=0\cdot\tfrac13+1\cdot\tfrac13+2\cdot\tfrac13=1$, $\mathbb E(XY)=1\cdot1\cdot\tfrac13=\tfrac13$. $\text{Cov}=\tfrac13-\tfrac13\cdot1=0$. Yet $X$ and $Y$ are <b>not</b> independent ($P(X=1,Y=0)=0\ne\tfrac13\cdot\tfrac13$): zero covariance only rules out linear dependence.</div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">A33</span>The estimator $T$ is more efficient than the estimator $S$ if <span class="muted">(mock, theory Q3)</span></div>
+    <div class="opts"><button>$\mathbb V(T)&lt;\mathbb V(S)$ for all parameter values and at least one is unbiased</button><button>$\mathbb V(T)=0.5\,\mathbb V(S)$</button><button>$\mathbb V(T)&lt;\mathbb V(S)$ for all parameter values and both are unbiased</button><button>$\mathbb V(T)&lt;\mathbb V(S)$ and at least one is asymptotically unbiased</button></div>
+    <div class="why">Efficiency compares variances of <b>unbiased</b> estimators, uniformly in the parameter (module 35). Among biased estimators the right comparison is the MSE, not the variance.</div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">A34</span>$f(x;\alpha,\theta)=\frac\alpha\theta x^{\alpha-1}e^{-x^\alpha/\theta}$, $x\ge0$, $\alpha$ known. The MLE of $\theta$ is <span class="muted">(mock, theory Q4)</span></div>
+    <div class="opts"><button>$\frac1\alpha\sum x_i/n$</button><button>$\frac1n\sum x_i^\alpha$</button><button>$\frac1\alpha\sum\log x_i/n$</button><button>$\sum x_i^\alpha$</button></div>
+    <div class="why">$\ell(\theta)=\text{const}-n\ln\theta-\frac1\theta\sum x_i^\alpha$; $\ell'=-\frac n\theta+\frac{\sum x_i^\alpha}{\theta^2}=0\Rightarrow\hat\theta=\frac1n\sum x_i^\alpha$. Same structure as the exponential with $x_i^\alpha$ in place of $x_i$ (module 34).</div>
+  </div>
+
+  <h3 style="margin-top:14px">Time series (modules 39–45)</h3>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">A35</span>An AR(1) has $\hat\phi=0.6$ and $\hat\sigma_\varepsilon^2=0.1$. The estimated covariance between $Y_{100}$ and $Y_{103}$ is approximately <span class="muted">(mock, theory Q5)</span></div>
+    <div class="opts"><button>0.2160</button><button>0.0338</button><button>0.1563</button><button>0</button></div>
+    <div class="why">$\gamma(3)=\phi^3\frac{\sigma_\varepsilon^2}{1-\phi^2}=0.216\cdot\frac{0.1}{0.64}=0.0338$. 0.2160 is the correlation $\phi^3$, 0.1563 the variance $\gamma(0)$ (module 41).</div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">A36</span>A process is weakly stationary if</div>
+    <div class="opts"><button>its observations are independent</button><button>all its finite-dimensional distributions are invariant to time shifts</button><button>its mean and variance are constant and $\text{Cov}(Y_t,Y_s)$ depends only on $|t-s|$</button><button>its ACF is zero at all lags</button></div>
+    <div class="why">Option 2 is <i>strict</i> stationarity; option 4 is white noise, a special case. Weak stationarity only constrains the first two moments (module 39).</div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">A37</span>Which statement about white noise is true?</div>
+    <div class="opts"><button>weak WN ⇒ i.i.d. WN</button><button>a weak WN has $\rho(1)=1$</button><button>the Ljung–Box test for WN uses a $t$ distribution</button><button>i.i.d. WN ⇒ weak WN, but not conversely</button></div>
+    <div class="why">Zero correlation does not imply independence, e.g. $Y_t=Z_tZ_{t-1}$ is a weak WN that is not independent. Ljung–Box uses $\chi^2_K$ (module 40).</div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">A38</span>$Y_t-\mu=\phi(Y_{t-1}-\mu)+\varepsilon_t$ with $|\phi|&lt;1$. Then $\mathbb V(Y_t)$ equals</div>
+    <div class="opts"><button>$\sigma_\varepsilon^2/(1-\phi^2)$</button><button>$\sigma_\varepsilon^2/(1-\phi)$</button><button>$\sigma_\varepsilon^2$</button><button>$(1+\phi^2)\sigma_\varepsilon^2$</button></div>
+    <div class="why">$\sigma_Y^2=\phi^2\sigma_Y^2+\sigma_\varepsilon^2$. $\sigma_\varepsilon^2$ is the <i>conditional</i> variance; $(1+\theta^2)\sigma_\varepsilon^2$ is the MA(1) variance (modules 41, 44).</div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">A39</span>$X_t=3+0.4X_{t-1}+\varepsilon_t+0.5\varepsilon_{t-1}$. The unconditional mean of $X_t$ is</div>
+    <div class="opts"><button>3</button><button>1.2</button><button>5</button><button>it depends on $\theta=0.5$</button></div>
+    <div class="why">$\mathbb E X=3+0.4\,\mathbb E X\Rightarrow\mathbb E X=3/0.6=5$. The 3 is an intercept, not the mean, and the MA part does not affect the mean (mock exam (e), module 45).</div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">A40</span>For an MA(1) $Y_t=\varepsilon_t+\theta\varepsilon_{t-1}$, which is true?</div>
+    <div class="opts"><button>$\rho(h)=\theta^h$ for all $h$</button><button>$\rho(1)=\theta/(1+\theta^2)$ and $\rho(h)=0$ for $h\ge2$</button><button>it is stationary only if $|\theta|&lt;1$</button><button>$\rho(1)$ can take any value in $(-1,1)$</button></div>
+    <div class="why">Only one shock is shared between $Y_t$ and $Y_{t-1}$, none at lag 2+. MA processes are always stationary; $|\theta|&lt;1$ is <i>invertibility</i>. $|\rho(1)|\le\frac12$ (module 44).</div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">A41</span>The sample ACF of a series shows a slow, almost linear decay starting near 1. The most likely model is</div>
+    <div class="opts"><button>white noise</button><button>MA(1)</button><button>AR(1) with $\phi=-0.5$</button><button>a random walk (unit root)</button></div>
+    <div class="why">For a random walk $\text{Corr}(Y_t,Y_{t+h})\approx\sqrt{t/(t+h)}\approx1$; the fix is to difference (modules 42, 45). AR(1) with $\phi=-0.5$ alternates and dies quickly; MA(1) cuts off after lag 1.</div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">A42</span>An AR(2) has $\phi_1=0.5$, $\phi_2=0.5$. Then</div>
+    <div class="opts"><button>it has a unit root: not stationary</button><button>it is stationary since $|\phi_1|,|\phi_2|&lt;1$</button><button>it is explosive</button><button>it is an MA(2)</button></div>
+    <div class="why">$1-0.5x-0.5x^2=0$ has root $x=1$ (also $\phi_1+\phi_2=1$ breaks the triangle). Each $|\phi_i|&lt;1$ is <b>not</b> the AR(2) condition (module 45).</div>
+  </div>
   </div>
 </div>
 
@@ -349,6 +425,88 @@
     <div class="opts"><button>3</button><button>0.06</button><button>0.6</button><button>1/3</button></div>
     <div class="why">10,000 sample means of size 50 from Pois(3): $\mathbb V(\bar X)=\sigma^2/n=3/50=0.06$ (module 29).</div>
   </div>
+
+  <h3 style="margin-top:14px">From the mock exam and R Questions 4</h3>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">R25</span>25 monthly returns, assumed normal, true variability unknown. The critical value for a 95% CI for the mean is <span class="muted">(mock, R Q1)</span></div>
+    <div class="opts"><button><code>qnorm(0.975)</code></button><button><code>qt(0.975, df = 24)</code></button><button><code>qt(0.95, df = 24)</code></button><button><code>qt(0.975, df = 25)</code></button></div>
+    <div class="why">Normal population, $\sigma$ unknown ⇒ $t_{n-1}$; two-sided 95% ⇒ $1-\alpha/2=0.975$ (module 38).</div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">R26</span>Why pass <code>-sum(dexp(data, rate = lambda, log = TRUE))</code> to <code>optim()</code> rather than the raw likelihood? <span class="muted">(mock, R Q2)</span></div>
+    <div class="opts"><button>the log turns a product of many small densities into a sum, avoiding underflow; the minus sign lets a minimiser find the same $\hat\lambda$</button><button>the raw likelihood is non-convex while the negative log-likelihood is always linear</button><button>multiplying densities violates the i.i.d. assumption for large $n$</button><button>the log removes the need for the constraint $\lambda&gt;0$</button></div>
+    <div class="why">With $n=10{,}000$ the product of densities rounds to 0. $\log$ is increasing, so the maximiser is unchanged, and <code>optim</code> minimises by default (module 34).</div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">R27</span>Normal volumes. The probability of a value within ±1.5 standard deviations of the mean is <span class="muted">(mock, R Q3)</span></div>
+    <div class="opts"><button><code>pnorm(1.5) - pnorm(-1.5)</code></button><button><code>qnorm(1.5) - qnorm(-1.5)</code></button><button><code>1 - (pnorm(1.5) + pnorm(-1.5))</code></button><button><code>dnorm(1.5) - dnorm(-1.5)</code></button></div>
+    <div class="why">$P(-1.5&lt;Z&lt;1.5)=\Phi(1.5)-\Phi(-1.5)=0.866$. <code>q…</code> needs a probability, <code>d…</code> is a density height (module 25).</div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">R28</span>Waiting times are exponential with mean 5 minutes. $P(\text{next trade within 3 minutes})$ is <span class="muted">(mock, R Q4)</span></div>
+    <div class="opts"><button><code>pexp(3, rate = 0.2)</code></button><button><code>pexp(3, rate = 5)</code></button><button><code>1 - pexp(3, rate = 0.2)</code></button><button><code>dexp(3, rate = 0.2)</code></button></div>
+    <div class="why">R uses the <b>rate</b> $\lambda=1/\text{mean}=0.2$; $P(X\le3)=1-e^{-0.6}=0.451$ (module 24).</div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">R29</span>Which is a reasonable code for the MLE of $\theta$, given <code>loglik(th, x)</code>? (A) <code>optim(par=theta, loglik, control=list(fnscale=-1), x=x)$par</code> (B) <code>optim(x=x, loglik, control=list(fnscale=-1), par=theta)$par</code> (C) <code>optim(theta, function(th,x) -loglik(th,x), x=x)$par</code> <span class="muted">(R Questions 4, Q1)</span></div>
+    <div class="opts"><button>only A</button><button>only C</button><button>A and C, not B</button><button>all of A, B and C</button></div>
+    <div class="why"><code>fnscale=-1</code> makes <code>optim</code> maximise. In B the named arguments <code>par</code> and <code>x</code> are matched by name, so the unnamed <code>loglik</code> still lands in <code>fn</code>. C minimises $-\ell$, which is the same thing.</div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">R30</span>The MLE of $\theta$ is $\bar X$. Which code gives the MLE of $\sqrt\theta/2$? <span class="muted">(R Questions 4, Q2)</span></div>
+    <div class="opts"><button><code>sqrt(optim(0, loglik, control=list(fnscale=-1), x))/2</code></button><button><code>optim(0, loglik, control=list(fnscale=-1), sqrt(x)/2)$par</code></button><button><code>sqrt(mean(x))/2</code></button><button><code>sqrt(max(loglik(x, theta)))/2</code></button></div>
+    <div class="why">Invariance: $\widehat{g(\theta)}=g(\hat\theta)=\sqrt{\bar X}/2$ (module 34). The first option takes the square root of a list.</div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">R31</span>Two-sided 95% CI for a normal mean with unknown variance. The positive quantile is <span class="muted">(R Questions 4, Q4)</span></div>
+    <div class="opts"><button><code>qt(1 - alpha, df = length(x) - 1)</code></button><button><code>qt(1 - alpha / 2, df = length(x) - 1)</code></button><button><code>qt(1 - alpha / 2, df = length(x))</code></button><button><code>qt(alpha / 2, df = length(x) - 1)</code></button></div>
+    <div class="why">Two-sided ⇒ $\alpha/2$ in each tail; $n-1$ df. The last option gives the <i>negative</i> quantile (module 38).</div>
+  </div>
+
+  <h3 style="margin-top:14px">Time series in R (modules 39–45)</h3>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">R32</span>After <code>fit &lt;- arima(x, order = c(1, 0, 1))</code>, the Ljung–Box test on the residuals needs <code>fitdf</code> = <span class="muted">(R Questions 4, Q5)</span></div>
+    <div class="opts"><button>0</button><button>1</button><button>2</button><button>3</button></div>
+    <div class="why"><code>fitdf</code> = number of estimated ARMA coefficients $=p+q=2$; the test then uses $K-2$ df (module 43).</div>
+  </div>
+
+  <div class="mcq" data-ans="2">
+    <div class="q"><span class="n">R33</span>ARIMA(2,0,1) output: ar1 0.72 (s.e. 0.045), ar2 −0.18 (0.044), ma1 −0.45 (0.051), mean 0.015 (0.008); AIC 2508.9; Ljung–Box p-value 0.82. Which statement is <b>FALSE</b>? <span class="muted">(mock, R Q5)</span></div>
+    <div class="opts"><button>ar2 is significant at 5%: the series depends negatively on two periods ago</button><button>no significant autocorrelation remains in the residuals</button><button>the mean is significant at 5%</button><button>an ARIMA(1,0,1) with AIC 2515.30 would not be preferred</button></div>
+    <div class="why">$0.015/0.008=1.875&lt;1.96$: the mean is not significant. ar2: $-4.09$; Ljung–Box p $=0.82$; lower AIC wins (module 45).</div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">R34</span><code>Box.test(y, lag = 12, type = "Ljung-Box")</code> rejects white noise at 5% when</div>
+    <div class="opts"><button><code>X-squared</code> &lt; <code>qchisq(0.95, 12)</code></button><button><code>X-squared</code> &gt; <code>qchisq(0.95, 12)</code></button><button><code>X-squared</code> &gt; <code>qnorm(0.975)</code></button><button>the p-value is above 0.05</button></div>
+    <div class="why">$Q\sim\chi^2_{12}$ under $H_0$; reject in the right tail, i.e. when the p-value is below 0.05 (module 40).</div>
+  </div>
+
+  <div class="mcq" data-ans="0">
+    <div class="q"><span class="n">R35</span><code>fit &lt;- arima(y, order = c(1, 0, 0))</code> prints <code>ar1 = 0.5</code> and <code>intercept = 4</code>. The fitted model is</div>
+    <div class="opts"><button>$Y_t-4=0.5(Y_{t-1}-4)+\varepsilon_t$, mean 4</button><button>$Y_t=4+0.5Y_{t-1}+\varepsilon_t$, mean 8</button><button>$Y_t=4+0.5\varepsilon_{t-1}+\varepsilon_t$</button><button>$Y_t=0.5+4Y_{t-1}+\varepsilon_t$</button></div>
+    <div class="why"><code>arima</code>'s "intercept" is the <b>mean</b> $\mu$; the regression intercept is $(1-\phi)\mu=2$ (modules 41, 43).</div>
+  </div>
+
+  <div class="mcq" data-ans="3">
+    <div class="q"><span class="n">R36</span>Which command simulates 500 observations of $Y_t=0.7Y_{t-1}+\varepsilon_t$?</div>
+    <div class="opts"><button><code>arima.sim(model = list(ma = 0.7), n = 500)</code></button><button><code>cumsum(rnorm(500, 0.7))</code></button><button><code>arima(rnorm(500), order = c(1, 0, 0))</code></button><button><code>arima.sim(model = list(ar = 0.7), n = 500)</code></button></div>
+    <div class="why"><code>ma =</code> would give an MA(1); <code>cumsum</code> is a random walk with drift; <code>arima()</code> fits, it does not simulate (module 41).</div>
+  </div>
+
+  <div class="mcq" data-ans="1">
+    <div class="q"><span class="n">R37</span><code>Mod(polyroot(c(1, -0.9, 0.2)))</code> returns <code>2 2.5</code>. The AR(2) $Y_t=0.9Y_{t-1}-0.2Y_{t-2}+\varepsilon_t$ is</div>
+    <div class="opts"><button>explosive</button><button>stationary</button><button>a random walk</button><button>not an AR model</button></div>
+    <div class="why"><code>polyroot</code> takes the coefficients of $1-\phi_1x-\phi_2x^2$ in increasing order. Both roots have modulus $&gt;1$: outside the unit circle ⇒ stationary (module 45).</div>
+  </div>
   </div>
 </div>
 
@@ -429,6 +587,46 @@
     <li><b>(a)</b> $t_{0.025,15}=2.131$: $102\mp2.131\cdot\frac8{4}=102\mp4.26=[97.74,\ 106.26]$.</li>
     <li><b>(b)</b> $102\mp1.96\cdot2=[98.08,\ 105.92]$: narrower, because $z_{0.025}&lt;t_{0.025,15}$.</li>
     <li><b>(c)</b> $2\cdot1.96\cdot\frac8{\sqrt n}&lt;4\Rightarrow n&gt;\big(\frac{2\cdot1.96\cdot8}4\big)^2=61.47$, so $n=62$.</li>
+  </ol>
+  </div></details>
+  </div>
+
+  <div class="wx">
+  <div class="bar"><span class="n">O7</span><span class="pill r">●●●</span><span class="tag">mock exam open question · modules 22–24, 33–34, 38, 45</span>Waiting times between trades</div>
+  <div class="prob">$X$ = waiting time between trades (seconds), with density $f_X(x;\theta)=c\,e^{-x/\theta}$, $\theta&gt;0$, $x\ge0$. $X_1,\dots,X_n$ i.i.d.<br>(a) Show that for $c=1/\theta$, $f_X$ is a proper density. (b) Derive $\mathbb E[X]=\theta$ and $P(X&lt;1)=1-e^{-1/\theta}$. (c) Compute the MLE of $\theta$ and of $P(X&lt;1)$. (d) We observe 50 $X_i$'s in $[0,1)$, 25 in $[1,2)$ and 50 in $[2,\infty)$. Define $Y:=\mathbf 1\{X&lt;1\}$ and compute the asymptotic CI for its mean $p$ at level $1-\alpha=0.98$. (e) $X$ is now modelled as an ARMA(1,1) with $\mu=2$, $\hat\phi=0.6$, $\hat\theta=0.1$. What is the unconditional mean of $X$?</div>
+  <details><summary>Solution</summary><div class="sol">
+  <ol class="steps">
+    <li><b>(a)</b> Non-negative: $c=1/\theta&gt;0$ and $e^{-x/\theta}&gt;0$. Integrates to 1: $\int_0^\infty\frac1\theta e^{-x/\theta}dx=\big[-e^{-x/\theta}\big]_0^\infty=0-(-1)=1$. It is an exponential with rate $1/\theta$.</li>
+    <li><b>(b)</b> By parts ($u=x$, $dv=\frac1\theta e^{-x/\theta}dx$, $v=-e^{-x/\theta}$): $\mathbb E[X]=\big[-xe^{-x/\theta}\big]_0^\infty+\int_0^\infty e^{-x/\theta}dx=0+\theta=\theta$. And $P(X&lt;1)=\big[-e^{-x/\theta}\big]_0^1=1-e^{-1/\theta}$.</li>
+    <li><b>(c)</b> $L(\theta)=\theta^{-n}\exp\{-\frac1\theta\sum x_i\}$, $\ell(\theta)=-n\ln\theta-\frac1\theta\sum x_i$. $\ell'=-\frac n\theta+\frac{\sum x_i}{\theta^2}=0\Rightarrow\hat\theta=\bar X$. SOC: $\ell''(\bar X)=\frac n{\bar X^2}-\frac{2n\bar X}{\bar X^3}=-\frac n{\bar X^2}&lt;0$ ✓. By invariance, $\widehat{P(X&lt;1)}=1-e^{-1/\bar X}$.</li>
+    <li><b>(d)</b> $n=125$; $Y_i\sim\text{Bern}(p)$, $\hat p=\bar Y=50/125=0.4$. CLT: $\frac{\hat p-p}{\sqrt{\hat p(1-\hat p)/n}}\approx N(0,1)$. $\alpha/2=0.01$, $z_{0.99}=2.3263$. $SE=\sqrt{0.24/125}=0.04382$. $\text{CI}_{0.98}(p)=0.4\mp2.3263\cdot0.04382=0.4\mp0.1019=[0.298,\ 0.502]$.</li>
+    <li><b>(e)</b> $|\hat\phi|&lt;1$ ⇒ stationary. With $X_t=\mu+\phi X_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$: $\mathbb E X=\mu+\phi\,\mathbb EX\Rightarrow\mathbb E X=\frac{2}{1-0.6}=5$. (Here $\mu$ is the intercept; see the notation trap in module 45.)</li>
+  </ol>
+  </div></details>
+  </div>
+
+  <div class="wx">
+  <div class="bar"><span class="n">O8</span><span class="pill r">●●●</span><span class="tag">modules 41–43</span>An AR(1) for monthly inflation</div>
+  <div class="prob">Monthly inflation follows $Y_t=0.8+0.6Y_{t-1}+\varepsilon_t$, $\varepsilon_t$ i.i.d. $N(0,0.25)$.<br>(a) Is it stationary? Find $\mathbb E(Y_t)$ and $\mathbb V(Y_t)$. (b) Find $\rho(1)$, $\rho(3)$ and $\text{Cov}(Y_t,Y_{t-2})$. (c) Given $Y_t=3$, forecast $Y_{t+1}$ and $Y_{t+2}$, and give the conditional variance of $Y_{t+1}$. (d) The model is fitted with <code>arima</code> and <code>Box.test(residuals(fit), lag = 12, type = "Ljung-Box", fitdf = 1)</code> gives $Q=25.1$. Conclude at 5%.</div>
+  <details><summary>Solution</summary><div class="sol">
+  <ol class="steps">
+    <li><b>(a)</b> $|\phi|=0.6&lt;1$: stationary. $\mathbb E(Y_t)=\frac{0.8}{1-0.6}=2$ (0.8 is the intercept $\beta_0=(1-\phi)\mu$). $\mathbb V(Y_t)=\frac{0.25}{1-0.36}=0.3906$.</li>
+    <li><b>(b)</b> $\rho(1)=0.6$, $\rho(3)=0.216$; $\gamma(2)=0.6^2\cdot0.3906=0.1406$.</li>
+    <li><b>(c)</b> $\mathbb E(Y_{t+1}\mid\mathcal F_t)=2+0.6(3-2)=2.6$; $\mathbb E(Y_{t+2}\mid\mathcal F_t)=2+0.36(1)=2.36$, reverting towards 2. $\mathbb V(Y_{t+1}\mid\mathcal F_t)=\sigma_\varepsilon^2=0.25&lt;0.3906$.</li>
+    <li><b>(d)</b> df $=12-1=11$; <code>qchisq(0.95, 11)</code> $=19.68$. $25.1&gt;19.68$ ⇒ reject: the residuals are autocorrelated, AR(1) is not adequate. Try AR(2) or ARMA(1,1) and test again with <code>fitdf = 2</code>.</li>
+  </ol>
+  </div></details>
+  </div>
+
+  <div class="wx">
+  <div class="bar"><span class="n">O9</span><span class="pill a">●●</span><span class="tag">modules 44–45</span>MA(1), ARMA(1,1) and differencing</div>
+  <div class="prob">(a) $Y_t=\varepsilon_t-0.4\varepsilon_{t-1}$, $\sigma_\varepsilon^2=2$. Find $\mathbb V(Y_t)$, $\rho(1)$, $\rho(2)$. Is it invertible? (b) $Y_t=0.5Y_{t-1}+\varepsilon_t+0.5\varepsilon_{t-1}$, $\sigma_\varepsilon^2=1$: find $\gamma(0)$, $\rho(1)$, $\rho(2)$. (c) $P_t$ is a random walk. What kind of process is $\Delta P_t$, and what ARIMA is $P_t$? (d) Write $\Delta^2Y_t$ in terms of $Y_t,Y_{t-1},Y_{t-2}$.</div>
+  <details><summary>Solution</summary><div class="sol">
+  <ol class="steps">
+    <li><b>(a)</b> $\mathbb V=(1+0.16)\cdot2=2.32$; $\rho(1)=\frac{-0.4}{1.16}=-0.345$; $\rho(2)=0$. $|\theta|=0.4&lt;1$: invertible.</li>
+    <li><b>(b)</b> $\gamma(0)=\frac{1+0.25+2(0.25)}{1-0.25}=\frac{1.75}{0.75}=2.333$. $\rho(1)=\frac{(1+0.25)(1)}{1.75}=0.714$. $\rho(2)=0.5\cdot0.714=0.357$.</li>
+    <li><b>(c)</b> $\Delta P_t=\varepsilon_t$, white noise: $P_t$ is I(1), an ARIMA(0,1,0).</li>
+    <li><b>(d)</b> $\Delta^2Y_t=(1-B)^2Y_t=Y_t-2Y_{t-1}+Y_{t-2}$.</li>
   </ol>
   </div></details>
   </div>
@@ -532,6 +730,17 @@
     <tr><td>L9 p.9</td><td>Mergers, $t_{16}$</td><td>$[-0.121,\ 0.331]$</td><td>38</td></tr>
     <tr><td>L9 pp.10–11</td><td>Job security, $n=172$, 99%</td><td>$[4.24,\ 4.52]$</td><td>38</td></tr>
     <tr><td>CI deck</td><td>Sales volumes; proportions; bread; Lega</td><td>$[35.26,70.99]$; $[0.203,0.279]$, $[0.122,0.278]$, $[0.023,0.177]$; $[-0.477,-0.123]$; $[0.17,0.53]$</td><td>38</td></tr>
+    <tr><td>L10 p.14</td><td>Prices vs returns; four processes checked for stationarity</td><td>prices not stationary, returns roughly; (a), (d) stationary, (b), (c) not</td><td>39</td></tr>
+    <tr><td>L11 pp.1–3</td><td>Ljung–Box by hand, $n=100$, $K=3$; <code>Box.test</code> output</td><td>$Q=3.62&lt;7.81$, no rejection; $Q=25.3&gt;18.31$, reject</td><td>40</td></tr>
+    <tr><td>Mock · theory Q5</td><td>AR(1), $\hat\phi=0.6$, $\hat\sigma^2=0.1$: $\text{Cov}(Y_{100},Y_{103})$</td><td>$0.216\cdot0.15625=0.0338$</td><td>41</td></tr>
+    <tr><td>TS ex. Q1(a)–(d)</td><td>Long–short strategy, AR(1)</td><td>$\mathbb E=0$, $\mathbb V=\frac{\sigma^2}{1-\phi^2}$; cond. $\phi r_{t-1}$, $\sigma^2$; $\rho(k)=\phi^k$</td><td>41</td></tr>
+    <tr><td>L11 pp.8–9</td><td>Random walk; $\sigma=1\%$, 250 days</td><td>$\mathbb V(Y_t)=\mathbb V(Y_0)+t\sigma^2$; s.d. 15.8%; $\text{Corr}=0.71$</td><td>42</td></tr>
+    <tr><td>TS ex. Q1(e)</td><td>Conditional MLE of AR(1)</td><td>$\hat\phi=\frac{\sum r_tr_{t-1}}{\sum r_{t-1}^2}$, $\hat\sigma^2=\frac1{n-1}\sum(r_t-\hat\phi r_{t-1})^2$</td><td>43</td></tr>
+    <tr><td>TS ex. Q2</td><td>High-frequency returns, MA(1)</td><td>$\mathbb V=(1+\theta^2)\sigma^2$; $\rho(1)=\frac\theta{1+\theta^2}$, $|\rho(1)|\le\frac12$; bid–ask ⇒ $\theta&lt;0$</td><td>44</td></tr>
+    <tr><td>L12 pp.4–5</td><td>MA(2) $(0.6,0.4)$; AR or MA from the ACF</td><td>$\rho(1)=0.553$, $\rho(2)=0.263$; MA(1), $\hat\theta\approx-0.55$</td><td>44</td></tr>
+    <tr><td>Mock · open (e)</td><td>ARMA(1,1), intercept 2, $\hat\phi=0.6$</td><td>$\mathbb E X=2/0.4=5$</td><td>45</td></tr>
+    <tr><td>L12 pp.6–7</td><td>ARMA(1,1), $\phi=0.6$, $\theta=0.1$</td><td>$\gamma(0)=1.766$, $\rho(1)=0.657$, $\rho(2)=0.394$</td><td>45</td></tr>
+    <tr><td>Mock · R Q5</td><td>Reading an ARIMA(2,0,1) output</td><td>false: "mean significant" ($1.875&lt;1.96$); AR roots $|x|=2.36$</td><td>45</td></tr>
   </table>
   </div>
 </div>

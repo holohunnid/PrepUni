@@ -51,8 +51,8 @@ export const COURSES = [
     group: 'semester',
     groupLabel: 'Semester Courses',
     accent: 'green',
-    badge: 'LIVE · L1–L9',
-    summary: 'Built from handwritten lecture notes and PDF decks — probability axioms, distributions, sampling, method of moments, MLE, confidence intervals & R exam practice.',
+    badge: 'L1–L12 · COMPLETE',
+    summary: 'Built from handwritten lecture notes and PDF decks — probability axioms, distributions, sampling, method of moments, MLE, confidence intervals, time series (AR, MA, ARMA, ARIMA) & R exam practice with the mock exam solved.',
   },
   {
     id: 'refresher-linear-algebra',
